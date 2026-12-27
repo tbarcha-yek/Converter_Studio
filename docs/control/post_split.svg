@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="688" viewBox="0 0 1200 688">
+<title>Buck · Single phase   /   CCM — Control diagram</title>
+<desc>kf = kon, kr = koff − kon.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<rect width="100%" height="94" fill="#172f42"/>
+<text x="25.0" y="30.90" font-size="20.00" fill="#ffffff" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="start">Buck · Single phase   /   CCM</text>
+<text x="25.0" y="56.17" font-size="15.00" fill="#abe8d8" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="start">Buck slope cell   ·   50 kHz clock   ·   Vin 11 V   ·   Vo 4.985 V   ·   Io 4.985 A   ·   td 0 ns   ·   τf 0 ns</text>
+<text x="25.0" y="81.17" font-size="15.00" fill="#ffffff" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="start">Applied    ·    ID 073079d1aac2    ·    Converter Studio 0.4.2</text>
+<rect x="705.0" y="24.0" width="12" height="12" rx="6" fill="#82b9ff"/>
+<text x="725.0" y="36.17" font-size="15.00" fill="#ffffff" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="start">Current loop</text>
+<rect x="856.0" y="24.0" width="12" height="12" rx="6" fill="#63e2c8"/>
+<text x="876.0" y="36.17" font-size="15.00" fill="#ffffff" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="start">Voltage loop</text>
+<rect x="1009.0" y="24.0" width="12" height="12" rx="6" fill="#ffc592"/>
+<text x="1029.0" y="36.17" font-size="15.00" fill="#ffffff" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="start">Feedforward</text>
+<rect x="462.5" y="505.0" width="268" height="56" rx="6" fill="#f2f6f8" stroke="#172f42" stroke-width="1.0"/>
+<polyline points="470.5,533 479.5,533 482.5,527 487.5,539 492.5,527 497.5,539 500.5,533 510.5,533" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="510.5,524 510.5,542" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="516.5,524 516.5,542" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="516.5,533 528.5,533" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<text x="538.5" y="528.17" font-size="15.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="start">Load bank RC</text>
+<text x="538.5" y="548.17" font-size="15.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="start">0.1 Ω + 220 µF</text>
+<text x="46.0" y="154.21" font-size="18.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">vg</text>
+<polyline points="69,148 700,148 700,215" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="700.0,215.0 695.0,205.0 705.0,205.0" fill="#172f42"/>
+<text x="316.0" y="136.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">11 V</text>
+<text x="36.0" y="258.87" font-size="17.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">vref</text>
+<polyline points="59,255 83,255" fill="none" stroke="#00796c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="83.0,255.0 73.0,260.0 73.0,250.0" fill="#00796c"/>
+<circle cx="100.0" cy="255.0" r="17" fill="#ffffff" stroke="#00796c" stroke-width="2"/>
+<text x="100.0" y="261.56" font-size="19.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Σ</text>
+<text x="73.0" y="248.21" font-size="18.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">+</text>
+<text x="117.0" y="288.21" font-size="18.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">−</text>
+<polyline points="117,255 147,255" fill="none" stroke="#00796c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="147.0,255.0 137.0,260.0 137.0,250.0" fill="#00796c"/>
+<text x="133.0" y="246.18" font-size="15.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">e</text>
+<rect x="147.0" y="215.0" width="166" height="80" rx="6" fill="#e8f8f2" stroke="#00796c" stroke-width="1.5"/>
+<text x="230.0" y="239.81" font-size="16.85" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Type II · A(s)</text>
+<text x="230.0" y="260.09" font-size="14.75" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">ωI  11.94 krad/s</text>
+<text x="230.0" y="281.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">fz  454.8 Hz</text>
+<polyline points="313,255 390,255" fill="none" stroke="#00796c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="390.0,255.0 380.0,260.0 380.0,250.0" fill="#00796c"/>
+<circle cx="351.0" cy="255.0" r="3" fill="#00796c" stroke="#00796c" stroke-width="2"/>
+<text x="350.0" y="243.87" font-size="17.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">vc</text>
+<circle cx="407.0" cy="255.0" r="17" fill="#ffffff" stroke="#172f42" stroke-width="2"/>
+<text x="407.0" y="261.56" font-size="19.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Σ</text>
+<text x="378.0" y="246.87" font-size="17.00" fill="#275ca4" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">+</text>
+<polyline points="424,255 458,255" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="458.0,255.0 448.0,260.0 448.0,250.0" fill="#172f42"/>
+<rect x="458.0" y="215.0" width="159" height="80" rx="6" fill="#f0f5f8" stroke="#172f42" stroke-width="1.5"/>
+<text x="537.5" y="239.87" font-size="17.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Modulator</text>
+<text x="537.5" y="260.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">Fm  0.6313 V⁻¹</text>
+<text x="537.5" y="281.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">Se  26.4 kV/s</text>
+<polyline points="617,255 661,255" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="661.0,255.0 651.0,260.0 651.0,250.0" fill="#172f42"/>
+<text x="639.0" y="244.87" font-size="17.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">d</text>
+<rect x="661.0" y="215.0" width="166" height="80" rx="6" fill="#f0f5f8" stroke="#172f42" stroke-width="1.5"/>
+<text x="744.0" y="239.87" font-size="17.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Power stage</text>
+<text x="744.0" y="260.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">Buck</text>
+<text x="744.0" y="281.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">L  37.5 µH</text>
+<polyline points="827,255 876,255" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="876.0,255.0 866.0,260.0 866.0,250.0" fill="#172f42"/>
+<text x="851.0" y="244.18" font-size="15.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">iout</text>
+<rect x="876.0" y="215.0" width="133" height="80" rx="6" fill="#f0f5f8" stroke="#172f42" stroke-width="1.5"/>
+<text x="942.5" y="239.30" font-size="15.36" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Output stage</text>
+<text x="942.5" y="260.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">C1  400 µF</text>
+<text x="942.5" y="281.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">First bank</text>
+<polyline points="1034,255 1034,178 797,178 797,215" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="797.0,215.0 792.0,205.0 802.0,205.0" fill="#172f42"/>
+<text x="916.0" y="167.18" font-size="15.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">v1 to stage</text>
+<circle cx="1034.0" cy="255.0" r="3" fill="#172f42" stroke="#172f42" stroke-width="2"/>
+<polyline points="1009,255 1054,255" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1054.0,255.0 1044.0,260.0 1044.0,250.0" fill="#172f42"/>
+<text x="1021.0" y="244.49" font-size="13.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">v1</text>
+<rect x="1054.0" y="215.0" width="120" height="80" rx="6" fill="#f0f5f8" stroke="#172f42" stroke-width="1.5"/>
+<text x="1114.0" y="239.87" font-size="17.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Post LC</text>
+<text x="1114.0" y="260.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">Cf 100 µF</text>
+<text x="1114.0" y="281.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">15.92 kHz</text>
+<polyline points="1174,255 1186,255" fill="none" stroke="#172f42" stroke-width="2" stroke-linejoin="round"/>
+<text x="1141.0" y="201.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">vo  4.985 V</text>
+<polyline points="747,295 747,341 708,341" fill="none" stroke="#275ca4" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="708.0,341.0 718.0,336.0 718.0,346.0" fill="#275ca4"/>
+<text x="783.0" y="324.52" font-size="16.00" fill="#275ca4" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">iL</text>
+<rect x="565.0" y="314.0" width="143" height="54" rx="6" fill="#eef5ff" stroke="#275ca4" stroke-width="1.5"/>
+<text x="636.5" y="336.37" font-size="17.00" fill="#275ca4" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Sense gain</text>
+<text x="636.5" y="357.02" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">Ri  0.33 V/A</text>
+<polyline points="565,341 538,341" fill="none" stroke="#275ca4" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="538.0,341.0 548.0,336.0 548.0,346.0" fill="#275ca4"/>
+<rect x="421.0" y="314.0" width="117" height="54" rx="6" fill="#eef5ff" stroke="#275ca4" stroke-width="1.5"/>
+<text x="479.5" y="336.37" font-size="17.00" fill="#275ca4" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Sampling</text>
+<text x="479.5" y="357.02" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">He(s)</text>
+<polyline points="421,341 407,341 407,272" fill="none" stroke="#275ca4" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="407.0,272.0 412.0,282.0 402.0,282.0" fill="#275ca4"/>
+<text x="423.0" y="290.21" font-size="18.00" fill="#275ca4" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">−</text>
+<text x="873.0" y="345.87" font-size="17.00" fill="#275ca4" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Current loop</text>
+<circle cx="407.0" cy="148.0" r="3" fill="#172f42" stroke="#172f42" stroke-width="2"/>
+<polyline points="407,148 407,164" fill="none" stroke="#a14d13" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="407.0,164.0 402.0,154.0 412.0,154.0" fill="#a14d13"/>
+<rect x="319.0" y="164.0" width="176" height="45" rx="6" fill="#fff5e9" stroke="#a14d13" stroke-width="1.5"/>
+<text x="407.0" y="182.37" font-size="17.00" fill="#a14d13" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Line · kf</text>
+<text x="407.0" y="202.02" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">−0.061818 V/V</text>
+<polyline points="407,209 407,238" fill="none" stroke="#a14d13" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="407.0,238.0 402.0,228.0 412.0,228.0" fill="#a14d13"/>
+<text x="424.0" y="232.21" font-size="18.00" fill="#a14d13" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">+</text>
+<polyline points="1034,255 1034,401 717,401" fill="none" stroke="#a14d13" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="717.0,401.0 727.0,396.0 727.0,406.0" fill="#a14d13"/>
+<rect x="542.0" y="376.0" width="175" height="50" rx="6" fill="#fff5e9" stroke="#a14d13" stroke-width="1.5"/>
+<text x="629.5" y="396.37" font-size="17.00" fill="#a14d13" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Output · kr</text>
+<text x="629.5" y="417.02" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">0.088 V/V</text>
+<polyline points="542,401 366,401 366,296 395,267" fill="none" stroke="#a14d13" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="395.0,267.0 391.46446609406723,277.6066017177982 384.3933982822018,270.53553390593277" fill="#a14d13"/>
+<text x="391.0" y="297.21" font-size="18.00" fill="#a14d13" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">+</text>
+<text x="862.0" y="390.52" font-size="16.00" fill="#a14d13" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">Voltage feedforward</text>
+<circle cx="1186.0" cy="255.0" r="3" fill="#172f42" stroke="#172f42" stroke-width="2"/>
+<polyline points="1186,255 1186,468 947,468" fill="none" stroke="#00796c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="947.0,468.0 957.0,463.0 957.0,473.0" fill="#00796c"/>
+<polyline points="1034,401 1034,425 889,425 889,444" fill="none" stroke="#00796c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="889.0,444.0 884.0,434.0 894.0,434.0" fill="#00796c"/>
+<circle cx="1034.0" cy="401.0" r="3" fill="#172f42" stroke="#172f42" stroke-width="2"/>
+<text x="1050.0" y="425.18" font-size="15.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">v1</text>
+<rect x="679.0" y="444.0" width="268" height="49" rx="6" fill="#e8f8f2" stroke="#00796c" stroke-width="1.5"/>
+<text x="813.0" y="463.87" font-size="17.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Split feedback</text>
+<text x="813.0" y="484.52" font-size="16.00" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="middle">(vo + sτ v1) / (k + sτ)</text>
+<polyline points="679,468 100,468 100,272" fill="none" stroke="#00796c" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="100.0,272.0 105.0,282.0 95.0,282.0" fill="#00796c"/>
+<text x="123.0" y="413.87" font-size="17.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">vfb</text>
+<text x="322.0" y="458.87" font-size="17.00" fill="#00796c" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="middle">Voltage loop  ·  Tv</text>
+<rect x="0.0" y="576.0" width="1200" height="112" rx="6" fill="#f2f6f8"/>
+<text x="26.0" y="604.33" font-size="12.54" fill="#172f42" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="700" text-anchor="start">A(s) = (ωI/s)(1 + s/ωz)/(1 + s/ωp)     ·     fz = 454.8 Hz     ·     fp = 19.89 kHz     ·     R1 = 10 kΩ     ·     k = 1.1     ·     τ = 330 µs</text>
+<text x="26.0" y="632.17" font-size="15.00" fill="#506778" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-weight="400" text-anchor="start">kf = kon, kr = koff − kon.   Gains enter before Fm. T = 20 µs, Rs = 0.33 V/A.</text>
+</svg>

@@ -1,0 +1,57 @@
+{
+  "format": "converter-studio/1",
+  "title": "Inverting buck-boost   /   22 V to −28 V",
+  "top": "bb",
+  "variant": "single",
+  "phases": 1,
+  "secondary": "center",
+  "options": [],
+  "counts": [
+    1,
+    0
+  ],
+  "parts": {
+    "vg": {
+      "v": 22
+    },
+    "load": {
+      "vo": 28,
+      "io": 1.5,
+      "type": "Resistive",
+      "watts": 42.0
+    },
+    "control": {
+      "mode": "Peak current mode",
+      "fs": 200,
+      "ri": 0.1,
+      "se": 22,
+      "td": 0,
+      "tb": 0,
+      "limit": 0.9,
+      "sense": "Load"
+    },
+    "q1": {
+      "type": "MOSFET",
+      "ron": 8,
+      "dead": 30
+    },
+    "d1": {
+      "type": "Diode",
+      "ron": 4.0,
+      "vf": 0.5,
+      "rf": 10.0,
+      "dead": 20.0
+    },
+    "l1": {
+      "uh": 56,
+      "dcr": 0.0
+    },
+    "c1": {
+      "type": "Bulk",
+      "uf": 150,
+      "esr": 15,
+      "qty": 1,
+      "esl": 0.0
+    }
+  }
+}

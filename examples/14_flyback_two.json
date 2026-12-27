@@ -1,0 +1,69 @@
+{
+  "format": "converter-studio/1",
+  "title": "Flyback   /   Two switches",
+  "top": "fly",
+  "variant": "two",
+  "phases": 1,
+  "secondary": "center",
+  "options": [],
+  "counts": [
+    1,
+    0
+  ],
+  "parts": {
+    "vg": {
+      "v": 22
+    },
+    "load": {
+      "vo": 12,
+      "io": 2,
+      "type": "Resistive",
+      "watts": 24
+    },
+    "control": {
+      "mode": "Peak current mode",
+      "fs": 200,
+      "ri": 0.1,
+      "se": 22,
+      "td": 0,
+      "tb": 0,
+      "limit": 0.9,
+      "sense": "Load"
+    },
+    "xfmr": {
+      "n": 1,
+      "lm": 36,
+      "llk": 360,
+      "rp": 0,
+      "rs": 0
+    },
+    "reset": {
+      "vf": 0.55,
+      "rf": 12
+    },
+    "q1": {
+      "type": "MOSFET",
+      "ron": 8,
+      "dead": 30
+    },
+    "q2": {
+      "type": "MOSFET",
+      "ron": 8,
+      "dead": 30
+    },
+    "d1": {
+      "type": "Diode",
+      "ron": 4.0,
+      "vf": 0.5,
+      "rf": 10.0,
+      "dead": 20.0
+    },
+    "c1": {
+      "type": "Bulk",
+      "uf": 220,
+      "esr": 10,
+      "qty": 1,
+      "esl": 0.0
+    }
+  }
+}

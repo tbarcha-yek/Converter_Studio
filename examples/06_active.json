@@ -1,0 +1,86 @@
+{
+  "format": "converter-studio/1",
+  "title": "Forward   /   Active clamp with damping",
+  "top": "forward",
+  "variant": "clamp",
+  "phases": 1,
+  "secondary": "center",
+  "options": [
+    "clamp_rc"
+  ],
+  "counts": [
+    1,
+    0
+  ],
+  "parts": {
+    "vg": {
+      "v": 22
+    },
+    "load": {
+      "vo": 5,
+      "io": 10,
+      "type": "Resistive",
+      "watts": 50
+    },
+    "control": {
+      "mode": "Peak current mode",
+      "fs": 200,
+      "ri": 0.1,
+      "se": 47,
+      "td": 0,
+      "tb": 0,
+      "limit": 0.9,
+      "sense": "Load"
+    },
+    "xfmr": {
+      "n": 0.5,
+      "lm": 250,
+      "llk": 60,
+      "rp": 0,
+      "rs": 0
+    },
+    "clamp": {
+      "uf": 0.1,
+      "esr": 10
+    },
+    "q1": {
+      "type": "MOSFET",
+      "ron": 8,
+      "dead": 30
+    },
+    "q2": {
+      "type": "MOSFET",
+      "ron": 8,
+      "dead": 30
+    },
+    "d1": {
+      "type": "Diode",
+      "ron": 4.0,
+      "vf": 0.5,
+      "rf": 10.0,
+      "dead": 20.0
+    },
+    "d2": {
+      "type": "Diode",
+      "ron": 4.0,
+      "vf": 0.5,
+      "rf": 10.0,
+      "dead": 20.0
+    },
+    "l1": {
+      "uh": 6.8,
+      "dcr": 0.0
+    },
+    "c1": {
+      "type": "Bulk",
+      "uf": 470,
+      "esr": 8,
+      "qty": 1,
+      "esl": 0.0
+    },
+    "clamp_rc": {
+      "ohm": 39,
+      "uf": 1
+    }
+  }
+}

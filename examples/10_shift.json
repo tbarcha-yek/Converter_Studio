@@ -1,0 +1,102 @@
+{
+  "format": "converter-studio/1",
+  "title": "Full bridge   /   Phase shift and synchronous doubler",
+  "top": "bridge",
+  "variant": "shift",
+  "phases": 1,
+  "secondary": "doubler",
+  "options": [
+    "blocking",
+    "resonant"
+  ],
+  "counts": [
+    1,
+    0
+  ],
+  "parts": {
+    "vg": {
+      "v": 22
+    },
+    "load": {
+      "vo": 5,
+      "io": 10,
+      "type": "Resistive",
+      "watts": 50
+    },
+    "control": {
+      "mode": "Peak current mode",
+      "fs": 200,
+      "ri": 0.2,
+      "se": 22,
+      "td": 0,
+      "tb": 0,
+      "limit": 0.9,
+      "sense": "Load",
+      "skew": 0
+    },
+    "xfmr": {
+      "n": 0.75,
+      "lm": 250,
+      "llk": 120,
+      "rp": 0,
+      "rs": 0
+    },
+    "q1": {
+      "type": "MOSFET",
+      "ron": 8,
+      "dead": 30
+    },
+    "q2": {
+      "type": "MOSFET",
+      "ron": 8,
+      "dead": 30
+    },
+    "q3": {
+      "type": "MOSFET",
+      "ron": 8,
+      "dead": 30
+    },
+    "q4": {
+      "type": "MOSFET",
+      "ron": 8,
+      "dead": 30
+    },
+    "d1": {
+      "type": "MOSFET",
+      "ron": 4.0,
+      "vf": 0.5,
+      "rf": 10.0,
+      "dead": 20.0
+    },
+    "d2": {
+      "type": "MOSFET",
+      "ron": 4.0,
+      "vf": 0.5,
+      "rf": 10.0,
+      "dead": 20.0
+    },
+    "l1": {
+      "uh": 22,
+      "dcr": 0.0
+    },
+    "l2": {
+      "uh": 22,
+      "dcr": 0.0
+    },
+    "c1": {
+      "type": "Bulk",
+      "uf": 470,
+      "esr": 8,
+      "qty": 1,
+      "esl": 0.0
+    },
+    "blocking": {
+      "uf": 22,
+      "esr": 0
+    },
+    "resonant": {
+      "uh": 1,
+      "dcr": 0.0
+    }
+  }
+}
