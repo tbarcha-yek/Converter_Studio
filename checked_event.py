@@ -51,6 +51,46 @@ def _bridge_check(e, limit, retry):
                            + _versions())
 
 
+def direct_sync_buck(d, m):
+    """The nominal model is a unity-ratio forward, the hardware is Q1/Q2."""
+    return (d['top']=='buck' and d['phases']==1 and
+            isinstance(m,pcm.Forward) and m.sr)
+
+
+def _sync_buck(m, comp, src, cpl):
+    """Companion Buck.netlist with separate switch losses, DCR and sense RC.
+
+    A unity-ratio Forward.circuit adds rectifiers and a reset network that
+    do not exist in a buck. Keep complementary gates as in the hand model.
+    """
+    net=pcm.Net()
+    vo=m.Io*m.R
+    guess={'iL':m.Io-m.dIL/2}
+    pcm._source(net,src,guess,m.Vg,m.Vo*m.Io)
+    net.Q('in','x','Q1',ron=m.Ron)
+    net.Q('x','0','Q2',ron=m.rF2)
+    first='v1' if m.Lf is not None else 'out'
+    net.L('x',first,m.L,'iL',r=m.RL)
+    def bank(node, branches, prefix, dc):
+        for k,(c,esr) in enumerate(branches):
+            name=prefix+str(k)
+            net.C(node,'0',c,name,r=esr)
+            guess[name]=dc
+    bank(first,m.bank1,'vC',m.Vo)
+    if m.Lf is not None:
+        net.L('v1','out',m.Lf,'iLf',r=m.RLf)
+        guess['iLf']=m.Io
+        bank('out',m.bank2,'vCf',vo)
+    pcm._load(net,m.R,vo,cpl)
+    off={'Q1':0,'Q2':1}
+    gates=[[('clk',0.,{'Q2':0,'Q1':1}),('trip',m.td,off.copy())]]
+    e=pcm.Circuit(net,gates,off,m.Ts,m.Ri,[('Q1',1.)],m.Vg,vo,
+                  Se=m.Se,tb=m.tb,tf=m.tf,Dmax=m.Dmax,guess=guess,Vc0=m.Vc).solve()
+    e.D=(e.ttrip[0]+m.td)/m.Ts
+    e.studio_diagnostic='Direct synchronous buck with complementary gates. Dead-time diode conduction is omitted.'
+    return e.close(comp) if comp is not None else e
+
+
 def checked_event(d, model, comp=None, *, src=None, cpl=0., sense='load'):
     """Return only an orbit whose actual comparator events respect the project."""
     shifted = isinstance(model, pcm.FullBridge) and model.shifted
@@ -58,7 +98,11 @@ def checked_event(d, model, comp=None, *, src=None, cpl=0., sense='load'):
     try:
         retry = False
         try:
-            if sense != 'load':
+            if direct_sync_buck(d,model):
+                if sense != 'load':
+                    raise ValueError('The synchronous buck switching netlist requires load feedback.')
+                e = _sync_buck(model,comp,src,cpl)
+            elif sense != 'load':
                 e = pcm.Exact(model, comp, sense=sense)
             else:
                 e = pcm.Exact(model, comp, src=src, cpl=cpl)

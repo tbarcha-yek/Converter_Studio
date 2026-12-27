@@ -41,7 +41,9 @@ def methods(d,r,ch,at='load'):
         return {'pocket':'Analytical'}
     m=r.model
     allowed={}
-    if ch!='Zin' and (m.ccm or not isinstance(m,pcm.Boost)):
+    analytical = (d['top']=='buck' and m.ccm if ch=='Zin'
+                  else m.ccm or not isinstance(m,pcm.Boost))
+    if analytical:
         allowed['pocket']='Analytical'
         if isinstance(m,(pcm.Buck,pcm.Forward)) and m.ccm:
             allowed['refined']='Refined'
@@ -68,6 +70,11 @@ def explanation(d,r,ch,models,at='load'):
         return event_options(d,r,at).get(ch,'No compatible model for this configuration.')
     if ch in ('Hs','Zs'):
         return 'Unloaded input network. The converter is disconnected.'
+    if ch=='Zin' and d['top']=='buck' and r.model.ccm:
+        port='Upstream of the input filter.' if 'lg' in p else 'At the converter input.'
+        if models==('exact',):
+            return port+' Switching response, voltage loop open.'
+        return port+' Voltage loop open. Analytical and refined average the input pulses (§25.2).'
     if 'lg' in p:
         if models==('exact',):
             return 'Exact includes the input filter and source resistance. Voltage loop open.'

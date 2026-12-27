@@ -11,12 +11,25 @@ from frequency import RATIOS, LABELS, UNITS
 GREEK={'Delta':'Δ','eps':'ε','theta':'θ','rho':'ρ','phi':'φ','beta':'β','wrz':'ω','wcl':'ω'}
 TEX={'Delta':r'\Delta','eps':r'\varepsilon','theta':r'\theta','rho':r'\rho',
      'phi':r'\phi','beta':r'\beta','wrz':r'\omega','wcl':r'\omega'}
+for word,letter in [('pi','π'), ('omega','ω'), ('alpha','α'),('tau','τ'),('delta','δ'),('gamma','γ')]:
+    GREEK[word]=letter
+    TEX[word]='\\'+word
+for name in ('wn','wp','wz','wpc','wI','wr','wf','ws'):
+    GREEK[name]='ω'
+    TEX[name]=r'\omega'
+GREEK['Dp']='D′'
+TEX['Dp']=r"D'"
+GREEK['dIL']='ΔI'
+GREEK['dIm']='ΔI'
+TEX['dIL']=TEX['dIm']=r'\Delta I'
 PRIOR={ast.Add:1,ast.Sub:1,ast.Mult:2,ast.Div:2,ast.Pow:4}
 SIGNS={ast.Add:'+',ast.Sub:'−',ast.Mult:'·'}
 SERIF='Cambria' if platform.system()=='Windows' else ('Times New Roman' if platform.system()=='Darwin' else 'DejaVu Serif')
 
 
 def subs(k):
+    if k in ('dIL','dIm'):
+        return GREEK[k],k[2:]
     if k in GREEK:
         return GREEK[k],k[1:] if k.startswith('w') else ''
     if k in ('exp','Br','Bf'):
@@ -25,8 +38,14 @@ def subs(k):
 
 
 def texvar(k):
+    hat=k.endswith("Hat")
+    if hat:
+        k=k[:-3]
     base,idx=subs(k)
-    return TEX.get(k,base)+('_{'+idx+'}' if idx else '')
+    name=TEX.get(k,base)
+    if hat:
+        name=r'\hat{'+(r'\imath' if name=='i' else name)+'}'
+    return name+('_{'+idx+'}' if idx else '')
 
 
 def latex(t,prec=0):
@@ -122,7 +141,10 @@ class Typesetter:
         return Glyph(f.measure(text)+int(italic)*2,h,h,[(0,0,text,f)])
 
     def variable(self,name,size):
-        main,idx=subs(name)
+        hat=name.endswith('Hat')
+        main,idx=subs(name[:-3] if hat else name)
+        if hat:
+            main=('ı' if main=='i' else main)+'\u0302'
         base=self.token(main,size,main not in ('Δ','exp','Br','Bf'))
         if not idx:
             return base
@@ -166,15 +188,17 @@ class Typesetter:
         result=join(a,self.token(SIGNS[op],size),b,gap=3 if op is not ast.Mult else 2)
         return self.parens(result,size) if level<prec else result
 
-    def line(self,parent,lhs,expr,limit,main=False):
+    def line(self,parent,lhs,expr,limit='',main=False,size=None):
         bg=MINT if main else PAPER
         f=box(parent,bg)
         f.pack(fill='x')
-        size=21 if main else 17
+        size=size or (24 if main else 20)
         eq=join(self.render(tree(lhs),size),self.token('=',size),
                 self.render(tree(expr),size),gap=10)
-        if limit:
-            eq=join(eq,self.token('     '+limit,13))
+        if limit.endswith('(s)'):
+            eq=join(self.render(tree(limit),size),self.token('=',size),eq,gap=10)
+        elif limit:
+            eq=join(eq,self.token('     '+limit,15))
         c=tk.Canvas(f,width=1,height=eq.up+eq.down+(30 if main else 18),
                     bg=bg,highlightthickness=0,bd=0)
         c.pack(fill='x')
@@ -216,39 +240,100 @@ def event_equation(channel,at):
     return t
 
 
-class MathView(Pane):
-    def __init__(self,parent,t,detail):
-        super().__init__(parent,WASH,1300)
-        self.t=t
-        self.typesetter=Typesetter(self)
-        body=box(self.body,WASH)
-        body.pack(fill='x',padx=14,pady=12)
-        values=box(body,PAPER,width=280)
-        values.pack(side='right',fill='y',padx=(14,0))
-        left=box(body,PAPER)
-        left.pack(fill='both',expand=True)
-        head=box(left)
-        head.pack(fill='x',padx=16,pady=12)
-        txt(head,RATIOS[t.channel],15,INK,True).pack(side='left')
-        txt(head,UNITS[t.channel],13,TEAL,True).pack(side='right')
+def _tex_text(s):
+    translate={'−':'-','₀':'0','ₒ':'o','′':"'",'ω':'omega ','µ':'micro ','π':'pi ','Δ':'Delta ',
+               '–':'--','·':' - ','Ω':r'$\Omega$','²':'2','§':'Sec. ','×':r'$\times$',
+               '’':"'",'ε':r'$\varepsilon$','α':'alpha','≥':r'$\ge$','≤':r'$\le$'}
+    translate.update({c:'\\'+c for c in '_%#&{}$'})
+    return ''.join(translate.get(c,c if ord(c)<128 else ' ') for c in s)
+
+
+def sheets_tex(sheets):
+    """Export each displayed model and its assumptions together in one document."""
+    lines=[r'\documentclass[11pt]{article}',r'\usepackage{amsmath,graphicx}',
+           r'\usepackage[margin=20mm]{geometry}',r'\newsavebox{\displayformula}',r'\allowdisplaybreaks',r'\begin{document}']
+    for s in sheets:
+        lines.append(r'\section*{'+_tex_text(s.title)+'}')
+        lines.append(_tex_text(s.detail)+r'\par')
         group=''
-        for g,lhs,expr,limit in equations(t):
-            if g!=group and group:
-                hh=box(left,WASH)
-                hh.pack(fill='x')
-                txt(hh,g,13,SUB,True).pack(anchor='w',padx=8,pady=(13,8))
-            group=g
-            self.typesetter.line(left,lhs,expr,limit,g=='Transfer function')
-        txt(values,'Operating point' if t.params else 'Event model',14,INK,True).pack(anchor='w',padx=14,pady=(12,4))
-        txt(values,'SI units   ·   s = j 2π f   ·   f in Hz',12,SUB).pack(anchor='w',padx=14,pady=(0,9))
-        separator(values)
-        for i,(key,val) in enumerate(sorted(t.params.items())):
-            row=box(values,PAPER if i%2==0 else '#f7fafb')
-            row.pack(fill='x')
-            txt(row,key,13,TEAL,True,width=7).pack(side='left',padx=(14,5),pady=5)
-            lab=txt(row,f'{val:.9g}',13,INK,width=17)
-            lab.configure(anchor='e',font=(MONO,-13))
-            lab.pack(side='right',padx=(6,14))
-        for message in dict.fromkeys([*t.notes,detail]):
-            txt(values,message,12,SUB,wraplength=226).pack(anchor='w',padx=14,pady=(12,3))
-        txt(values,'',10).pack()
+        for g,lhs,rhs,limit in s.rows:
+            if g!=group:
+                group=g
+                lines.append(r'\subsection*{'+_tex_text(group)+'}')
+            formula=latex(tree(lhs))+' = '+latex(tree(rhs))
+            if limit.endswith('(s)'):
+                formula=latex(tree(limit))+' = '+formula
+            elif limit:
+                formula+=r'\qquad \text{'+_tex_text(limit)+'}'
+            # Resize only the equations that exceed the page width.
+            lines.extend([r'\par\medskip\noindent\sbox{\displayformula}{$\displaystyle '+formula+r'$}%',
+                          r'\ifdim\wd\displayformula>\linewidth\resizebox{\linewidth}{!}{\usebox{\displayformula}}\else\usebox{\displayformula}\fi\par'])
+        if s.params:
+            lines.extend([r'\subsection*{Parameters in SI units}',r'\begin{align*}'])
+            for name,value in sorted(s.params.items()):
+                parts=f'{value:.14g}'.split('e')
+                number=parts[0]+(r'\times 10^{'+str(int(parts[1]))+'}' if len(parts)>1 else '')
+                lines.append(texvar(name)+' &= '+number+r' \\')
+            lines.append(r'\end{align*}')
+        for note in s.notes:
+            lines.append(_tex_text(note)+r'\par')
+    return '\n'.join(lines+[r'\end{document}',''])
+
+
+class SheetView(Pane):
+    """One vertical reading surface with independently scrollable long equations."""
+    def __init__(self,parent,sheets,offset=0):
+        super().__init__(parent,WASH,1380)
+        self.sheets=sheets
+        self.typesetter=Typesetter(self)
+        for sheet in sheets:
+            panel=box(self.body,PAPER)
+            panel.pack(fill='x',padx=14,pady=(12,2))
+            left=box(panel,PAPER)
+            left.pack(side='left',fill='both',expand=True)
+            if sheet.params or sheet.notes:
+                right=box(panel,WASH)
+                right.pack(side='right',fill='y',padx=(10,0))
+                values=box(right,PAPER)
+                values.pack(fill='both',expand=True,padx=(1,0))
+                if sheet.params:
+                    txt(values,'Parameters  ·  SI',14,INK,True).pack(anchor='w',padx=14,pady=(14,10))
+                    separator(values)
+                    for i,(key,val) in enumerate(sorted(sheet.params.items())):
+                        row=box(values,PAPER if i%2==0 else '#f7fafb')
+                        row.pack(fill='x')
+                        txt(row,key,13,TEAL,True,width=7).pack(side='left',padx=(14,0),pady=5)
+                        lab=txt(row,f'{val:.9g}',13,INK,width=17)
+                        lab.configure(anchor='e',font=(MONO,-13))
+                        lab.pack(side='right',padx=(3,12))
+                for note in dict.fromkeys(sheet.notes):
+                    txt(values,note,13,SUB,wraplength=223).pack(anchor='w',padx=12,pady=(12,3))
+                txt(values,'',10).pack()
+            head=box(left)
+            head.pack(fill='x',padx=15,pady=(12,9))
+            title=txt(head,sheet.title,16,INK,True,wraplength=535)
+            title.pack(anchor='w')
+            description=txt(head,sheet.detail,13,SUB,wraplength=535)
+            description.pack(anchor='w',pady=(5,0))
+            def wrap(event,a=title,b=description):
+                for w in (a,b):
+                    w.configure(wraplength=max(180,event.width-4))
+            head.bind('<Configure>',wrap)
+            group=None
+            for ix,(g,lhs,expr,limit) in enumerate(sheet.rows):
+                if g!=group:
+                    hh=box(left,WASH)
+                    hh.pack(fill='x')
+                    txt(hh,g,13,SUB,True,wraplength=550).pack(anchor='w',padx=12,pady=(9,7))
+                    group=g
+                self.typesetter.line(left,lhs,expr,limit,ix==0,(24 if ix==0 else 20)+offset)
+
+
+class MathView(SheetView):
+    """Compatibility entry point for a single full transfer-function sheet."""
+    def __init__(self,parent,t,detail):
+        from equation_models import Sheet
+        self.t=t
+        result=Sheet(RATIOS[t.channel]+'   ·   '+UNITS[t.channel],detail,
+                     list(equations(t)),dict(t.params),list(t.notes))
+        super().__init__(parent,[result])

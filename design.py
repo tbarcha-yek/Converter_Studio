@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import tempfile
 
-VERSION='0.4.2'
+VERSION='0.4.3'
 FORMAT='converter-studio/3'
 NAMES={'buck':'Buck','forward':'Forward','push':'Push-pull','bridge':'Full bridge',
        'boost':'Boost','bb':'Inverting buck-boost','fly':'Flyback'}

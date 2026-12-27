@@ -321,9 +321,9 @@ class Studio:
             'Ctrl+0   Fit drawing\nCtrl+Z / Ctrl+Y   Undo / redo\nCtrl+S   Save project\nCtrl+Shift+S   Save as\n\n'
             'F5   Analyze the current design. Esc returns to the schematic.\n'
             'Bode plots compares frequency responses. Use Sweep to change the span.\n'
-            'Equations shows the symbolic model, parameters and LaTeX export.\n'
+            'Equations shows DC, book and full forms. Compare models or omit timing on a copy.\n'
             'Voltage loop designs and checks a Type II controller. Apply to design before saving.\n'
-            'Control diagram follows the circuit, feedback tap and active controller preview.\n'
+            'In Control diagram, click a block to inspect its equations. Drag to pan and Ctrl + wheel to zoom.\n'
             'Book checks recalculates the worked examples and opens editable copies.\n\n'
             'The operating point assumes a regulated output. Stresses and waveforms are nominal. '
             'Review Model notes for approximations before interpreting results.',parent=self.root)

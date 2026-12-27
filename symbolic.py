@@ -228,17 +228,59 @@ def _output(t, d, r):
         t.put('Yt', 'A*Y1+U')
         t.put('Delta','Yt*J+A*Y2')
         numer = ('B*J','P*J','A') if t.at=='first' else ('B','P','A+Yt*Zf')
-        t.notes.append('The injected current enters the load node. The first-bank view changes only the measured voltage.')
+        if t.channel!='Zin':
+            t.notes.append('The injected current enters the load node. The first-bank view changes only the measured voltage.')
     else:
         t.put('Y1', 'G+'+y1)
         t.put('Delta','A*Y1+U')
         numer = ('B','P','A')
-    if t.channel=='Ti':
+    if t.channel=='Zin':
+        _buck_input(t,d,r)
+    elif t.channel=='Ti':
         t.put('Ti','(L*H(s*Ts)*Y1/Ts-1/2)/(M*(s*L*Y1+1))')
         t.notes.append('Duty injection in the ideal single-phase CCM buck, including the output-voltage return path. See Eq. 8.1.')
     else:
         num = dict(zip(('Gvc','Gvg','Zo'),numer))[t.channel]
         t.put(t.channel,'('+num+')/Delta')
+
+
+def _buck_input(t,d,r):
+    """Eq. 25.2 at the converter terminals, then refer it to the source.
+
+    Use total current and per-phase L. Write the two contributions to
+    ig = d * sum(iL) explicitly, without dividing by load admittance
+    (a current sink is open at DC). Tv is zero in the plant workspace.
+    The voltage-loop plot supplies the sensed return ratio at the cut.
+    """
+    m=r.model
+    t.section='Buck input port · §25.2'
+    t.const(Tv=0.,IL=r.values['Io'],Vg=m.Vg)
+    t.put('Gline','P/(Delta*(1+Tv))')
+    if 'lf' in d['parts']:
+        t.put('Gv1','J*Gline')
+        t.put('Gi','(Y1*J+Y2)*Gline')
+    else:
+        t.put('Gv1','Gline')
+        t.put('Gi','Y1*Gline')
+    if isinstance(m,pcm.Forward):
+        # Chapter 18 unity-ratio buck. The slope difference multiplies d̂.
+        # Ron is the high-side path, rF2 the rectifying path.
+        t.const(Ron=m.Ron,Rw=m.rF2,RL=m.RL,VF=m.VF2)
+        t.put('Re','RL+D*Ron+(1-D)*Rw')
+        t.put('Vap','Vg+VF+(Rw-Ron)*IL/N')
+        t.put('Gd','((s*L+Re)*Gi/N+Gv1-D)/Vap')
+        t.notes.append('The duty perturbation includes inductor DCR and both conduction paths. Vap is the difference of the two inductor voltages.')
+    else:
+        t.put('Gd','(s*L*Gi/N+Gv1-D)/Vg')
+    t.put('Yin','D*Gi+IL*Gd')
+    t.notes.append('Gi, Gv1 and Gd are total inductor current, first-bank voltage and duty per volt at the converter input. IL is the total DC current. Tv = 0 with the voltage loop open.')
+    t.notes.append('Eq. 25.2 averages the switch input current. Refined changes the feedforward gains only. For high-frequency pulse timing use Exact where available (§25.2).')
+    if 'lg' in d['parts']:
+        _source(t,d)
+        t.notes.append('Yin is the converter admittance at the cut in Fig. 25.2. Zin is measured at the bus, ahead of Lg, with the input network connected.')
+        t.put('Zin','Zg+1/(Yg+Yin)')
+    else:
+        t.put('Zin','1/Yin')
 
 
 def _source(t,d):
@@ -249,7 +291,8 @@ def _source(t,d):
     t.put('Zg','Rg+s*Lg')
     t.put('Hs','1/(1+Zg*Yg)')
     t.put('Zs','Zg*Hs')
-    t.notes.append('Unloaded input network from Chapter 25. The voltage source is shorted for Zs.')
+    if t.channel!='Zin':
+        t.notes.append('Unloaded input network from Chapter 25. The voltage source is shorted for Zs.')
 
 
 def _buck(t,b,m,d):
@@ -414,7 +457,9 @@ def transfer(d, r, channel='Gvc', method='pocket', at='load'):
     m = r.model
     if method not in ('pocket','refined') or at not in ('load','first'):
         raise ValueError('Unknown analytical model or output node.')
-    if method=='refined' and (not isinstance(m,(pcm.Buck,pcm.Forward)) or not m.ccm or channel not in ('Gvc','Gvg','Zo')):
+    if channel=='Zin' and (d['top']!='buck' or not m.ccm):
+        raise ValueError('The averaged input-current law of §25.2 requires a CCM buck. Use Exact where available.')
+    if method=='refined' and (not isinstance(m,(pcm.Buck,pcm.Forward)) or not m.ccm or channel not in ('Gvc','Gvg','Zo','Zin')):
         raise ValueError('Refined feedforward is defined for CCM buck and conventional forward stages.')
     t = Transfer(channel,method,at)
     if channel in ('Hs','Zs'):
@@ -422,7 +467,7 @@ def transfer(d, r, channel='Gvc', method='pocket', at='load'):
             raise ValueError('This design has no input filter.')
         _source(t,d)
         return t.resolve()
-    if channel not in ('Gvc','Gvg','Zo','Ti'):
+    if channel not in ('Gvc','Gvg','Zo','Ti','Zin'):
         raise ValueError('This channel requires the event model.')
     if channel=='Ti' and not (type(m) is pcm.Buck and m.ccm and m.N==1 and m.Lf is None and m.td==0):
         raise ValueError('Equation 8.1 requires the ideal single-phase CCM buck without delay or a second filter.')
@@ -445,7 +490,7 @@ def transfer(d, r, channel='Gvc', method='pocket', at='load'):
     if 'M' in t.params:
         t.notes.append('M is the normalized slope used in the sampling term, mc D′ for the ideal buck. H is the exact sampling gain.')
 
-    if 'lg' in d['parts']:
+    if 'lg' in d['parts'] and channel!='Zin':
         t.notes.insert(0,'Stage response at the DC converter input. This expression excludes the source filter.')
     if d['top']=='bb':
         t.notes.insert(0,'Output uses the positive magnitude of the negative rail, as in Chapter 23.')

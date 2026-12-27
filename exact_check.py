@@ -3,7 +3,7 @@ import math
 import warnings
 import numpy as np
 import pcm_models as pcm
-from checked_event import checked_event
+from checked_event import checked_event, direct_sync_buck
 from analysis import _base,source
 
 def _eligible(d,m):
@@ -18,10 +18,9 @@ def _eligible(d,m):
         raise ValueError('The event model does not include this topology’s second LC stage.')
     if not isinstance(m,(pcm.Buck,pcm.Forward)) and (d['counts'][0]>1 or 'rc1' in p):
         raise ValueError('The event model requires a single output branch for this topology.')
-    if isinstance(m,pcm.Forward) and (m.sr or not m.ccm or 'lg' in p) and ('lf' in p or np.ndim(m.C)):
+    if (isinstance(m,pcm.Forward) and not direct_sync_buck(d,m)
+            and (m.sr or not m.ccm or 'lg' in p) and ('lf' in p or np.ndim(m.C))):
         raise ValueError('The forward event netlist needs a single output bank with one branch and no post-filter.')
-    if d['top']=='buck' and isinstance(m,pcm.Forward) and m.sr:
-        raise ValueError('The unity-ratio forward equivalent is used for the nominal lossy buck. Its synchronous netlist has an extra switch and is excluded here.')
 
 def _orbit(d,r):
     m=r.model

@@ -6,7 +6,8 @@ from tkinter import filedialog,messagebox
 from ui import (tk,txt,box,button,combo,clear,ft,separator,INK,MINT,SUB,LINE,
                 TEAL,WASH,WARN,PAPER)
 from bode_view import BodeView,_parse_hz,_hz
-from math_view import MathView,event_equation,tex_document
+from math_view import SheetView,event_equation,equations,sheets_tex
+from equation_models import (VIEWS,Sheet,book_sheet,dc_sheet,simplified,simplifications)
 from symbolic import transfer
 from frequency import (channels,combinations,methods,explanation,sweep,
                        frequency_grid,UNITS,LABELS)
@@ -35,6 +36,10 @@ class FrequencyView(tk.Frame):
         self.at='load'
         self.models=('pocket',)
         self.eq_method='pocket'
+        self.eq_view='book'
+        self.reduction='actual'
+        self.font_offset=0
+        self.sheets=[]
         self.span=self.defaults()
         saved=getattr(results.app,'frequency_settings',None)
         if saved:
@@ -78,9 +83,15 @@ class FrequencyView(tk.Frame):
         elif what=='models':
             self.models=value
             self.eq_method=value[0]
+        elif what=='view':
+            self.eq_view=value
+        elif what=='reduction':
+            self.reduction=value
+        elif what=='size':
+            self.font_offset=min(8,max(-2,self.font_offset+value))
         elif what=='eq':
             self.eq_method=value
-            if value not in self.models:
+            if self.reduction=='actual' and value not in self.models:
                 self.models=(value,)
         self.show(self.page)
 
@@ -100,31 +111,62 @@ class FrequencyView(tk.Frame):
             field=combo(row,items,value,lambda v:self.switch(key,v),width)
             field.pack(side='left',padx=(0,8))
             return field
-        self.channel_pick=pick('ch',channels(self.d,self.r),self.ch,25)
-        self.node_pick=self.method_pick=None
-        if 'lf' in self.d['parts'] and self.ch in ('Gvc','Gvg','Zo'):
+        def act(label,fun,primary=False):
+            return button(row,label,fun,'primary' if primary else 'regular',12,10,7).pack(side='right',padx=(6,0))
+        self.channel_pick=self.node_pick=self.method_pick=None
+        self.sheets=[]
+        eq=page=='Equations'
+        is_dc=eq and self.eq_view=='dc'
+        self.eq_d,self.eq_r,self.reduction_note=self.d,self.r,''
+        if eq:
+            for k,label in VIEWS.items():
+                button(row,label,lambda option=k:self.switch('view',option),
+                       'selected' if k==self.eq_view else 'quiet',13,11,6).pack(side='left',padx=(0,4))
+            act('Save LaTeX…',lambda:self.export('tex'),True)
+            act('Copy text',self.copy_text)
+            act('A+',lambda:self.switch('size',2))
+            act('A−',lambda:self.switch('size',-2))
+            row=box(self.toolbar)
+            row.pack(fill='x',padx=12,pady=(0,7))
+            self.reduce_pick=pick('reduction',simplifications(self.d),self.reduction,17)
+            try:
+                self.eq_d,self.eq_r,self.reduction_note=simplified(self.d,self.r,self.reduction)
+            except (ValueError,ArithmeticError) as exc:
+                self.message('The simplified design cannot be solved. '+str(exc))
+                self.status('Select As designed to restore the original equations.')
+                return
+        if is_dc:
+            txt(row,'Steady state   ·   '+self.eq_r.mode,13,SUB).pack(side='left',padx=6)
+            self.equation()
+            return
+        active_channels=channels(self.eq_d,self.eq_r)
+        if self.ch not in active_channels:
+            self.ch='Gvc'
+        self.channel_pick=pick('ch',active_channels,self.ch,25)
+        if 'lf' in self.eq_d['parts'] and self.ch in ('Gvc','Gvg','Zo'):
             self.node_pick=pick('at',{'load':'Load','first':'First bank'},self.at,10)
         else:
             self.at='load'
-        options=combinations(self.d,self.r,self.ch,self.at)
+        options=combinations(self.eq_d,self.eq_r,self.ch,self.at)
         if not options:
-            self.message(explanation(self.d,self.r,self.ch,(),self.at))
+            self.message(explanation(self.eq_d,self.eq_r,self.ch,(),self.at))
             self.status('Choose another response or adjust the schematic.')
             return
-        if self.models not in options:
+        opts=methods(self.eq_d,self.eq_r,self.ch,self.at)
+        preview=eq and self.reduction!='actual'
+        if self.models not in options and not preview:
             self.models=next(iter(options))
-            self.eq_method=self.models[0]
-        if self.eq_method not in self.models:
-            self.eq_method=self.models[0]
-        def act(label,fun,primary=False):
-            button(row,label,fun,'primary' if primary else 'regular',12,10,7).pack(side='right',padx=(6,0))
-        self.results.app.frequency_settings=(self.ch,self.models,self.at,self.eq_method,
-                                             None if self.span==self.defaults() else self.span)
-        if page=='Equations':
-            opts=methods(self.d,self.r,self.ch,self.at)
-            self.method_pick=pick('eq',opts,self.eq_method,14)
-            act('Save LaTeX…',lambda:self.export('tex'),True)
-            act('Copy text',self.copy_text)
+        if self.eq_method not in opts or (not preview and self.eq_method not in self.models):
+            self.eq_method=next(iter(opts)) if preview else self.models[0]
+        if not preview:
+            self.results.app.frequency_settings=(self.ch,self.models,self.at,self.eq_method,
+                                                 None if self.span==self.defaults() else self.span)
+        if eq:
+            if self.eq_view!='compare':
+                opts={k:'Pocket (analytical)' if k=='pocket' else v for k,v in opts.items()}
+                self.method_pick=pick('eq',opts,self.eq_method,18)
+            else:
+                txt(row,'  ·  '.join('Pocket' if k=='pocket' else v for k,v in opts.items()),13,TEAL,True).pack(side='left')
             self.equation()
         else:
             self.method_pick=pick('models',options,self.models,19)
@@ -149,19 +191,67 @@ class FrequencyView(tk.Frame):
         txt(center,value,14,SUB,wraplength=580).pack(anchor='w',padx=24,pady=(0,20))
 
     def equation(self):
-        exact=self.eq_method=='exact'
+        d,r=self.eq_d,self.eq_r
         try:
-            t=(event_equation(self.ch,self.at) if exact else
-               transfer(self.d,self.r,self.ch,self.eq_method,self.at))
-            note=(event_note(self.d,self.r,self.ch,self.at) if exact else
-                  explanation(self.d,self.r,self.ch,(self.eq_method,),self.at))
-            self.expr=t
-            self.math=MathView(self.body,t,note)
+            if self.eq_view=='dc':
+                self.sheets=[dc_sheet(d,r)]
+            else:
+                opts=methods(d,r,self.ch,self.at)
+                choices=list(opts) if self.eq_view=='compare' else [self.eq_method]
+                for model in choices:
+                    exact=model=='exact'
+                    t=(event_equation(self.ch,self.at) if exact else
+                       transfer(d,r,self.ch,model,self.at))
+                    note=(event_note(d,r,self.ch,self.at) if exact else
+                          explanation(d,r,self.ch,(model,),self.at))
+                    if self.eq_method==model:
+                        self.expr=t
+                    if self.eq_view=='full':
+                        sheet=Sheet(self.ch+'   ·   '+LABELS[model]+'   ·   '+UNITS[self.ch],
+                                    note,list(equations(t)),dict(t.params),list(t.notes))
+                    else:
+                        sheet=book_sheet(d,r,t,note)
+                    self.sheets.append(sheet)
+                if self.eq_view=='compare':
+                    self.sheets.insert(0,self.comparison(opts))
+            if self.reduction_note:
+                self.sheets[0].detail=self.reduction_note+' '+self.sheets[0].detail
+            self.math=SheetView(self.body,self.sheets,self.font_offset)
             self.math.pack(fill='both',expand=True)
-            self.status('Event response from the periodic state equation.' if exact else
-                        'The plot evaluates these expressions at s = j 2π f. Parameter values use SI units.')
+            status={'dc':'DC values in SI units. Coupled equations are evaluated at the solved point.',
+                    'full':'The plotted transfer is evaluated at s = j 2π f with f in Hz.',
+                    'book':'Hats mark small-signal quantities. Select Full equations for all intermediate definitions.',
+                    'compare':'Scroll for the complete equations of each supported fidelity.'}
+            self.status('Equation preview only. Return to As designed to match the Bode plots.' if self.reduction_note else status[self.eq_view])
         except (ValueError,ArithmeticError) as exc:
+            self.sheets=[]
+            self.expr=None
             self.message(str(exc))
+
+    def comparison(self,opts):
+        from event_response import event_options
+        summary=Sheet('Model comparison   ·   '+self.ch+'   ·   '+UNITS[self.ch],
+                      'The top equations use each model’s own symbols. Full definitions and limits follow below.')
+        for k,sheet in zip(opts,self.sheets):
+            key={'pocket':'Pocket','refined':'Refined','exact':'Exact'}[k]
+            summary.add(key,*sheet.rows[0][1:])
+            if k in ('pocket','refined'):
+                for _,lhs,rhs,extra in sheet.rows:
+                    if lhs in ('Rx','gx','br','bf','theta'):
+                        summary.add(key,lhs,rhs,extra)
+        if 'refined' in opts:
+            summary.notes.append('Refined keeps the frequency dependence of feedforward. The DC limits coincide with Pocket.')
+        else:
+            summary.notes.append('Refined feedforward is available for the CCM buck and conventional forward stage, on supported channels.')
+        if 'exact' in opts:
+            summary.notes.append('Exact follows switching events in one periodic solution. A fixed set of independent block transfers need not exist.')
+        elif self.ch in ('Gvc','Gvg','Zo','Zin'):
+            summary.notes.append('Exact unavailable. '+event_options(self.eq_d,self.eq_r,self.at)[self.ch])
+        else:
+            summary.notes.append('This channel is defined only by the analytical expression.')
+        if 'pocket' not in opts:
+            summary.notes.append('A pocket expression for this channel and conduction mode is unavailable.')
+        return summary
 
     def calculate(self):
         key=self.ch,self.models,self.at,*self.span
@@ -263,24 +353,24 @@ class FrequencyView(tk.Frame):
         fields[0].focus_set()
 
     def copy_text(self):
-        if self.expr:
+        if self.sheets:
             self.clipboard_clear()
-            self.clipboard_append(self.expr.text())
-            self.status('Copied transfer function, definitions and SI parameter values.')
+            self.clipboard_append('\n\n'.join(s.text() for s in self.sheets))
+            self.status('Copied the displayed equations and SI parameters.')
 
     def export(self,kind):
         if kind!='tex' and self.data is None:
             self.status('Choose a valid response and let the calculation finish before exporting.')
             return
-        if kind=='tex' and not self.expr:
+        if kind=='tex' and not self.sheets:
             return
         name={'csv':'Bode samples','svg':'Bode plot','tex':'LaTeX document'}[kind]
-        path=filedialog.asksaveasfilename(parent=self,initialfile=f"{self.d['top']}_{self.ch}.{kind}",
+        path=filedialog.asksaveasfilename(parent=self,initialfile=f"{self.d['top']}_{'dc' if kind=='tex' and self.eq_view=='dc' else self.ch}.{kind}",
                 title='Export '+name,defaultextension='.'+kind,filetypes=[(name,'*.'+kind)])
         if not path:
             return
         content={'csv':lambda:self.data.csv(),'svg':self.plot.svg,
-                 'tex':lambda:tex_document(self.expr)}[kind]()
+                 'tex':lambda:sheets_tex(self.sheets)}[kind]()
         try:
             design.save_file(path,content)
             self.status('Exported '+name+' to '+path)

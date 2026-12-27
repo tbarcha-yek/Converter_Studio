@@ -1,10 +1,16 @@
-# Converter Studio 0.4.2
+# Converter Studio 0.4.3
 
 Build a peak current-mode converter, edit its schematic and press **F5** to solve for the duty or phase shift needed at the requested output voltage. Use **Voltage loop** to design a compensator and check stability. Open **Control diagram** to inspect the selected feedback paths. The application runs locally and uses the supplied Python models from *Peak Current-Mode Control Pocketbook*. All project files, results and verification data stay on your computer.
 
-## Changes in this release
+## What's new in 0.4.3
 
-See the [release notes](CHANGELOG.md) for the fixes and engineering limits.
+- Select **Power stage** on the control diagram to follow the applied voltage and the signed return from the first capacitor bank. Click any block or press **Enter** to inspect its internals, equations and numerical values.
+- **Equations** opens in **Book form**. Choose **Full equations**, **Compare models** or **DC equations**. Try **Ideal buck stage** to reproduce the familiar Chapter 8 form without switch and winding drops.
+- **Bode plots → Zin** now works for the default synchronous buck. Select **All three models** to compare the two averaged expressions against a complementary two-switch circuit.
+
+See the [release notes](CHANGELOG.md) for the scope and known book differences.
+
+### Before solving
 
 Choose **Check model support** in the topology picker or schematic before running a solve. The button changes to **Analytical only**, **Check loop**, **Check design** or **Controller conflict** when a restriction applies. Select it to inspect model and injection-point eligibility. This quick check uses the entered source voltage. F5 evaluates the actual operating point, including input-filter drop, and the event solver then checks convergence.
 
@@ -60,19 +66,42 @@ The gain adjustment uses the analytical sensed plant at the target frequency. Wi
 
 ### Follow the control diagram
 
-The diagram tracks the selected design, operating mode and calculated controller. Use **Current loop**, **Voltage loop** and **Feedforward** to isolate each path. Select any block for its definition and values. **Export SVG** writes the complete diagram with its labels and settings. A dashed outer path indicates that no controller is available.
+The diagram tracks the selected design, operating mode and calculated controller. Use **Power stage**, **Current loop**, **Voltage loop** and **Feedforward** to isolate a path. Hats mark small-signal variables. Uppercase voltages, currents and duty fractions specify the operating point. Use **Expand** to open a larger canvas. Drag empty space to pan, use **Ctrl + wheel** or **+ / −** to zoom, and **Fit** or **0** to reset. The left and right arrows select blocks and **Enter** opens the selected block. **Export SVG** writes the complete diagram with its labels and settings. A dashed outer path indicates that no controller is available.
 
 ![Buck current loop, voltage return and feedforward paths](docs/Control_diagram.png)
+
+#### Where the opposing voltage comes from
+
+The switch drive sends a voltage to the positive side of the inductor summer. The negative side receives the bank voltage through the indicated coefficient. This return is present with the outer voltage loop open. With a post-filter it always comes from the first bank, even when the controller measures the load.
+
+| Stage | Voltage entering the negative port in CCM | Reference |
+| --- | --- | --- |
+| Buck and interleaved buck | v̂₁ per inductor | Eq. 1.2 and Ch. 17 |
+| Forward, active clamp, push-pull and full bridge | v̂₁ per output inductor before leakage and commutation corrections | Chs. 18–21 |
+| Boost and inverting buck-boost | (1 − D) v̂ₒ during energy delivery, using positive output magnitude for the inverting stage | Eq. 22.8 and §23.2 |
+| Flyback | (1 − De) v̂ₒ referred to the secondary, with L = n²Lm | §§24.2–3 |
+
+In the first two rows v̂₁ equals v̂ₒ when there is only one bank. The current doubler uses one inductor period of two clocks. In DCM the conduction interval changes with the perturbation. The return uses a gate and a moving-edge term. No constant CCM gain is assigned to that branch.
+
+![Boost diagram with the negative D′ return and the duty path](docs/Boost_diagram.png)
+
+#### Inspect a block
+
+Click **Inductor feedback** in the 22 V to 48 V boost example. At 2 A the power-stage multiplier is 0.44848. The separate orange kr coefficient acts on the comparator. The **Pocket** tab shows the equations for the stage and its equivalent current-loop port. The latter replaces the whole inner loop when solving the load network. Do not cascade it with the individual PWM and sense blocks.
+
+![Feedback gain and internal balance for the boost example](docs/Block_inspector.png)
+
+**Refined** replaces the two static feedforward gains where the book supplies a frequency-dependent model. **Exact** uses periodic states and event-time sensitivities. Some blocks have no independent scalar transfer in that model. The inspector identifies these cases and shows the appropriate local or circuit relations. An unavailable plant is flagged even when the equation for a passive part still exists. **Simplified** isolates a limiting case for the selected block. Use **A +** and **A −** to change equation size. Select an available timing or ideal-stage comparison to solve a temporary copy. Changes leave the project and Bode plots intact.
 
 In CCM the signed coefficients kf and kr enter the comparator sum before Fm. The reference circuit at 11 V has Ri = 0.33 V/A, Fm = 0.6313 V⁻¹, kf = −0.06182 and kr = 0.088. These are the contributions from the slope equations. Transformer, clamp, commutation and energy-transfer dynamics remain in the power stage. **Equations** provides the full open-loop plant expressions. In DCM a fresh current pulse begins each cycle. The diagram shows the physical trip, artificial ramp and delay in place of the CCM feedforward gains.
 
 | Design | Example SVGs exported from the app |
 | --- | --- |
 | Buck | [Single phase](docs/control/buck.svg) · [Four phases](docs/control/multi.svg) · [Split feedback](docs/control/post_split.svg) |
-| Forward | [Two-switch](docs/control/two.svg) · [Active clamp](docs/control/clamp.svg) · [Optocoupler](docs/control/opto_a_22_15_10.svg) |
-| Push-pull and full bridge | [Push-pull](docs/control/push.svg) · [Phase-shifted bridge](docs/control/shift.svg) |
+| Forward | [Two-switch](docs/control/two.svg) · [Reset winding](docs/control/reset.svg) · [Active clamp](docs/control/clamp.svg) · [Optocoupler](docs/control/opto_a_22_15_10.svg) |
+| Push-pull and full bridge | [Push-pull](docs/control/push.svg) · [Current doubler](docs/control/doubler.svg) · [PWM bridge](docs/control/sr_pwm.svg) · [Phase-shifted bridge](docs/control/shift.svg) |
 | Boost and inverting buck-boost | [Boost](docs/control/boost.svg) · [Inverting buck-boost](docs/control/bb.svg) |
-| Flyback | [Design A in CCM](docs/control/fly_a.svg) · [Design B in DCM](docs/control/fly_b.svg) |
+| Flyback | [Design A in CCM](docs/control/fly_a.svg) · [Design B in DCM](docs/control/fly_b.svg) · [Two-switch](docs/control/fly_c.svg) |
 
 With an output post-filter, choose **Load**, **First bank** or **Split** feedback. The split signal is (vo + sτ v1)/(k + sτ). A finite passive network has Rh = R1(k − 1) and Ch = τ/Rh. The limiting case k = 1 provides only a mathematical response. The reported load disturbance stays at the actual load under all three choices. In the Chapter 16 example these taps give 7.25, 11.45 and 11.60 dB of gain margin, respectively.
 
@@ -101,7 +130,7 @@ The [isolated diagram](docs/Opto_diagram.png) separates the LED feed and the div
 
 ## Voltage-loop verification
 
-Choose **Book checks → Loop examples** or open **Loop examples** from **Voltage loop**. Select **Check selected** or **Run all**, then **Review 1 flag** for the exception. **Export CSV** includes completed cases across all filters. Reference settings are kept separately from editable copies. The [release results](docs/Converter_Studio_v0.4.2_Loop_Verification.csv) identify each input, page, measured quantity, printed value, calculation, difference and tolerance.
+Choose **Book checks → Loop examples** or open **Loop examples** from **Voltage loop**. Select **Check selected** or **Run all**, then **Review 1 flag** for the exception. **Export CSV** includes completed cases across all filters. Reference settings are kept separately from editable copies. The [release results](docs/Converter_Studio_v0.4.3_Loop_Verification.csv) identify each input, page, measured quantity, printed value, calculation, difference and tolerance.
 
 | Converter family | Worked cases | Checks passed |
 | --- | ---: | ---: |
@@ -126,7 +155,7 @@ The nominal Chapter 10 buck has a 4.989 kHz Tv crossover, 78.39° of phase margi
 
 1. Choose **Open example** and press **F5**. This loads the ideal 11 V to 5 V, 5 A buck from §11.3. The default **Build design** workflow may include device losses.
 2. Open **Bode plots**. Select **Gvg · Line to output** and **All three models**. Enter **20 kHz** in the probe and press Enter. The line gain at 20 kHz illustrates why the choice of feedforward model matters.
-3. Select **Equations**. Switch between **Analytical** and **Refined** to see how the two feedforward functions change. The panel on the right gives the parameters of your design in SI units. **Copy text** copies the formulas, definitions and values. **Save LaTeX** exports a standalone typeset source document.
+3. Select **Equations**. Select **Compare models** to see how the feedforward terms change between **Pocket** and **Refined**. The panel on the right gives the parameters of your design in SI units. **Copy text** copies the formulas, definitions and values. **Save LaTeX** exports a standalone typeset source document.
 4. Under **Book checks**, select **Buck · 11 V to 5 V, 5 A**. Find §13.4, p. 86. The comparison evaluates the precise frequencies in the table. The live cursor interpolates between samples, so its final digit can differ.
 
 | Buck line gain at 20 kHz | Book, dB | Studio, dB |
@@ -148,17 +177,33 @@ The **Bode plots** and **Equations** views describe the power stage with the pea
 | Gvc | Output voltage per volt of comparator command | All seven families |
 | Gvg | Output voltage per volt of line perturbation, also called audio susceptibility | All seven families |
 | Zo | Voltage per ampere injected **into** the load node | All seven families |
-| Zin | Source voltage per ampere drawn from the source | Exact model where source current is available |
+| Zin | Source voltage per ampere drawn from the source | CCM buck analytical and refined, plus exact where source current is available |
 | Ti | Current-loop return ratio at the duty injection point | Eq. 8.1, ideal one-phase CCM buck without turn-off delay or a second output stage |
 | Hs, Zs | Unloaded input-filter voltage transfer and source impedance | Designs with an input filter |
 
 For a second output LC stage, choose **Load** or **First bank** for the voltage measurement. The current injection for Zo stays at the load. This measurement selector is independent of the voltage-loop feedback network.
 
-![Boost command-to-output equation with its right-half-plane zero](docs/Transfer_function.png)
+### Inspect a synchronous buck
+
+For an ordinary buck, **Book form** shows the commanded current, output impedance Z, sampled response Fh, current-source resistance Rx and line term gx from Chapters 7–8. The pole and zero approximation is labeled separately. **Full equations** follows the expressions used to compute the plot. **Compare models** puts the headline equations together and retains the definitions for each model.
+
+![Buck in the book's notation](docs/Transfer_function.png)
+
+Choose **DC equations** for the steady-state balances, slopes, timing and solved values. Changing the comparison re-solves the temporary operating point. **No dead time** removes switch and rectifier dead times where modeled. **No delays** removes turn-off and sense-filter delay. **Zero timing** combines these while retaining blanking. **Ideal buck stage** additionally removes switch drops and inductor DCR while retaining the selected ramp, external networks and capacitor ESR. These choices depend on the design. A synchronous buck already assumes complementary switching, so removing dead time alone has no numerical effect there.
+
+![DC operating point and equations](docs/DC_equations.png)
+
+### Plot buck input impedance
+
+The default synchronous buck now uses a Q1/Q2 circuit for the switching response, including on-resistance, winding DCR and the modeled sense pole. Open **Bode plots → Zin** for the voltage-loop-open result. Under **Voltage loop**, select **Zin** for the closed response. Positive current enters the source port. A negative incremental input resistance appears near ±180° phase.
+
+![Input impedance of the default synchronous buck](docs/Input_impedance.png)
+
+The Chapter 25 expression averages the input current pulses. It sums the currents in balanced CCM phases. With an input filter, Zin is referred to the upstream bus, including series impedance and the shunt network. The open-loop analytical and refined responses differ in their feedforward terms. Closed-loop analytical Zin uses the selected feedback tap. For exact closed-loop Zin the switching netlist must support load sensing. The interleaved event model has no source-current output. DCM input impedance requires a supported switching solution.
 
 ### Choosing a model
 
-- **Analytical** evaluates a symbolic expression built from the book's operating point. It retains the exponential delay, sampling gain and topology-specific terms. The exact same expression graph generates the definitions in **Equations**. The app expresses the converter as a controlled current source feeding the actual capacitor and load admittances. This form also supports parallel ESR branches, a shunt across the filter inductor, a second LC stage and local incremental conductance for constant-current and constant-power loads. ESL is excluded. When present, the input filter sets the DC bus voltage. Its dynamic interaction with the converter is excluded from this curve.
+- **Analytical** evaluates a symbolic expression built from the book's operating point. It retains the exponential delay, sampling gain and topology-specific terms. The exact same expression graph generates the definitions in **Equations**. The app expresses the converter as a controlled current source feeding the actual capacitor and load admittances. This form also supports parallel ESR branches, a shunt across the filter inductor, a second LC stage and local incremental conductance for constant-current and constant-power loads. ESL is excluded. When present, the input filter sets the DC bus voltage. The stage voltage transfers omit filter dynamics. The analytical buck Zin calculation reconnects the input filter at the source port.
 - **Refined** replaces the constant feedforward coefficients with frequency-dependent functions for CCM buck and conventional forward stages. The solution retains turn-off delay and the primary magnetizing term where applicable.
 - **Exact** calls the supplied switching model for the selected circuit and injected frequency. It includes the input filter when supported. Its **Equations** view shows the periodic matrix relation. Switching times and state transitions are evaluated at each frequency. For the closed-loop version, choose **Voltage loop**.
 - Buck, conventional forward and flyback use the book’s packet models in discontinuous conduction. For boost and inverting buck-boost in DCM the companion supplies only an event solution. The app offers Exact for those points. A configuration without a matching event model shows only the applicable methods or an explanation.
@@ -179,7 +224,7 @@ Choose **Book checks** to run the comparison again. Filter by topology and **Fre
 | Flyback | 4 | 39 / 39 |
 | **Total** | **38** | **284 / 285** |
 
-The [worked-example CSV](docs/Converter_Studio_v0.4.2_Verification.csv) separates **175 of 176** printed frequency checks and **109 of 109** values read from plotted curves. It also retains **308 of 308** baseline checks of operating points, network and plant quantities, and waveforms. The combined run covers 54 operating conditions and passes 592 of 593 comparisons. Certain DC gains and corner frequencies occur in both sets. Each row identifies the reference and method.
+The [worked-example CSV](docs/Converter_Studio_v0.4.3_Verification.csv) separates **175 of 176** printed frequency checks and **109 of 109** values read from plotted curves. It also retains **308 of 308** baseline checks of operating points, network and plant quantities, and waveforms. The combined run covers 54 operating conditions and passes 592 of 593 comparisons. Certain DC gains and corner frequencies occur in both sets. Each row identifies the reference and method.
 
 **One printed difference remains.** For the two-switch forward converter at 36 V and 0.1 A, §26.8 on p. 344 prints an exact DC gain of 84.2 V/V. Both the app and a direct call to the supplied companion give 84.146941 V/V. That is 0.053059 V/V below the printed value, exceeding the ±0.05 V/V rounding tolerance by 0.003059 V/V. The hand-model estimate of 84.182591 V/V rounds to 84.2. The comparison retains the original tolerance and the separate model results.
 
@@ -187,7 +232,9 @@ The [worked-example CSV](docs/Converter_Studio_v0.4.2_Verification.csv) separate
 
 For printed values the tolerance is half the last displayed digit. Defined ratios use numerical precision and mode flags must match exactly. The graph estimates use the supplied PDF’s vector paths, logarithmic frequency interpolation and labeled axes. Each has an explicit readout tolerance, generally 0.25 dB or 1°. The impedance graphs have their own tolerances in ohms. Phase comparisons allow equivalent angles separated by full turns. Frequency checks use the exact requested point, including the companion’s near-DC convention for the event solver.
 
-The [complex sweep CSV](docs/Converter_Studio_v0.4.2_Sweeps.csv) is a separate software consistency test. **453 of 453 curves passed** across 57,078 complex samples. Each curve uses DC, 121 logarithmic points through 0.499 Fs and four points above half the clock rate. The test compares complex responses, including the factored analytical expression on the screen, with direct companion calls or Eq. 8.1. The threshold is 10⁻¹¹ plus 10⁻⁸ times the reference magnitude. The exact adapter uses the same solver as its reference. This verifies the implementation and does not establish accuracy against hardware.
+The [block verification CSV](docs/Block_Verification.csv) records **74 of 74 diagram checks** across the same 54 published conditions. The test checks the signed voltage return from the conducting intervals. At 72 analytical points it reconstructs Gvc, Gvg and Zo from the displayed port and network definitions at 61 frequencies per model and compares them with the supplied companion. The two event-only DCM boost and inverting cases check the three gate states and idle fraction. This is a consistency test separate from the printed comparisons.
+
+The [complex sweep CSV](docs/Converter_Studio_v0.4.3_Sweeps.csv) is a separate software consistency test. **463 of 463 curves passed** across 58,338 complex samples. Each curve uses DC, 121 logarithmic points through 0.499 Fs and four points above half the clock rate. The test compares complex responses, including the factored analytical expression on the screen, with direct companion calls or independently evaluated formulas from Chapters 8 and 25. The threshold is 10⁻¹¹ plus 10⁻⁸ times the reference magnitude. The exact adapter uses the same solver as its reference. This verifies the implementation and does not establish accuracy against hardware.
 
 ## Reproduce a worked example
 
@@ -271,10 +318,11 @@ Run the checks from the extracted application folder with the Python environment
 python verify_loops.py loop_verification.csv
 python verify_book.py verification.csv
 python verify_sweeps.py sweeps.csv
+python verify_blocks.py blocks.csv
 python -m unittest discover -v
 ```
 
-The first three commands work without a display. They exit with status 1 if a comparison fails. The voltage-loop comparison returns 1 because it retains the p. 186 difference. The earlier plant comparison returns 1 for the p. 344 difference. The sweep comparison returns 0. The unit tests separately check that the known differences remain visible and no new mismatches appear.
+The first four commands work without a display. They exit with status 1 if a comparison fails. The voltage-loop comparison returns 1 because it retains the p. 186 difference. The earlier plant comparison returns 1 for the p. 344 difference. The sweep and diagram comparisons return 0. The unit tests separately check that the known differences remain visible and no new mismatches appear.
 
 For an optional independent reading of the PDF curves, install PyMuPDF and run `python docs/read_book_graphs.py "path to the supplied PDF"`. This helper checks the PDF identity because it relies on the order of the vector objects in this edition. The app itself needs only NumPy, SciPy and Tkinter.
 

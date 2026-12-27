@@ -1,5 +1,13 @@
 # Converter Studio release notes
 
+## 0.4.3
+
+- Split the power-stage drive and the subtractive inductor feedback into visible blocks. Use the local capacitor voltage, correct duty fraction or DCM gate for the selected circuit. Distinguish signal perturbations with hats and keep operating-point quantities separate.
+- Open a resizable block inspector with internal diagrams, local equations, parameter values, model limits and simplified expressions. Added zoom, pan, fit, expansion and a separate area for damping networks.
+- Added DC balances, book notation, cross-model comparison and copy-only simplifications to Equations. Enlarged the typesetting and updated text and LaTeX exports.
+- Added the Chapter 25 buck input-current law and physical single-phase synchronous buck switching circuit. Analytical input impedance includes balanced CCM phases. The switching solution omits buck dead-time diode conduction and cannot measure interleaved input impedance.
+- Verification passed 74/74 diagram checks and 463/463 complex sweeps. The printed comparisons retain two differences. The p. 344 forward DCM gain is 84.14694 V/V against 84.2 ± 0.05 V/V. The pp. 186–187 active-clamp analyzer crossover is 15,146.956 Hz against 15,200 ± 50 Hz. The original tolerances and supplied companion source remain unchanged.
+
 ## 0.4.2
 
 This release carries forward the 0.4.1 fixes.

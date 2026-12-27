@@ -52,7 +52,8 @@ def _configuration(d, r, settings):
     if isinstance(m, pcm.Buck) and m.diode:
         raise ValueError('The diode buck event netlist supports load feedback only.')
     if isinstance(m, pcm.Forward) and (m.sr or not m.ccm):
-        raise ValueError('The forward event netlist supports load feedback only.')
+        stage='synchronous buck' if d['top']=='buck' else 'forward'
+        raise ValueError(f'The {stage} event netlist supports load feedback only.')
     if sense == 'split':
         tau, k = _positive(settings, 'tau'), _positive(settings, 'k')
         if k < 1:

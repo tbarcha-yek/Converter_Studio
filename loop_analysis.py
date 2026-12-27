@@ -7,6 +7,7 @@ from scipy.optimize import brentq
 
 from analysis import analyze
 from frequency import methods
+from symbolic import transfer
 from loop_design import synthesize, components, ordinary, compensator, closed, optocoupler
 from loop_event import solve_event, event_channels, event_metrics, event_series
 from loop_settings import attach
@@ -199,7 +200,9 @@ def calculate(d,settings,mode='manual',verification=False):
     if 'lf' in doc['parts'] and p['sense']=='split' and p['k']==1:
         notes.append('k = 1 is a limiting transfer. Use k above one for a finite Rh and Ch.')
     if 'lg' in doc['parts']:
-        notes.append('The analytical curve omits the input filter. The switching solution includes its dynamics.')
+        notes.append('The analytical loop gain omits the input filter. The switching solution includes its dynamics.')
+    if doc['top']=='buck' and r.model.ccm:
+        notes.append('Analytical Zin uses the averaged switch current of Eq. 25.2, including the selected feedback tap and any input filter. Switching Zin retains pulse timing.')
     if 'blocking' in doc['parts']:
         notes.append('The analytical curve omits the DC blocking capacitor dynamics.')
     if doc['top']=='bb':
@@ -312,7 +315,11 @@ def plot_data(result,kind):
     series={}
     if result.orbit is not None and not result.channels[kind]:
         series['Switching']=trace(kind)
-    if kind!='Zin' and 'Analytical' in data:
+    if kind=='Zin' and d['top']=='buck' and r.model.ccm and 'Analytical' in data:
+        # Eq. 25.2. Close the voltage loop at the converter cut before
+        # connecting the filter. This uses the same tap as the Tv plot.
+        series['Analytical']=transfer(d,r,'Zin').evaluate(1j*math.tau*hz,Tv=data['Analytical'])
+    elif kind!='Zin' and 'Analytical' in data:
         series['Analytical']=closed(d,r,p,hz,kind)
     if not series:trace(kind)
     return series,'V/V' if kind=='Gvg' else 'Ω',None,kind

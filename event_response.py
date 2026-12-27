@@ -10,7 +10,7 @@ from threading import local
 import numpy as np
 
 import pcm_models as pcm
-from checked_event import checked_event
+from checked_event import checked_event, direct_sync_buck
 from analysis import _base, source
 from exact_check import _eligible, _orbit
 
@@ -35,7 +35,7 @@ def _ports(d, r, at):
         # and CPL then select the companion netlist explicitly in _solve.
         if d['phases'] > 1:
             raise ValueError('The event model of a constant-current or constant-power load needs a single phase.')
-        if isinstance(m, pcm.Forward) and ('lf' in p or np.ndim(m.C)):
+        if isinstance(m, pcm.Forward) and not direct_sync_buck(d,m) and ('lf' in p or np.ndim(m.C)):
             raise ValueError('The forward netlist for this load requires one capacitor branch and no second LC stage.')
         p_check = dict(p, load=dict(p['load'], type='Resistive'))
         _eligible(dict(d, parts=p_check), m)
@@ -47,8 +47,8 @@ def _ports(d, r, at):
                 raise ValueError('Combine parallel ideal capacitors into one zero-ESR branch per bank.')
     options = dict.fromkeys(_CHANNELS, '')
     if d['phases'] > 1:
-        options['Zin'] = 'The interleaved event model does not calculate source current. Zin requires a single phase.'
-    elif isinstance(m, pcm.Forward) and ('lf' in p or np.ndim(m.C)):
+        options['Zin'] = 'The interleaved event model does not calculate source current. Switching Zin requires one phase.'
+    elif isinstance(m, pcm.Forward) and not direct_sync_buck(d,m) and ('lf' in p or np.ndim(m.C)):
         options['Zin'] = 'Zin uses the forward netlist, which needs one output capacitor branch and no second LC stage.'
     return options
 

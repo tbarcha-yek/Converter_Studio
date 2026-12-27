@@ -143,7 +143,7 @@ class EventResponses(unittest.TestCase):
         self.assertFalse(event_options(d2,r2,'first')['Zo'])
         self.assertTrue(np.isfinite(event_curve(d2,r2,'Zo',1e3,'first')).all())
         mixed,_ = design.insert_cap(self.projects['boost'])
-        lossy = design.make('buck',rect='MOSFET')
+        lossy = design.make('buck','multi',rect='MOSFET')
         esl = deepcopy(self.projects['buck'])
         esl['parts']['c1']['esl']=1.
         esl_result = analysis.analyze(esl)

@@ -292,9 +292,37 @@ class WindowTests(unittest.TestCase):
         self.assertIsNone(a.results)
         self.assertIsNone(v.pending_id)
 
+    def test_buck_input_impedance_plots(self):
+        import time
+        for variant in ('single','multi'):
+            with self.subTest(variant=variant):
+                a=self.app
+                a.build(m.make('buck',variant,rect='MOSFET'))
+                a.analyze()
+                self.root.update()
+                self.click_text('Bode plots')
+                view=a.results.frequency
+                view.switch('ch','Zin')
+                view.span=(10.,20000.,41)
+                models=('pocket','exact','refined') if variant=='single' else ('pocket','refined')
+                view.switch('models',models)
+                limit=time.monotonic()+15
+                while view.pending and time.monotonic()<limit:
+                    self.root.update()
+                    time.sleep(.01)
+                self.assertIsNone(view.notice)
+                self.assertEqual(view.data.channel,'Zin')
+                self.assertEqual(view.data.at,'source')
+                self.assertEqual(len(view.data.responses),len(models))
+                self.assertTrue(all(row[0].real<0 for row in view.data.responses.values()))
+                a.back_to_editor()
+
     def test_select_unavailable_and_return(self):
         from book_cases import cases
-        self.app.build(next(x.design for x in cases() if x.key=='multi'))
+        # A conventional forward with a second bank lacks an input-current
+        # netlist. Balanced multiphase bucks now have an analytical Zin.
+        d=m.toggle(next(x.design for x in cases() if x.key=='two'),'post',True)
+        self.app.build(d)
         self.app.analyze()
         self.root.update()
         self.click_text('Bode plots')

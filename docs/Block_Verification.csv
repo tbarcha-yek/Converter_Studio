@@ -1,0 +1,75 @@
+﻿Case,Topology,Variant,Mode,Book reference,Model,Return factor,Voltage path,Max complex error,Frequencies,Check,Result
+buck,Buck,Buck · Single phase,CCM,Eq. 1.2,pocket,1,-1,1.3506446028928517e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+buck,Buck,Buck · Single phase,CCM,Eq. 1.2,refined,1,-1,9.485749680535094e-16,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+post,Buck,Buck · Single phase,CCM,Eq. 1.2 · §16.3,pocket,1,-1,1.3732700395566711e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+post,Buck,Buck · Single phase,CCM,Eq. 1.2 · §16.3,refined,1,-1,1.3334236103572998e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+multi,Buck,Buck · 4 phases,CCM,Eq. 1.2 · §17.4,pocket,1,-1,4.443059973708341e-16,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+multi,Buck,Buck · 4 phases,CCM,Eq. 1.2 · §17.4,refined,1,-1,4.440900568822021e-16,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+two,Forward,Forward · Two-switch,CCM,Eq. 18.6,pocket,1,-1,3.794299872214038e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+two,Forward,Forward · Two-switch,CCM,Eq. 18.6,refined,1,-1,2.9666355841421135e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+reset,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,pocket,1,-1,3.552720455057617e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+reset,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,refined,1,-1,2.957737541982996e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+half,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,pocket,1,-1,3.614624287906422e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+half,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,refined,1,-1,3.973324607502497e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+clamp,Forward,Forward · Active clamp,CCM,Eq. 18.6 · §19.4,pocket,1,-1,2.808666774861361e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+push,Push-pull,Push-pull · Center tap,CCM,§20.4,pocket,1,-1,2.664544294103161e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+doubler,Push-pull,Push-pull · Current doubler,CCM,§20.4 · §20.5,pocket,1,-1,1.784146017590271e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+pwm,Full bridge,Full bridge · Hard-switched PWM · Center tap,CCM,§20.7,pocket,1,-1,1.7798229048217483e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+shift,Full bridge,Full bridge · Phase-shifted · Center tap,CCM,§20.7,pocket,1,-1,2.6651134375294657e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+shift_dbl,Full bridge,Full bridge · Phase-shifted · Current doubler,CCM,§20.7 · §20.5,pocket,1,-1,2.6737711109153337e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_two,Forward,Forward · Two-switch,CCM,Eq. 18.6,pocket,1,-1,2.9790409838967277e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_two,Forward,Forward · Two-switch,CCM,Eq. 18.6,refined,1,-1,2.9667005160825203e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_reset,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,pocket,1,-1,2.6651134375294657e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_reset,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,refined,1,-1,2.9400718112062774e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_clamp,Forward,Forward · Active clamp,CCM,Eq. 18.6 · §19.4,pocket,1,-1,4.4408975195081804e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_push,Push-pull,Push-pull · Center tap,CCM,§20.4,pocket,1,-1,1.9860273225978185e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_doubler,Push-pull,Push-pull · Current doubler,CCM,§20.4 · §20.5,pocket,1,-1,1.7798229048217483e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_pwm,Full bridge,Full bridge · Hard-switched PWM · Center tap,CCM,§20.7,pocket,1,-1,2.7465400791133423e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_shift,Full bridge,Full bridge · Phase-shifted · Center tap,CCM,§20.7,pocket,1,-1,2.6651134375294657e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_shift_dbl,Full bridge,Full bridge · Phase-shifted · Current doubler,CCM,§20.7 · §20.5,pocket,1,-1,2.6651134375294657e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_reversal,Forward,Forward · Two-switch,Forced CCM,Eq. 18.6,pocket,1,-1,1.0805156823142814e-14,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+sr_reversal,Forward,Forward · Two-switch,Forced CCM,Eq. 18.6,refined,1,-1,7.135246716388282e-12,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+boost,Boost,Boost,CCM,Eq. 22.8,pocket,D′ = 1 − D,-0.4484791206,1.854570987253821e-14,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+bb,Inverting buck-boost,Inverting buck-boost,CCM,§23.2 · Eq. 22.8,pocket,D′ = 1 − D,-0.4312408336,1.0695084443661335e-14,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+boost_dcm,Boost,Boost,DCM,Eq. 22.8 · switching orbit,Event,q(t),gated,,0,"Rise, fall and idle gate only",PASS
+bb_dcm,Inverting buck-boost,Inverting buck-boost,DCM,§23.2 · Eq. 22.8 · switching orbit,Event,q(t),gated,,0,"Rise, fall and idle gate only",PASS
+fly_a,Flyback,Flyback · Single switch + RCD,CCM,§§24.2–3,pocket,D′ = 1 − De,-0.5316148605,8.881957667654816e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+fly_b,Flyback,Flyback · Single switch + RCD,DCM,§§24.2–3 · §24.4,pocket,q(t),gated,3.66205343881779e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+fly_c,Flyback,Flyback · Two-switch,CCM,§§24.2–3 · §24.12,pocket,D′ = 1 − De,-0.629222375,5.329233146045158e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_68_0,Forward,Forward · Two-switch,CCM,Eq. 18.6,pocket,1,-1,3.5527153728659915e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_68_0,Forward,Forward · Two-switch,CCM,Eq. 18.6,refined,1,-1,2.9577159367566903e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_68_15,Forward,Forward · Two-switch,CCM,Eq. 18.6,pocket,1,-1,3.5527153728659915e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_68_15,Forward,Forward · Two-switch,CCM,Eq. 18.6,refined,1,-1,2.9577159367566903e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_68_82,Forward,Forward · Two-switch,CCM,Eq. 18.6,pocket,1,-1,3.5527153728659915e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_68_82,Forward,Forward · Two-switch,CCM,Eq. 18.6,refined,1,-1,2.9577159367566903e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_1068_0,Forward,Forward · Two-switch,CCM,Eq. 18.6,pocket,1,-1,3.5527153728659915e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_1068_0,Forward,Forward · Two-switch,CCM,Eq. 18.6,refined,1,-1,2.9577159367566903e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_1068_15,Forward,Forward · Two-switch,CCM,Eq. 18.6,pocket,1,-1,3.5527153728659915e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_1068_15,Forward,Forward · Two-switch,CCM,Eq. 18.6,refined,1,-1,2.9577159367566903e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_1068_82,Forward,Forward · Two-switch,CCM,Eq. 18.6,pocket,1,-1,3.5527153728659915e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+input_1068_82,Forward,Forward · Two-switch,CCM,Eq. 18.6,refined,1,-1,2.9577159367566903e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+buck_dcm,Buck,Buck · Single phase,DCM,Eq. 1.2 · §26.2,pocket,q(t),gated,5.329070518200751e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+forward_dcm,Forward,Forward · Two-switch,DCM,Eq. 18.6 · §26.8,pocket,q(t),gated,1.5888218580782548e-14,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+aux,Buck,Buck · Single phase,DCM,Eq. 1.2 · §26.2,pocket,q(t),gated,7.944109290391274e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+two_36,Forward,Forward · Two-switch,CCM,Eq. 18.6,pocket,1,-1,1.7798229048217483e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+two_36,Forward,Forward · Two-switch,CCM,Eq. 18.6,refined,1,-1,2.770214369058141e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+reset_36,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,pocket,1,-1,3.614624287906422e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+reset_36,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,refined,1,-1,2.779112675246385e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+half_36,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,pocket,1,-1,3.554447978966673e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+half_36,Forward,Forward · Reset winding,CCM,Eq. 18.6 · §18.10,refined,1,-1,3.687519161835168e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+clamp_36,Forward,Forward · Active clamp,CCM,Eq. 18.6 · §19.4,pocket,1,-1,3.552720455057617e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+push_36,Push-pull,Push-pull · Center tap,CCM,§20.4,pocket,1,-1,3.580361673049448e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+boost_36,Boost,Boost,CCM,Eq. 22.8,pocket,D′ = 1 − D,-0.7383090379,1.888293221827313e-14,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+bb_36,Inverting buck-boost,Inverting buck-boost,CCM,§23.2 · Eq. 22.8,pocket,D′ = 1 − D,-0.5551453719,1.0805156823142814e-14,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+fly_a_36,Flyback,Flyback · Single switch + RCD,CCM,§§24.2–3,pocket,D′ = 1 − De,-0.6517560606,5.3316719684500096e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+fly_b_36,Flyback,Flyback · Single switch + RCD,DCM,§§24.2–3 · §24.4,pocket,q(t),gated,5.3302268750589315e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+fly_c_36,Flyback,Flyback · Two-switch,CCM,§§24.2–3 · §24.12,pocket,D′ = 1 − De,-0.7370847743,7.105644194726877e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+buck_td1,Buck,Buck · Single phase,CCM,Eq. 1.2,pocket,1,-1,1.3322856994638522e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+buck_td1,Buck,Buck · Single phase,CCM,Eq. 1.2,refined,1,-1,7.989322400024888e-13,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+buck_td2,Buck,Buck · Single phase,CCM,Eq. 1.2,pocket,1,-1,8.899114524108741e-16,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+buck_td2,Buck,Buck · Single phase,CCM,Eq. 1.2,refined,1,-1,1.4566191836748152e-12,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+forward_1a,Forward,Forward · Two-switch,DCM,Eq. 18.6 · §26.8,pocket,q(t),gated,7.32410687763558e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+push_36_light,Push-pull,Push-pull · Center tap,CCM,§20.4,pocket,1,-1,7.105427357601002e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+doubler_36_light,Push-pull,Push-pull · Current doubler,CCM,§20.4 · §20.5,pocket,1,-1,3.66205343881779e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+pwm_36_light,Full bridge,Full bridge · Hard-switched PWM · Center tap,CCM,§20.7,pocket,1,-1,8.882478059288707e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS
+shift_36_light,Full bridge,Full bridge · Phase-shifted · Center tap,CCM,§20.7,pocket,1,-1,5.402578411571407e-15,61,"Voltage path and reconstructed Gvc, Gvg, Zo",PASS

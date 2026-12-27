@@ -140,5 +140,5 @@ class FrequencyTests(unittest.TestCase):
             for ch in ('Gvc','Gvg','Zo'):
                 self.assertTrue(np.isfinite(transfer(d,r,ch).response([0,100,10000])).all())
         d,r=self.project('multi')
-        self.assertFalse(methods(d,r,'Zin'))
+        self.assertEqual(set(methods(d,r,'Zin')),{'pocket','refined'})
         self.assertTrue(methods(d,r,'Gvc'))

@@ -41,6 +41,25 @@ def reference(d,r,at,ch,method,hz,cache):
     if ch=='Ti':
         z=m.Znet(s)[0]
         return (m.L*m.He(s)/m.Ts-z/2)/(m.mcDp*(s*m.L+z))
+    if ch=='Zin' and method!='exact':
+        # Eq. 25.2. Recover inductor current from the companion's Gvg
+        # and driving-point impedance, independently of the symbolic graph.
+        line=getattr(pcm,method)(m,s,'first')[1]
+        z=m.Znet(s)[0]
+        n=d['phases']
+        if isinstance(m,pcm.Forward):
+            # Unity-ratio lossy hand model uses the network of one phase.
+            z=z/n
+            vap=m.Von+m.Voff
+            re=m.RL+m.D*m.Ron+(1-m.D)*m.rF2
+        else:
+            vap,re=m.Vg,0.
+        il=r.values['Io']
+        y=-m.D*il/vap+(m.D+il/vap*(z+(s*m.L+re)/n))*line/z
+        if src:
+            series,shunt=src._ladder(s)
+            return series+1/(shunt+y)
+        return 1/y
     if method!='exact':
         values=getattr(pcm,method)(m,s,at)
         return values[('Gvc','Gvg','Zo').index(ch)]
