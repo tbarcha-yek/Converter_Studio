@@ -6,10 +6,12 @@ with one or several phases and with or without a second filter stage, and the fo
 converter with a reset winding, with two switches or with an active clamp, the push-pull
 and full-bridge converters, with diodes or with transistors as rectifiers, the boost, the
 inverting buck-boost and the flyback converter; of each of them behind an input filter or
-with a load of constant power; of what a controller on the secondary side needs, a
-current transformer or a sense resistor there, and a flybuck or flyback converter for its
-supply; and of the TL431 and the optocoupler that lead the error signal to a controller on
-the primary side. Companion to the pocketbook "Peak Current-Mode Control".
+with a load of constant power; with everything that stands between the current and the
+comparator, a shunt with its inductance, filter and amplifier or a current transformer; of
+the flybuck or flyback converter that supplies a controller on the secondary side; and of
+the TL431 and the optocoupler that lead the error signal to a controller on
+the primary side. For any of them, the worst case over the spread of its parts. Companion to
+the pocketbook "Peak Current-Mode Control".
 
 Scope: constant switching frequency, trailing-edge modulation (the clock turns the
 switch on, the comparator turns it off), LC filter with capacitor ESR, resistive load.
@@ -21,16 +23,19 @@ Buck(...) has ideal switches. Its options:
   td, tb     turn-off delay (comparator trips, the switch opens td later) and
              leading-edge blanking time, in seconds
   Lf, Cf     a second filter stage between the first capacitor and the load, with
-             RLf the resistance of Lf and Rcf the ESR of Cf
+             RLf the resistance of Lf and Rcf the ESR of Cf (Chapter 16). All converters
+             below take one, except the Flybuck and a Flyback with two outputs
   C and Cf may each be a list of capacitors in parallel, Rc and Rcf then being the
   list of their ESRs. A damping branch is one more capacitor with a large ESR.
-  (Buck and Forward take such lists; the other converters take one capacitor.)
+  (C is a list for Buck and Forward only; the other converters take one first capacitor.)
   phases     N phases with uncoupled inductors on one output capacitor, their clocks
              1/N of a period apart, all comparators on one control voltage (Chapter 17).
              L, Ri and the ramp are those of one phase, R is the load. L and Ri may each
              be a list with one value per phase. The hand models are for equal phases;
              for unequal ones Exact gives currents(), multipliers(), stable() and
              gain_margin().
+  Dmax       the controller's duty limit: the comparator has to trip before Dmax Ts after
+             the clock. 1, the default, stands for a controller without one
   diode      True: the lower switch conducts one way only, a diode or a transistor that
              is turned off when its current reaches zero (Chapter 26; one phase). Below
              the load current Iocrit the inductor current then stops in every period, and
@@ -54,8 +59,9 @@ with the current sensed on the primary side. Besides td, tb, Lf and Cf it takes
   tf         time constant of an RC filter on the sensed current
   Dmax       the controller's duty limit: the comparator has to trip before Dmax Ts
              after the clock, and the switch conducts td longer. This is so in every
-             class. The transformer's own limit, f.Dreset, is tested on the conduction:
-             0.5 with two switches, 1/(1 + nr) with a reset winding (kind and nr, below)
+             class that takes Dmax. The transformer's own limit, f.Dreset, is tested on
+             the conduction: 0.5 with two switches, 1/(1 + nr) with a reset winding (kind
+             and nr, below)
 Vo is the regulated voltage; the duty cycle follows from it and from the losses. With
 n = 1 and without Lm and Llk a Forward is a buck converter with losses. With diodes its
 inductor current stops in every period below the load current Iocrit; ccm is then False,
@@ -79,7 +85,6 @@ Circuit: the converter as a netlist, followed exactly from one switching event t
 next (the rectifiers' own events too), with the methods listed below and with wave() for
 the waveforms of a period. Net and Circuit take other circuits as well: see their text.
 
-
 PushPull(...) and FullBridge(...) are the converters of Chapter 20. Fs is the clock
 frequency: comparator and ramp restart Fs times per second, each transistor switches at
 Fs/2, and the output filter sees Fs. They take the arguments of ActiveClamp that apply
@@ -92,7 +97,6 @@ secondary) and
   Lr, shifted, tdz, Cb   (FullBridge) inductance in series with the primary; phase-shifted
              operation with the dead time tdz; a capacitor in series with the primary
 pocket(c, s) is the hand model of Chapter 20; Exact(c) and Exact(c, comp) return a Circuit.
-
 
 Transistors as rectifiers (Chapter 21). Forward, ActiveClamp, PushPull and FullBridge take
   sr         True: a transistor in place of each rectifier diode. rF is then its
@@ -181,7 +185,9 @@ models have no input side. The exact models have it, for every converter:
                     power, whatever its voltage, and the rest as a resistor
     e.Zin(s)        input impedance vg/iin, of the closed voltage loop if a compensator was
                     given, unless closed=False; e.Iin() the mean input current
-Both work with the voltage loop on the load voltage and, for a Buck, with one phase.
+Both work for a Buck with one phase, a load of constant power for one with several phases as
+well. To an input filter, which is slow against the clock, N equal phases look like one phase
+with L/N and Ri/N.
 
 Voltage loop open (current loop closed), at complex frequencies s in rad/s:
     pocket(b, s)    the pocketbook's complete model: exact H_e, constant k_f and k_r
@@ -197,24 +203,43 @@ refined are the models of the buck that its output inductor sees (f.buck()), at 
 duty cycle; Exact follows the circuits of commutation, on-time and off-time in turn. In
 discontinuous conduction there is one hand model, pocket.
 
-The controller on the secondary side (Chapter 27). Forward, ActiveClamp, PushPull, FullBridge
-and Flyback take
-  ct         a CurrentTransformer(N, L, VF, rF, Vz, sync): the current reaches the comparator
-             through N turns of the inductance L, a diode with the drop VF (and rF) and the
-             burden resistor N Ri; the clamp Vz resets the core while the switch is off. Its
-             own magnetizing current makes the signal droop. Sd is the slope of the droop at
+Sensing the current (Chapter 27). Without more, the comparator gets Ri times the current. Every
+converter above, and the Flybuck below, takes
+  shunt      Shunt(Rs, Ls, RC, fa, place, ke): a resistor Rs with its own inductance Ls, a
+             filter with the time constant RC, an amplifier with the bandwidth fa (a list for
+             several poles; its gain follows from Ri/Rs). place says where: "switch" in the lead
+             of the switch, "inductor" in line with the inductor, "low" under the lower switch
+             of a Buck, whose valley current is held at the clock and continued with a ramp made
+             from the voltages, ke times as steep as the true one
+             Shunt.winding(L, Rw, RC, fa) is the resistance Rw of the inductor's own winding,
+             behind a resistor and a capacitor across it
+Vc, mcDp and Qp are then what is left of them behind the shunt, c.seen the part that the
+comparator is shown of an error of the current, c.tbmin the blanking time that the spike of Ls
+asks for, by hand, c.hand the converter without a shunt that the hand model works with. Rs itself
+is not in the power stage: add it to Rpri, RL or Ron. For several phases place is "inductor".
+In discontinuous conduction the hand model wants a signal that has settled at the next clock.
+Forward, ActiveClamp, PushPull, FullBridge and Flyback take
+  ct         a CurrentTransformer(N, L, VF, rF, Vz, sync, Rr, Vr, Cw): the current reaches the
+             comparator through N turns of the inductance L, a diode with the drop VF (and rF)
+             and the burden resistor N Ri; the clamp Vz resets the core while the switch is off.
+             Its own magnetizing current makes the signal droop. Sd is the slope of the droop at
              the trip instant (V/s): the hand model takes it off the ramp, and ramp() adds it.
-             tct is the time that the core needs for its reset. The diode blocks a negative
+             tct is the time in which the core is empty, tback the time until it is at rest,
+             which has to fit into the off-time. The diode blocks a negative
              current, as synchronous rectifiers make it at light load: then tneg is the time
              for which the sensed current is negative after the turn-on, and Vzmax the largest
              clamp voltage from which the core still comes back. With sync=True a transistor
-             takes the diode's place, and the current passes both ways
-and all of them but the Flyback
+             takes the diode's place, and the current passes both ways. In place of the clamp
+             (Vz=None), or beside it, a resistor Rr across the winding, a supply Vr behind Rr or
+             the capacitance Cw of the winding resets the core. Ict0 and Ict are its magnetizing
+             current at the turn-on and at the turn-off, Vct the largest voltage in between
+
+The controller on the secondary side (Chapter 28). Forward, ActiveClamp, PushPull and FullBridge
+take
   side       "primary" (the default) or "secondary": the comparator sees the current of the
-             secondary winding (forward converters) or of the output inductor (center tap),
-             Ri is then volts per ampere of that current, and the magnetizing current is not
-             in the signal. A push-pull or a bridge has nothing then that centers its flux:
-             look at multipliers()
+             output inductor, Ri is then volts per ampere of that current, and the magnetizing
+             current is not in the signal. A push-pull or a bridge has nothing then that centers
+             its flux: look at multipliers()
 Flybuck(...) is the isolated buck converter that supplies such a controller, regulated on the
 primary side: a synchronous buck converter whose inductor carries a second winding. It takes
 Vg, Vo, C, Rc, R, Fs, Ri, Se, td, tb, tf and Dmax as Buck does (Vo, C, R: the regulated output,
@@ -234,13 +259,25 @@ Rsec2, VF2, rF2, with Llk1 and Llk2, the leakage inductances of the two outputs.
 is the mean voltage of a node of any solved Circuit.
 
 TL431(c, RLED, C1, ...) is the compensator of a converter c whose controller sits on the
-primary side: a TL431 at the output and an optocoupler across the barrier (Chapter 28).
+primary side: a TL431 at the output and an optocoupler across the barrier (Chapter 29).
 t.comp goes into Exact(c, t.comp); t.kp, t.wz and t.wo are its gain, its zero and the pole of
 the optocoupler; t.IF, t.IK and t.Vk say whether LED and TL431 have the current and the
 voltage that they need, and t.RLmax is the largest LED resistor. TL431.design(c, fx, wz, ...)
 finds RLED and C1 for a crossover. t.loops(T, s) splits a loop gain into its fast and slow
 part and gives what an analyzer reads if only one of the two is broken. The transfer ratio
 CTR is the one at the operating point: use the smallest and the largest.
+
+Worst(build, nominal, limits, at) finds the worst case of a design over the spread of its
+parts, over temperature and age, and over line and load (Chapter 30). build is your function
+that makes converter and compensator from the values, nominal has the values, limits their
+spreads, as factors, and at the operating points. w.report() prints for the margins, the
+crossover and the output impedance the nominal value, the estimate by root-sum-square, the
+worst corner and the parts that matter there; w.corner("gm") has the record of one corner,
+w.back("gm") what a better part would bring, w.count() how many of all corners were computed.
+SPREADS has the spreads that the chapter assumes, parts2(R2, C1, C2, R1=...) makes the Type II
+compensator from its parts, which is what spreads; with gm=... it is the transconductance
+amplifier of a real controller, and kd=... the divider between its output and the comparator
+(Chapter 31).
 
 Voltage loop closed: e = Exact(b, comp), comp = (numerator, denominator) of A(s).
 The compensator acts on the load voltage. With a second stage, sense="first" lets it
@@ -249,6 +286,7 @@ Chapter 16: a resistor R_h from the load and a capacitor C_h from the first capa
 joined in front of the compensator's input resistor R_1. The compensator then acts on
 vs = (vo + s tau v1)/(k (1 + s tau/k)), with tau = R_h C_h and k = 1 + R_h/R_1 (k = 1
 if left out): the load voltage at low frequency, the first capacitor's voltage above.
+All three are there for every converter that takes a second stage.
     e.Tv(s)          ordinary loop gain A(s) vs(s)/vc(s)
     e.Tm(s)          loop gain a network analyzer reads (injection at the compensator output)
     e.Tstar(s)       folded loop gain; the stability limit is where it equals -1
@@ -262,11 +300,16 @@ if left out): the load voltage at low frequency, the first capacitor's voltage a
 e.Gvc(s) stays the plant (voltage loop open) when a compensator is given.
 crossover(e) follows the phase of e.Tv from 10 Hz up and returns the first crossover and
 its phase margin; crossover(e, every=True) lists every crossing of 0 dB that it finds at 600
-frequencies between 10 Hz and 0.499 Fs (fmin and npts change that). With a filter in
-front the loop gain looks healthy also when the converter oscillates: look at e.stable().
+frequencies between 10 Hz and 0.499 Fs (fmin and npts change that) and where the converter
+rings by itself. margins(e) returns what a designer reads off: crossover frequency, phase
+margin and gain margin in dB. If the loop gain crosses 0 dB several times, its phase margin is
+the smallest of all of them. With a filter in front the loop gain looks healthy also when the
+converter oscillates: look at e.stable().
 
-With a second stage Vo is the dc voltage of the first capacitor, D Vg; the load
-voltage is lower by RLf times the load current.
+With a second stage Vo is the dc voltage of the first capacitor (D Vg in a buck
+converter); that of the load, Vload, is lower by RLf times the load current. c.Znet(s)
+gives the impedances Z11, Z21 and Z22 of what the power stage feeds, and
+e.output_ripple() the ripple of the first capacitor's voltage and of the load voltage.
 
 What the script checks. It raises a ValueError that says why, and returns no number,
   - if an argument cannot be right: a value that has to be positive is not, or is no
@@ -275,8 +318,8 @@ What the script checks. It raises a ValueError that says why, and returns no num
   - if the operating point does not exist as described: the comparator would trip
     inside the blanking time (the on-time is then pinned and there is no current loop),
     or later than the duty limit (the hand models test this as the exact ones do), or it
-    would have tripped earlier in the period already, or the core of a forward converter
-    or of a current transformer cannot reset;
+    would have tripped earlier in the period already, on the spike of a shunt for example,
+    or the core of a forward converter or of a current transformer cannot reset;
   - if a model is asked for outside its range: a hand model at a load where the
     rectifiers no longer change over as it assumes (light load with diodes in an active
     clamp, a push-pull, a bridge or a boost converter), or for unequal phases. Exact
@@ -303,8 +346,8 @@ loop gain with its integrator is very large there and not infinite.
 Requires numpy and scipy; tested with Python 3.13, numpy 2.5 and scipy 1.18, and with
 Python 3.12, numpy 2.3 and scipy 1.17. Run the file to print a self-test on the pocketbook's
 examples.
-Its last line counts the cases of _checks(): inputs for which an earlier version of
-this file returned a number that looked right and was not.
+Its last line counts the cases of _checks(): inputs that have to be refused or flagged,
+and results that have to agree with a second way of getting them.
 """
 import itertools
 import sys
@@ -334,6 +377,8 @@ def _need(**kw):
 def _nonneg(**kw):
     """Arguments that must not be negative."""
     for name, v in kw.items():
+        if isinstance(v, _Net):                  # made by _behind
+            continue
         if v is None or not np.all(np.isfinite(v)) or np.any(np.asarray(v, float) < 0):
             raise ValueError("%s must not be negative (got %s)" % (name, _said(v)))
 
@@ -366,6 +411,47 @@ def _stage2(Lf, RLf, Cf, Rcf):
         raise ValueError("RLf and Rcf belong to a second filter stage: give Lf and Cf")
     _given(Lf=Lf)
     _nonneg(RLf=RLf)
+
+
+def _stages(c, Lf, RLf, Cf, Rcf):
+    """What the power stage feeds: its output capacitor and the load, or a second filter stage
+    between the two (Chapters 16 and 24). Vo is the dc voltage of the first capacitor, Vload
+    that of the load, Io the current that the stage delivers; Rdc loads it at dc, and Cdc is
+    all the capacitance behind it."""
+    _stage2(Lf, RLf, Cf, Rcf)
+    c.Lf, c.RLf, c.Cf, c.Rcf = Lf, RLf, Cf, Rcf
+    c.bank1, c.bank2 = _bank(c.C, c.Rc), None if Lf is None else _bank(Cf, Rcf)
+    c.Rdc = c.R + (RLf if Lf is not None else 0.0)
+    c.Cdc = float(sum(x for x, _ in c.bank1 + (c.bank2 or [])))
+    c.Vload = c.Vo if Lf is None else c.Vo*c.R/c.Rdc
+    c.Io = c.Vo/c.Rdc
+
+
+def _beyond(Z, at, Gvc, Gvg, Zo):
+    """The responses of a power stage that feeds the impedance Z11, carried on to the load. A
+    second stage changes nothing else (Chapter 16): the stage sees the voltage of the first
+    capacitor, and the load gets the part Z21/Z11 of it. Z: (Z11, Z21, Z22) of Znet."""
+    Z11, Z21, Z22 = Z
+    if Z21 is Z11:                               # one stage: one node
+        return Gvc, Gvg, Zo
+    h = Z21/Z11
+    if at == "first":
+        return Gvc, Gvg, h*Zo
+    return h*Gvc, h*Gvg, Z22 - h*h*(Z11 - Zo)
+
+
+def _feedback(sense):
+    """The point at which the compensator is connected: "load", "first", or ("split", tau, k)."""
+    if isinstance(sense, str) and sense in ("load", "first"):
+        return sense
+    if not isinstance(sense, str) and len(sense) in (2, 3) and sense[0] == "split":
+        tau, k = float(sense[1]), float(sense[2]) if len(sense) > 2 else 1.0
+        if tau > 0.0 and k >= 1.0 and np.isfinite(tau*k):
+            return ("split", tau, k)
+        raise ValueError("split feedback needs tau = Rh Ch above zero and k = 1 + Rh/R1, 1 or "
+                         "more (got %r)" % (sense,))
+    raise ValueError('sense is "load", "first" (the first output capacitor) or ("split", tau, k) '
+                     '(got %r)' % (sense,))
 
 
 def _one(**kw):
@@ -448,10 +534,10 @@ def _qp(c, m, given, name="m_c D'"):
     alone is stable (the push-pull converter between its two limits, Chapter 20). The
     converter says so at once if a ramp was given and is too small. Without a ramp (the
     usual first step: build the converter, then ask it for ramp()) its hand model says
-    so when it is used."""
+    so when it is used, and one with a shunt when the shunt has been reckoned in."""
     c.Qp = 1.0/(np.pi*(m - 0.5)) if m != 0.5 else np.inf
     c._damp = (name, m, False)
-    if given:
+    if given and getattr(c, "shunt", None) is None:
         _undamped(c)
 
 
@@ -542,6 +628,9 @@ class Buck:
     the equal phase that gives the same sums, N/sum(1/L) and N/sum(1/Ri). The ramp is one
     slope for all phases: with unequal phases give it as Se (mc would refer to that equal
     phase).
+    Dmax: the controller's duty limit; the comparator has to trip before Dmax Ts.
+    shunt: a Shunt, what stands between the current and the comparator (Chapter 27).
+    ramp(Qp): the ramp Se for a wanted Q_p, with what the shunt adds to it or takes away.
     diode: the lower switch conducts one way only, a diode or a transistor that is turned off
     when its current reaches zero (one phase; Chapter 26). Below the load current Iocrit the
     inductor current then stops in every period: ccm is False, D and ton (duty cycle of the
@@ -549,7 +638,9 @@ class Buck:
     operating point, and kpk, Gp, geq, Kdc, wp and tlag the constants of the hand model."""
 
     def __init__(self, Vg, Vo, L, C, Rc, R, Fs, Ri, Se=None, mc=None, td=0.0, tb=0.0,
-                 Lf=None, RLf=0.0, Cf=None, Rcf=0.0, phases=1, diode=False):
+                 Lf=None, RLf=0.0, Cf=None, Rcf=0.0, phases=1, diode=False, Dmax=1.0,
+                 shunt=None):
+        kw, self.tf, self.shunt = _args(locals()), 0.0, shunt
         if phases != int(phases) or phases < 1:
             raise ValueError("phases must be a whole number, 1 or more (got %r)" % (phases,))
         self.N = N = int(phases)                 # L, Ri and the ramp are those of one phase
@@ -558,8 +649,10 @@ class Buck:
             if v.size not in (1, N):
                 raise ValueError("%s: one value for all phases or one for each of the %d"
                                  % (name, N))
-        _need(Vg=Vg, Vo=Vo, L=Ls, R=R, Fs=Fs, Ri=Ris)
+        _need(Vg=Vg, Vo=Vo, L=Ls, R=R, Fs=Fs, Ri=Ris, Dmax=Dmax)
         _nonneg(td=td, tb=tb)
+        if Dmax > 1.0:
+            raise ValueError("Dmax is a part of the period, 1 or less (got %g)" % Dmax)
         _stage2(Lf, RLf, Cf, Rcf)
         _finite(Se=Se, mc=mc)
         if Se is not None and mc is not None:
@@ -574,11 +667,9 @@ class Buck:
         L, Ri = float(N/np.sum(1.0/self.Ls)), float(N/np.sum(1.0/self.Ris))
         self.Vg, self.Vo, self.L, self.C, self.Rc, self.R = Vg, Vo, L, C, Rc, R
         self.Fs, self.Ri, self.Ts = Fs, Ri, 1.0/Fs
-        self.td, self.tb = td, tb
-        self.Lf, self.RLf, self.Cf, self.Rcf = Lf, RLf, Cf, Rcf
+        self.td, self.tb, self.Dmax = td, tb, Dmax
+        _stages(self, Lf, RLf, Cf, Rcf)
         self.eps = 0.0                           # losses (a Forward sets it)
-        self.bank1 = _bank(C, Rc)
-        self.bank2 = _bank(Cf, Rcf) if Lf is not None else None
         self.D = Vo/Vg
         self.Dp = 1.0 - self.D
         self.Sn = Ri*(Vg - Vo)/L                 # on-time slope of the sensed current, V/s
@@ -586,7 +677,6 @@ class Buck:
         self.Se = (mc - 1.0)*self.Sn if mc is not None else (Se or 0.0)
         self.mc = 1.0 + self.Se/self.Sn
         self.mcDp = self.mc*self.Dp              # m_c D' = (Sn + Se)/(Sn + Sf)
-        self.Io = Vo/(R + (RLf if Lf is not None else 0.0))
         self.dIL = Vo*self.Dp*self.Ts/L          # ripple of iL while it never stops
         self.diode, self.ccm = bool(diode), True
         if diode:
@@ -602,6 +692,13 @@ class Buck:
         else:
             _triangle(self, Vg - Vo, 0.0, Vo, 0.0, L)
             _packet(self)
+        _behind(self, shunt, kw)
+
+    def ramp(self, Qp=1.0):
+        """External ramp slope in V/s for which the current loop has this Q_p."""
+        if self.hand is not None:                # a shunt adds to the ramp or takes from it
+            return self.hand.ramp(Qp) - self.extra
+        return (1.0/(np.pi*Qp) + 0.5)*(self.Sn + self.Sf) - self.Sn
 
     def Znet(self, s):
         """The filter as the inductor sees it: v1 = Z11 iL + Z21 io, vo = Z21 iL + Z22 io."""
@@ -618,14 +715,14 @@ class Buck:
     def He(self, s):                             # sampling gain, exact form
         return _he(np.asarray(s, dtype=complex)*self.Ts)
 
-    def netlist(self, comp=None, src=None, cpl=0.0):
+    def netlist(self, comp=None, src=None, cpl=0.0, sense="load"):
         """The converter as a solved Circuit, for Chapter 25 (its input impedance, a filter src
         in front of it, a load of constant power) and with a diode as its lower switch. For
         one phase."""
         if self.N > 1:
             raise ValueError("this is worked out for one phase: for N equal phases take the "
                              "equivalent one, a Buck with L/N and Ri/N")
-        vref = self.Vo if self.Lf is None else self.Vo*self.R/(self.R + self.RLf)
+        vref = self.Vload
         Io = vref/self.R
         net, guess = Net(), {"iL": Io - self.dIL/2.0 if self.ccm else 0.0}
         _source(net, src, guess, self.Vg, self.Vo*Io)
@@ -634,7 +731,7 @@ class Buck:
             net.D("0", "x", "D2")
         else:
             net.Q("x", "0", "Q2")
-        a = "out" if self.Lf is None else "v1"
+        a = _feeds(self)
         net.L("x", a, self.L, "iL")
         for k, (c, r) in enumerate(self.bank1):
             net.C(a, "0", c, "vC%d" % k, r=r)
@@ -651,12 +748,13 @@ class Buck:
         else:
             g0 = {"Q1": 0, "Q2": 1}
             prog = [[("clk", 0.0, {"Q2": 0, "Q1": 1}), ("trip", self.td, {"Q1": 0, "Q2": 1})]]
-        c = Circuit(net, prog, g0, self.Ts, self.Ri, [("Q1", 1.0)], self.Vg, vref, Se=self.Se,
-                    tb=self.tb, guess=guess, Vc0=self.Vc)
+        c = Circuit(net, prog, g0, self.Ts, self.Ri, _where(self, "Q1", "iL"), self.Vg, vref,
+                    Se=self.Se, tb=self.tb, **_net_of(self), Dmax=min(self.Dmax, 0.99),
+                    guess=guess, Vc0=self.Vc, first=_first(self))
         if self.diode:
             c.ptol = 1e-8                        # see Forward.circuit
         c = _mode_of(c.solve(), self.td, "D2") if self.diode else c.solve()
-        return c.close(comp) if comp is not None else c
+        return c.close(comp, sense) if comp is not None else c
 
 
 def type2(wI, wz, wpc):
@@ -669,17 +767,44 @@ def A_of_s(comp, s):
 
 
 # ---------------------------------------------------------------- closed-form models
+def _settling(c, s):
+    """What a network behind a current that never stops (place "inductor") shows of a change of
+    that current at the frequency s, against what it shows of the ripple (c.seen). The part of
+    the current that the comparator sets moves in steps, one at every trip, and the network has
+    the period in between to follow it: Hd. The part that the voltages set moves all the time: H.
+    Returns Hd/seen, and what the difference of the two adds to m_c D' in 1/Rx."""
+    if getattr(c, "follow", None) is None:
+        return 1.0, 0.0
+    seen, T, lead, lags, late = c.follow
+    s = np.asarray(s, dtype=complex)
+    s = np.where(s == 0, 1e-3j, s)
+    F, G, H, J = _chain(lead, lags)
+    Phi, I = expm(F*T), np.eye(len(lags))
+    Gam, x = np.linalg.solve(F, (Phi - I) @ G), np.exp(-s*T)
+    if len(lags) == 1:
+        Hd = J + H[0]*Gam[0]/(1.0 - Phi[0, 0]*x)
+    else:
+        Hd = np.reshape([J + H @ np.linalg.solve(I - Phi*v, Gam) for v in np.ravel(x)], np.shape(x))
+    Hs, He = 1.0 + s*lead, _he(s*T)
+    for tau in lags:
+        Hs = Hs/(1.0 + s*tau)
+    return Hd/seen, ((He*Hd - Hs)/seen - He + 1.0)/(s*T) - late/T
+
+
 def _one_line(b, s, beta_r, beta_f, theta, at):
     """iL (He + s Ts mcD') = e^(-s td) vc/Ri + gx vg - v1/Rx,  with the filter as a two-port.
     theta Ts/L is what the turn-off delay adds to gx and to 1/Rx."""
     s = np.asarray(s, dtype=complex)
     Z11, Z21, Z22 = b.Znet(s)
-    den = b.He(s) + s*b.Ts*b.mcDp
+    shown, more = _settling(b, s)
+    den = b.He(s)*shown + s*b.Ts*b.mcDp
     L, Ri = b.L/b.N, b.Ri/b.N                    # N phases: the sum of their currents
-    inv_Rx = (b.Ts/L)*(b.mcDp - beta_r + theta)
+    inv_Rx = (b.Ts/L)*(b.mcDp - beta_r + theta + more)
     gx = (b.Ts/L)*(b.D*b.mcDp - beta_f + theta)
+    if getattr(b, "ramped", None) is not None:   # place "low": a ramp made from the voltages
+        gx, inv_Rx = gx - b.ramped[0], inv_Rx - b.ramped[0] + b.ramped[1]
     q = den + Z11*inv_Rx + b.eps                 # eps: what losses add (Chapter 18)
-    lag = np.exp(-s*b.td)
+    lag = np.exp(-s*b.td)                        # (tf, a lag of the signal, does not delay vc)
     if at == "first":                            # responses of the first capacitor's voltage
         return lag*Z11/(Ri*q), gx*Z11/q, Z21*(den + b.eps)/q
     return lag*Z21/(Ri*q), gx*Z21/q, Z22 - Z21*Z21*inv_Rx/q      # Gvc, Gvg, Zo
@@ -692,8 +817,11 @@ def _triangle(c, V1, r1, V2, r2, Lt):
     Ts, L = c.Ts, c.L
     up = lambda i: Lt*i/(V1 - 0.5*r1*i)
     down = lambda i: L*i/(V2 + 0.5*r2*i)
-    c.Ipk = i = brentq(lambda i: 0.5*i*(up(i) + down(i))/Ts - c.Io, 0.0, 1.02*c.dIL,
-                       xtol=1e-15, rtol=1e-14)
+    more = lambda i: 0.5*i*(up(i) + down(i))/Ts - c.Io
+    top, most = 1.02*c.dIL, 2.0*V1/r1 if r1 > 0 else np.inf     # r1 leaves no more than that
+    while top < most and more(top) < 0.0:
+        top *= 2.0
+    c.Ipk = i = brentq(more, 0.0, min(top, (1.0 - 1e-9)*most), xtol=1e-15, rtol=1e-14)
     c.ton, c.Lt = up(i), Lt
     c.D, c.Ds = c.ton/Ts, down(i)/Ts
     c.von, c.voff = V1 - 0.5*r1*i, V2 + 0.5*r2*i
@@ -712,11 +840,8 @@ def _packet(c, n=1.0, tf=0.0, Lm=None):
     c.gpk = n*gi - (c.t1/(n*c.mc*Lm) if Lm else 0.0)          # and per volt of input
     c.Gp = c.kpk*gi + 0.5*c.Ipk*(c.Ds/c.voff - c.D/c.von)     # the stage as a load
     c.geq = c.kpk*c.gpk - 0.5*n*c.Ipk*c.D/c.von
-    Rx, cap = c.R + (c.RLf if c.Lf is not None else 0.0), sum(x for x, _ in c.bank1)
-    if c.Lf is not None:
-        cap += sum(x for x, _ in c.bank2)
-    gl = 1.0/Rx + c.Gp
-    c.Kdc, c.wp = c.kpk*c.gvc/gl*c.R/Rx, gl/cap
+    gl = 1.0/c.Rdc + c.Gp
+    c.Kdc, c.wp = c.kpk*c.gvc/gl*c.R/c.Rdc, gl/c.Cdc
     c.tlag = c.td + 0.5*c.Ds*c.Ts                # delay of the packet at low frequency
     c.Vc = Rs*c.Ipk - c.Sn*(c.td + tf) + c.Se*(c.ton - c.td)
     c.Qp, c._light = 0.0, (n, tf, Lm)
@@ -746,7 +871,7 @@ def _packets(c, s, at):
     return kick*np.exp(s*tf)*Z21/q, Yg*Z21/q, Z22 - Z21*Z21*Yo/q
 
 
-# ---------------------------------------------------------------- Chapter 27: the current signal
+# ---------------------------------------------------------------- Chapter 27: sensing the current
 class CurrentTransformer:
     """Current transformer for the sensed current of an isolated converter (Chapter 27): one turn
     in the common return lead of the transistors whose current is sensed, and on the other side
@@ -757,23 +882,125 @@ class CurrentTransformer:
     Rb = N Ri. tau(Ri): time constant with which the signal droops.
       sync    True: a transistor in the place of the diode, on together with the primary
               switches; it passes the current both ways. rF is then its resistance, and VF
-              the drop with which it conducts while its gate is off"""
+              the drop with which it conducts while its gate is off
+    Other ways to reset the core, alone (Vz=None) or together with the clamp:
+      Rr      a resistor across the winding
+      Vr, Rr  a supply Vr behind the resistor Rr, which drives the core below zero (the diode
+              then sits in the ground lead of the winding)
+      Cw      the capacitance of the winding and of what is connected to it: the core swings
+              back by itself, in half a period of the resonance with L (Rr is then what damps
+              the resonance)"""
 
-    def __init__(self, N, L, VF=0.5, rF=0.0, Vz=10.0, sync=False):
-        _need(N=N, L=L, Vz=Vz)
-        _nonneg(VF=VF, rF=rF)
+    def __init__(self, N, L, VF=0.5, rF=0.0, Vz=10.0, sync=False, Rr=None, Vr=0.0, Cw=0.0):
+        _need(N=N, L=L)
+        _nonneg(VF=VF, rF=rF, Vr=Vr, Cw=Cw)
+        if Vz is not None:
+            _need(Vz=Vz)
+        if Rr is not None:
+            _need(Rr=Rr)
+        if Vz is None and Rr is None and Cw == 0:
+            raise ValueError("nothing resets the core: give a clamp Vz, a resistor Rr or the "
+                             "capacitance Cw of the winding")
+        if Vr and (Rr is None or sync):
+            raise ValueError("a supply Vr resets the core through a resistor Rr, with a diode "
+                             "in the ground lead (sync=False)")
+        if Vr and Vz is not None and Vr >= Vz:
+            raise ValueError("the reset supply Vr = %g V would stand at the clamp Vz = %g V all "
+                             "the time: Vz=None, or a higher clamp" % (Vr, Vz))
         self.N, self.L, self.VF, self.rF, self.Vz, self.sync = N, L, VF, rF, Vz, bool(sync)
+        self.Rr, self.Vr, self.Cw = Rr, Vr, Cw
         self.Von = 0.0 if sync else VF           # what is lost on the way to the burden
 
-    def tau(self, Ri):
-        return self.L/(self.N*Ri + self.rF)
+    def _load(self, Ri):
+        """Conductance that the winding sees during the pulse, and the burden's part of it."""
+        g = 1.0/(self.N*Ri + self.rF)
+        return g + (1.0/self.Rr if self.Rr and not self.Vr else 0.0), g
 
-    def signal(self, Ri, i0, m, t):
+    def tau(self, Ri):
+        return self.L*self._load(Ri)[0]
+
+    def signal(self, Ri, i0, m, t, im0=0.0):
         """Voltage of the burden resistor at the time t after a transistor has closed on the
-        primary current i0, which then rises with m amperes per second."""
-        Rb, tau = self.N*Ri, self.tau(Ri)
+        primary current i0, which then rises with m amperes per second. im0: magnetizing
+        current of the core at the turn-on, in the winding of N turns."""
+        (G, g), Rb, tau = self._load(Ri), self.N*Ri, self.tau(Ri)
         E = np.exp(-t/tau)
-        return Ri*i0*E + (Ri*m*tau - self.Von*Rb/(Rb + self.rF))*(1.0 - E)
+        v = ((i0/self.N + self.Von*g - im0)*E + m*tau/self.N*(1.0 - E))/G
+        return Rb*g*(v - self.Von)
+
+    def slope(self, Ri, m, vb):
+        """Slope of that voltage when it is vb."""
+        (G, g), Rb = self._load(Ri), self.N*Ri
+        return Rb*g/G*(m/self.N - (vb/(Rb*g) + self.Von)/self.L)
+
+    def reset(self, Ri, im, Toff):
+        """The off-time: magnetizing current at its end if it begins with im, the time in which
+        the core is empty for the first time, and the largest voltage across the winding."""
+        L, lim = self.L, np.inf if self.Vz is None else self.Vz
+        if self._decays():
+            R = self.Rr + (self.N*Ri if self.Vr else 0.0)     # towards -Vr/R, time constant L/R
+            top, t, i = self.Vr + R*im, 0.0, im
+            if top > lim:                        # first the clamp
+                i = max((lim - self.Vr)/R, 0.0)
+                t = L*(im - i)/lim
+            if t >= Toff:
+                return im - lim*Toff/L, L*im/lim, lim
+            tz = t + L/R*np.log1p(R*i/self.Vr) if self.Vr and i > 0 else (np.inf if i > 0 else 0.0)
+            return (i + self.Vr/R)*np.exp(-(Toff - t)*R/L) - self.Vr/R, tz, min(abs(top), lim)
+        if self.Cw > 0:                          # it swings back
+            t, i, top = self._swing(im)
+            if t >= Toff:
+                return i, t, top
+            G, g = self._load(Ri)                # then through the diode back towards zero
+            i = min(self.VF*g - (self.VF*g - i)*np.exp(-(Toff - t)/(G*L)), 0.0)
+            return i, t, top
+        return max(im - lim*Toff/L, 0.0), L*im/lim, lim
+
+    def _decays(self):
+        """Does the resistor empty the core, or does the winding swing with its capacitance?"""
+        return self.Rr is not None and bool(
+            self.Vr or self.Cw == 0 or self.Rr < 0.7*np.sqrt(self.L/self.Cw))
+
+    def _swing(self, im):
+        """The winding and its capacitance, left alone with the current im: the time until the
+        voltage is back at zero, the current of the core then, which has changed its sign, and
+        the largest voltage. A resistor takes a part away, and a clamp cuts the swing."""
+        L, z, lim = self.L, np.sqrt(self.L/self.Cw), np.inf if self.Vz is None else self.Vz
+        d = 0.5*z/self.Rr if self.Rr else 0.0
+        q = np.sqrt(1.0 - d*d)
+        w, keep = q/np.sqrt(L*self.Cw), lambda angle: np.exp(-angle*d/q)
+        top = im*z*keep(np.arccos(d))
+        if top <= lim:                           # half a period
+            return np.pi/w, -im*keep(np.pi), top
+        return 0.5*np.pi/w + L*im/lim, -lim/z*keep(0.5*np.pi), lim   # to the clamp, and back
+
+    def back(self, Ri, im):
+        """The time after the turn-off in which the core comes to rest if it was at im: through
+        the clamp; or by its own swing, and then back from the other side with nothing but the
+        diode's drop; or, with a resistor or a supply, in five time constants. If the off-time
+        is shorter, the core remembers the last pulse."""
+        if self._decays():
+            return 5.0*self.L/(self.Rr + (self.N*Ri if self.Vr else 0.0))
+        if self.Cw > 0:
+            t, i, _ = self._swing(im)
+            return t + self.L*abs(i)/self.VF if self.VF > 0 else np.inf
+        return self.L*im/self.Vz
+
+    def steady(self, Ri, i0, m, ton, Toff):
+        """Magnetizing current at the turn-on and at the turn-off of every period."""
+        a = 0.0
+        for _ in range(200):
+            b = (i0 + m*ton)/self.N - self._drawn(Ri, i0, m, ton, a)
+            a, last = self.reset(Ri, b, Toff)[0], a
+            if abs(a - last) <= 1e-12*(abs(b) + 1e-12):
+                break
+        return a, b
+
+    def _drawn(self, Ri, i0, m, t, im0):
+        """Current that leaves the winding: to the burden and into a resistor across it."""
+        (G, g), vb = self._load(Ri), self.signal(Ri, i0, m, t, im0)
+        v = vb/(self.N*Ri*g) + self.Von
+        return v*G - self.Von*g
 
     def _net(self, net, sense, Ri, guess):
         """Puts itself between the sources of the sensed transistors and the return, and gives
@@ -784,17 +1011,251 @@ class CurrentTransformer:
                 d["a"], d["r"] = p, max(d["r"], 1e-4)        # ideal devices has no answer)
         net.W("ct_p", "0", 1.0, name="Wct", core="ct_c")
         net.L("ct_c", "0", self.L/self.N**2, "ict")
-        net.W("ct_1", "0", self.N, name="Wcs", core="ct_c")
+        a, b = ("ct_b", "ct_2") if self.Vr else ("ct_1", "0")        # the ends of the winding
+        net.W(a, b, self.N, name="Wcs", core="ct_c")
         if self.sync:                            # Circuit makes its gate signal
             net.Q("ct_b", "ct_1", "Dct", ron=max(self.rF, 1e-3), vsd=self.VF)
+        elif self.Vr:
+            net.D("0", "ct_2", "Dct", vf=self.VF, rf=self.rF)
+            net.V("ct_v", "0", one=self.Vr)
         else:
             net.D("ct_1", "ct_b", "Dct", vf=self.VF, rf=self.rF)
         net.R("ct_b", "0", self.N*Ri, "Rb")
-        net.D("0", "ct_1", "Dz", vf=self.Vz)
+        if self.Vz is not None:
+            net.D(b, a, "Dz", vf=self.Vz, rf=10.0 if self.Cw > 0 else 0.0)   # (across Cw)
+        if self.Rr is not None:
+            net.R("ct_v" if self.Vr else a, b, self.Rr, "Rr")
+        if self.Cw > 0:
+            net.C(a, b, self.Cw, "vct")
+            guess["vct"] = 0.0
         guess["ict"] = 0.0
         return [("Rb", float(self.N))]
 
 
+class Shunt:
+    """What stands between the current and the comparator (Chapter 27): a resistor Rs with its own
+    inductance Ls, an RC filter with the time constant RC, and an amplifier. It is given to a
+    converter as shunt=...; Ri stays the volts per ampere at the comparator, and the gain of the
+    amplifier follows from it: gain(Ri) = Ri/Rs.
+      place  "switch": in the lead of the switch. The signal starts from zero in every period.
+             "inductor": in line with the inductor. The signal never stops.
+             "low": under the lower switch of a synchronous buck converter. What is there at the
+             clock is held, and a ramp made from the voltages takes the place of the on-slope.
+      fa     bandwidth of the amplifier in Hz (-3 dB), or a list with one entry for every pole
+      ke     place "low": slope of the ramp against the true on-slope (1 is right)
+    lead = Ls/Rs is the time by which the inductance puts the signal ahead of the current, lags
+    are the time constants that hold it back, and late = sum(lags) - lead is what is left: the
+    comparator reads the current as it was late seconds ago."""
+
+    def __init__(self, Rs, Ls=0.0, RC=0.0, fa=None, place="switch", ke=1.0):
+        _need(Rs=Rs, ke=ke)
+        _nonneg(Ls=Ls, RC=RC)
+        poles = [] if fa is None else [float(x) for x in np.atleast_1d(fa)]
+        if poles:
+            _need(fa=np.array(poles))
+        if place not in ("switch", "inductor", "low"):
+            raise ValueError('place is "switch", "inductor" or "low": the lead of the switch, in '
+                             "line with the inductor, or under the lower switch (got %r)"
+                             % (place,))
+        self.Rs, self.Ls, self.RC, self.fa, self.place, self.ke = Rs, Ls, RC, fa, place, ke
+        self.lead = Ls/Rs
+        self.lags = sorted(([RC] if RC > 0 else []) + [1.0/(2.0*np.pi*x) for x in poles],
+                           reverse=True)
+        self.late = sum(self.lags) - self.lead
+
+    @classmethod
+    def winding(cls, L, Rw, RC, fa=None):
+        """The winding resistance Rw of the inductor L in the place of a shunt, with a resistor
+        and a capacitor across the inductor (time constant RC). For the comparator it is a shunt
+        in line whose inductance is the inductor itself."""
+        return cls(Rw, Ls=L, RC=RC, fa=fa, place="inductor")
+
+    def gain(self, Ri):
+        return Ri/self.Rs
+
+
+def _chain(lead, lags):
+    """(1 + s lead)/((1 + s lag1)(1 + s lag2)...) as z' = F z + G w, v = H z + J w. Without a lag
+    it has no such form, and v = w + lead dw/dt."""
+    n = len(lags)
+    F, G, H, J = np.zeros((n, n)), np.zeros(n), np.zeros(n), 1.0
+    for j, tau in enumerate(lags):               # the input of a stage: H z + J w so far
+        F[j] = H/tau
+        F[j, j] -= 1.0/tau
+        G[j] = J/tau
+        k = lead/tau if j == 0 else 0.0          # the first stage takes the lead with it
+        H, J = k*H, k*J
+        H[j] += 1.0 - k
+    return F, G, H, J
+
+
+def _chainrun(F, G, z, a, b, t):
+    """The states of a chain after the time t with the input a + b t, from z on; exact."""
+    n = len(z)
+    M = np.zeros((n + 2, n + 2))
+    M[:n, :n], M[:n, n], M[n, n + 1] = F, G, 1.0
+    return (expm(M*t) @ np.concatenate([z, [a, b]]))[:n]
+
+
+def _seen(lead, lags, w0, up, t1, ton=None, T=None, down=None):
+    """What a comparator behind such a chain gets of a signal w that rises by up volts per
+    second from w0. Returns, at the trip t1 after the turn-on: the signal, its slope, and the
+    part of an error of the current that it shows. T None: w starts from nothing at every
+    turn-on. Else w falls with down after ton, never stops, and the error is one that changes its
+    sign in every period (the pattern of a current loop on its limit). Last, the states of the
+    chain at the turn-on."""
+    if not lags:
+        return w0 + up*(t1 + lead), up, 1.0, np.zeros(0)
+    F, G, H, J = _chain(lead, lags)
+    n, go = len(lags), lambda *a: _chainrun(F, G, *a)
+    O, I = np.zeros(n), np.eye(n)
+    if T is None:
+        z0, x0 = O, O                            # nothing is left of the period before
+        x1 = go(O, 1.0, 0.0, t1)
+    else:
+        Phi = expm(F*T)
+        zT = go(go(O, w0, up, ton), w0 + up*ton, -down, T - ton)
+        z0 = np.linalg.solve(I - Phi, zT)
+        x0 = -np.linalg.solve(I + Phi, go(O, 1.0, 0.0, T))
+        x1 = go(x0, 1.0, 0.0, T)
+    z = go(z0, w0, up, t1)
+    w = w0 + up*t1
+    return H @ z + J*w, H @ (F @ z + G*w) + J*up, H @ x1 + J, z0
+
+
+def _spike(chain, w0, up, t1, Se, Vc):
+    """The inductance of a shunt in the lead of the switch turns the edge of the current into a
+    spike. The blanking time that the comparator needs because of it: up to the last instant
+    before t1 at which signal and ramp together are at the control voltage Vc."""
+    lead, lags = chain
+    if not lags or lead <= lags[0]:
+        return 0.0                               # no spike, or one without a width
+    over = lambda t: _seen(lead, lags, w0, up, t)[0] + Se*t - Vc
+    ts = np.linspace(0.0, 0.98*t1, 200)
+    hit = [k for k, t in enumerate(ts) if over(t) >= 0.0]
+    if not hit:
+        return 0.0
+    k = hit[-1]
+    return float(ts[-1] if k == len(ts) - 1 else brentq(over, ts[k], ts[k + 1], xtol=1e-13))
+
+
+class _Net(float):
+    """A lag that may be negative: the signal is ahead of the current."""
+
+
+def _where(c, switch, inductor):
+    """What the comparator of c is connected to, for a Circuit: [(element, weight)]."""
+    place = "switch" if c.shunt is None else c.shunt.place
+    if place == "low":
+        return [("Q2", -1.0)]
+    return [(inductor if place == "inductor" else switch, 1.0)]
+
+
+def _net_of(c):
+    """What lies between the current and the comparator of c, for a Circuit."""
+    if c.shunt is None:
+        return dict(tf=c.tf)
+    return dict(tf=c.shunt, z0=getattr(c, "z0", None), tspike=getattr(c, "tbmin", 0.0))
+
+
+def _args(d):
+    """The arguments of a constructor, from its locals()."""
+    return {k: v for k, v in d.items() if k not in ("self", "__class__", "args", "kw", "shunt")}
+
+
+def _behind(c, shunt, kw):
+    """Puts the shunt into the converter c, whose hand values have been worked out without it.
+    The attributes then are what the comparator gets: Vc, mcDp, Qp and what follows from them.
+    c.seen is the part of an error of the current that it is shown, and c.hand the converter
+    without a shunt that the hand models take in the place of c: with the gain Ri seen, with a
+    ramp that makes up for what the filter has not settled, and with the lag late."""
+    c.shunt, c.hand = shunt, None
+    if shunt is None:
+        return
+    buck, prim = isinstance(c, Buck), getattr(c, "side", "primary") == "primary"
+    if not isinstance(shunt, Shunt):
+        raise ValueError("shunt is a Shunt(...) (got %r)" % (shunt,))
+    if getattr(c, "ct", None) is not None or kw.get("tf"):
+        raise ValueError("give the filter with the shunt, Shunt(..., RC=...), and not a tf or a "
+                         "current transformer beside it")
+    if shunt.place == "low" and not (buck and not c.diode and c.N == 1):
+        raise ValueError('place="low" is for one phase of a synchronous buck converter')
+    if shunt.place == "inductor" and not (buck or isinstance(c, Boost) or not prim):
+        raise ValueError('place="inductor" is for an inductor on the side where the current is '
+                         'sensed: give side="secondary" with it' if hasattr(c, "side") and not
+                         isinstance(c, Flyback) else 'this converter has no inductor whose current '
+                         'could be sensed all the time: place="switch"')
+    if shunt.place == "switch" and not prim:
+        raise ValueError('on the secondary side the shunt is in line with the inductor: '
+                         'place="inductor"')
+    if shunt.place == "inductor" and buck and c.N > 1 and not shunt.lags:
+        raise ValueError("several phases: give the shunt its filter or its amplifier (RC or fa)")
+    if shunt.place == "switch" and buck and c.N > 1:
+        raise ValueError("several phases with their shunts in the leads of the switches: take the "
+                         "equivalent phase, a Buck with L/N and Ri/N")
+    Ri, Se, T, td = c.Ri, c.Se, getattr(c, "TL", c.Ts), c.td
+    Rs = Ri if prim or buck else c.Rs            # volts per ampere of the current that is sensed
+    ton = c.ton if hasattr(c, "ton") and not isinstance(c, PushPull) else c.D*c.Ts
+    top = c.Ip if prim and hasattr(c, "Ip") else c.Ipk
+    up, t1 = c.Sn + getattr(c, "Sm", 0.0), max(ton - td, 0.0)
+    w0, off, ccm = Rs*top - up*ton, T - ton, getattr(c, "ccm", True)
+    chain, late, slow = (shunt.lead, shunt.lags), shunt.late, False
+    if shunt.place == "low":                     # the valley, late by the lags; then the ramp
+        v, _, seen, _ = _seen(*chain, Rs*top, -c.Sf, off)
+        F, G, H, _ = _chain(*chain)
+        z0 = np.append(_chainrun(F, G, np.zeros(len(G)), Rs*top, -c.Sf, off), v)
+        v, S, late = v + shunt.ke*c.Sn*t1, shunt.ke*c.Sn, 0.0
+        if Rs*top*(H @ expm(F*off) @ G) > 0.03*(S + Se):
+            _warn("the amplifier is too slow for a sample of the valley: the off-time is only "
+                  "%.1f of its time constants. Its output then depends on the instant at which "
+                  "the off-time has begun, which the hand model leaves out: use Exact"
+                  % (off/sum(shunt.lags)))
+    elif shunt.place == "inductor" and ccm:
+        v, S, seen, z0 = _seen(*chain, w0, up, t1, ton, T, c.Sf)
+        # the network follows a slow change of the current in full, the ripple only as seen; one
+        # that is slow against the period (the winding resistance behind its RC) is not late
+        slow = bool(shunt.lags)
+        if slow and shunt.lags[0] > 3.0*T:
+            late = sum(shunt.lags[1:])
+    else:                                        # from nothing at every turn-on
+        v, S, seen, z0 = _seen(*chain, w0, up, t1)
+        if shunt.lags:                           # t1 - late is how far a ramp has come
+            late = t1 - _seen(*chain, 0.0, 1.0, t1)[0]/seen
+        if shunt.place == "inductor" and shunt.lags and shunt.lags[0] > 0.2*T:
+            return                               # it has not settled before the next clock
+    c.Vc, c.seen, c.z0 = c.Vc + v - (Rs*top - up*td), seen, z0
+    c.tbmin = _spike(chain, w0, up, t1, Se, c.Vc) if shunt.place == "switch" else 0.0
+    if c.tbmin > 0:                              # and as long as the current needs to come up
+        c.tbmin += max(getattr(c, "tc2", getattr(c, "tc", 0.0)), 0.0)
+    c.extra = extra = S - seen*up                # what the network adds to the ramp
+    new = dict(kw, Ri=Ri*seen, Se=Se + extra)
+    new.update(dict(mc=None) if buck else dict(tf=_Net(late)))
+    if isinstance(c, FullBridge):
+        new.update(Lr=c.Lr, shifted=c.shifted, tdz=c.tdz, Cb=c.Cb)
+    with warnings.catch_warnings():              # (c itself has said what there is to say)
+        warnings.simplefilter("ignore")
+        c.hand = type(c)(**new)
+    if buck:
+        c.hand.tf = late
+        if not ccm:
+            _packet(c.hand, 1.0, late)
+    if shunt.place == "low":                     # the ramp follows vg - vo with ke, not with 1
+        c.hand.ramped = ((shunt.ke - 1.0)*t1/c.L, shunt.late/c.L)
+    if slow:
+        c.hand.follow = (seen, T) + chain + (late,)
+        if hasattr(c.hand, "Kdc"):
+            c.hand.Kdc = float(pocket(c.hand, np.array([1e-3j]))[0][0].real)
+    for k in ("mcDp", "Qp", "mc", "Kdc", "eps", "gx", "Rx", "Ry", "inv_Rx", "gon", "Roff", "wp",
+              "gvc", "gpk", "geq", "t1", "tlag"):
+        if hasattr(c.hand, k):
+            setattr(c, k, getattr(c.hand, k))
+    if hasattr(c.hand, "_damp"):
+        c.hand._damp = c._damp = c.hand._damp[:2] + (False,)
+        if Se:
+            _undamped(c.hand)
+
+
+# ------------------------------------------------------------ the current signal over the barrier
 def _side(c, side, ct):
     """Where the current is sensed: on the primary side (ct: by a current transformer), or on
     the secondary side."""
@@ -807,13 +1268,14 @@ def _side(c, side, ct):
     c.side, c.ct, c.Sd, c.Vd = side, ct, 0.0, 0.0
 
 
-def _droop(c, Ipk, slope, ton, Toff):
+def _droop(c, Ipk, slope, ton, Toff, Qr=0.0):
     """What a current transformer takes off the sensed signal: Sd, the slope of the droop at
     the instant at which the comparator trips (V/s), and Vd, what is missing by then (V). Ipk:
     peak of the primary current, slope: its rise in V/s as the comparator sees it, ton: on-time,
     Toff: the time left for the reset of its core. A current that is negative at the turn-on:
     the clamp drives the core the wrong way for tneg, and the diode's drop has the rest of the
-    period to bring it back, which it can if Vz is below Vzmax."""
+    period to bring it back, which it can if Vz is below Vzmax. Qr: the charge (A s) that comes
+    back through the one turn at every turn-off, in a push-pull converter or a bridge."""
     c.tneg, c.Vzmax = 0.0, np.inf
     if c.ct is None:
         return
@@ -823,16 +1285,39 @@ def _droop(c, Ipk, slope, ton, Toff):
     if i0 < -1e-3*Ipk and not ct.sync:
         c.tneg = -i0/m
         c.Vzmax = ct.VF*(ton + Toff - c.tneg)/c.tneg
-    vb = ct.signal(Ri, i0, m, t)
-    c.Vd = Ri*(i0 + m*t) - vb
-    c.Sd = (vb*(1.0 + ct.rF/(ct.N*Ri)) + ct.Von)/ct.L*ct.N*Ri
-    # the magnetizing current of the core at the turn-off, and the time it takes to go
-    c.Ict = Ipk/ct.N - ct.signal(Ri, i0, m, ton)/(ct.N*Ri)
-    c.tct = ct.L*c.Ict/ct.Vz
-    if c.tct > Toff:
+    # what one pulse puts into an empty core has to be out of it again before the next one
+    full = Ipk/ct.N - ct._drawn(Ri, i0, m, ton, 0.0)
+    _, need, top = ct.reset(Ri, full, Toff)
+    if Toff < need < np.inf:
         raise ValueError("the core of the current transformer cannot reset: it needs %.2f us "
                          "at %g V, and the transistors are off for %.2f us" % (
-                             1e6*c.tct, ct.Vz, 1e6*Toff))
+                             1e6*need, top, 1e6*Toff))
+    # the magnetizing current of the core at the turn-on and at the turn-off, the time it takes
+    # to go, and the voltage across the winding while it goes
+    c.Ict0, c.Ict = ct.steady(Ri, i0, m, ton, Toff)
+    _, c.tct, c.Vct = ct.reset(Ri, c.Ict, Toff)
+    c.tback = ct.back(Ri, full)
+    if c.tback > Toff and c.Ict0 < 0 and not ct.Vr:
+        z = np.sqrt(ct.L/ct.Cw)
+        _warn("the core of the current transformer is not back in time: it swings past zero, and "
+              "needs %.2f us where the transistors are off for %.2f us. It remembers the last "
+              "pulse, which costs gain margin; the hand model does not know that, Exact does "
+              "(Section 27.10). A clamp of about %.2g V or a resistor of about %.2g kOhm across "
+              "the winding cures it" % (1e6*c.tback, 1e6*Toff, np.sqrt(ct.VF*full*z), 0.5e-3*z))
+    # the diode blocks what comes back, and without a clamp it goes through Rr or into Cw: more
+    # volt-seconds the wrong way than the pulse has put into the core, and the core walks away
+    Rz = min(np.inf if x is None else x for x in (ct.Rr, np.sqrt(ct.L/ct.Cw) if ct.Cw else None))
+    if ct.Vz is None and Rz*Qr/ct.N > ct.L*full:
+        _warn("the core of the current transformer needs a clamp: at every turn-off the leakage "
+              "inductance returns its current through the other transistors, %.2g nC backwards "
+              "through the current transformer. That is %.2g uVs at %.2g kOhm, more than the "
+              "%.2g uVs of a pulse. The core comes to rest far on the other side, and the signal "
+              "gets an offset that the hand model does not know; Exact does (Section 27.10). "
+              "Without a clamp the winding may see %.2g kOhm at most" % (
+                  1e9*Qr, 1e6*Rz*Qr/ct.N, 1e-3*Rz, 1e6*ct.L*full, 1e-3*ct.L*full*ct.N/Qr))
+    vb = ct.signal(Ri, i0, m, t, c.Ict0)
+    c.Vd = Ri*(i0 + m*t) - vb
+    c.Sd = slope - ct.slope(Ri, m, vb)
 
 
 def _oneway(c):
@@ -841,7 +1326,7 @@ def _oneway(c):
         raise ValueError("the sensed current is negative for %.2f us after the turn-on, and the "
                          "diode of the current transformer blocks it: the clamp drives the core "
                          "the other way, and the signal is not that of the hand model "
-                         "(Section 27.4). Use Exact, with a clamp voltage Vz below %.1f V, or "
+                         "(Section 27.9). Use Exact, with a clamp voltage Vz below %.1f V, or "
                          "a transistor in the place of the diode: CurrentTransformer(..., "
                          "sync=True)" % (1e6*c.tneg, c.Vzmax))
 
@@ -868,7 +1353,7 @@ def _power(c):
 
 
 def _second(net, n2, C2, Rc2, R2, Llk1, Llk2, Rsec2, VF2, rF2):
-    """The isolated output of a bias supply (Chapter 27): a winding of n2 turns per primary turn
+    """The isolated output of a bias supply (Chapter 28): a winding of n2 turns per primary turn
     that conducts while the switch is off, its leakage inductance, a rectifier, and node
     "out2" with a capacitor and a load."""
     net.W("0", "t1", n2, name="Ws2")
@@ -898,32 +1383,41 @@ def _hand_ok(b):
     if not b.ccm:
         _norefined()
     _blank(b.D*b.Ts - b.td, b.tb)
+    _command(b, b.D*b.Ts - b.td)
     _undamped(b)
 
 
 def pocket(b, s, at="load"):
     """The pocketbook's complete model (Ridley's), with the exact sampling gain."""
+    if getattr(b, "hand", None) is not None:     # a shunt with all that it brings along
+        return pocket(b.hand, s, at)
+    if getattr(b, "shunt", None) is not None:
+        raise ValueError("in discontinuous conduction the hand model wants a signal that has "
+                         "settled before the next clock: use Exact")
     if isinstance(b, Forward):
         return _forward(pocket, b, s, at)
     if hasattr(b, "pocket"):                     # from Chapter 19 on: their own
-        return b.pocket(s)
+        return b.pocket(s, at)
     if not b.ccm:
+        _command(b, b.ton - b.td)
         return _packets(b, s, at)
     _hand_ok(b)
-    return _one_line(b, s, 0.5, b.D*(1.0 - b.D/2.0), b.td/b.Ts, at)
+    return _one_line(b, s, 0.5, b.D*(1.0 - b.D/2.0), (b.td + b.tf)/b.Ts, at)
 
 
 def refined(b, s, at="load"):
     """Feedforward gains as functions of frequency:
     k_r(s) = (Ri/sL)(1 - He),  k_f(s) = (Ri/sL)(D He - W),  W = (1 - e^-sDTs)/(1 - e^-sTs).
     A turn-off delay takes (Ri/sL)(1 - e^-s td) from k_r and adds it to k_f."""
+    if getattr(b, "hand", None) is not None:
+        return refined(b.hand, s, at)
     if isinstance(b, Forward):
         return _forward(refined, b, s, at)
     if hasattr(b, "pocket"):
         raise ValueError("there is no refined model for this converter: use pocket or Exact")
     _hand_ok(b)
     s = np.asarray(s, dtype=complex)
-    x, D, a = s*b.Ts, b.D, b.td/b.Ts
+    x, D, a = s*b.Ts, b.D, (b.td + b.tf)/b.Ts
     small = abs(x) < 1e-5                        # the limits at low frequency: k_r and k_f
     xs = np.where(small, 1.0, x)                 # of the pocket model, and the delay
     He = b.He(s)
@@ -935,11 +1429,17 @@ def refined(b, s, at="load"):
 
 
 # ---------------------------------------------------------------- exact model
-def _each(fun, s):
+def _each(fun, s, T):
     """fun at every s of an array. Zero is taken as 0.001 rad/s: a state that only integrates
-    (a magnetizing current, a compensator) would make the exact models divide by zero."""
-    s = np.atleast_1d(np.asarray(s, dtype=complex))
-    return np.array([fun(x if x != 0.0 else 1e-3j) for x in s])
+    (a magnetizing current, a compensator) would make the exact models divide by zero. At a
+    multiple of 1/T, T being the length of the cycle, such a state is found from 0/0: there a
+    frequency is taken that is larger by a part in a billion."""
+    def aside(x):
+        k = x*T/(2j*np.pi)
+        if x == 0.0:
+            return 1e-3j
+        return x*(1.0 + 1e-9) if abs(k) > 0.5 and abs(k - np.round(k.real)) < 1e-9*abs(k) else x
+    return np.array([fun(aside(x)) for x in np.atleast_1d(np.asarray(s, dtype=complex))])
 
 
 def _integrals(A, s, t, E, T):
@@ -983,18 +1483,20 @@ def _node(bank, G):
     return a, w, e, F
 
 
-def _network(b):
+def _network(b, G=None):
     """State-space form of the filter. States: iL, the voltages of the first capacitors and,
     with a second stage, iLf and the voltages of the second capacitors. Returns A, the rows
-    that give v1 and vo, the input vector of io, and the direct gains of io to vo and v1."""
-    a1, w1, e1, F1 = _node(b.bank1, 1.0/b.R if b.Lf is None else 0.0)
+    that give v1 and vo, the input vector of io, and the direct gains of io to vo and v1.
+    G: conductance of the load, 1/R if left out."""
+    G = 1.0/b.R if G is None else G
+    a1, w1, e1, F1 = _node(b.bank1, G if b.Lf is None else 0.0)
     j = 1 + len(w1)                              # index of iLf
     if b.Lf is None:
         A = np.zeros((j, j))
         A[0, 0], A[0, 1:], A[1:, 0], A[1:, 1:] = -a1/b.L, -w1/b.L, e1, F1
         row = np.concatenate([[a1], w1])
         return A, row, row, np.concatenate([[-a1/b.L], e1]), a1, a1
-    a2, w2, e2, F2 = _node(b.bank2, 1.0/b.R)
+    a2, w2, e2, F2 = _node(b.bank2, G)
     n = j + 1 + len(w2)
     A, r1, ro, Bo = np.zeros((n, n)), np.zeros(n), np.zeros(n), np.zeros(n)
     r1[0], r1[1:j], r1[j] = a1, w1, -a1          # v1 = a1 (iL - iLf) + w1.vC
@@ -1029,33 +1531,42 @@ class Exact:
     Delaying one turn-off of phase k by dt adds the kick bV_k dt to the state. The comparator
     of a phase trips when  h x + Se t + const = 0  (t from the clock of that phase), and the
     switch opens td later. The clocks of N phases are T/N apart. The phases are equal, so a
-    common signal moves all of them alike and the comparator of one phase tells it all."""
+    common signal moves all of them alike and the comparator of one phase tells it all.
+    cpl: the part of the load that takes constant power, around Vo a constant current
+    2 cpl Vo/R less a conductance."""
 
-    def __new__(cls, b, *args, src=None, cpl=0.0, **kw):
-        if src is not None or cpl or getattr(b, "diode", False):    # input filter, load of
-            # constant power, a rectifier that conducts one way only: from the netlist
-            if kw.get("sense", args[1] if len(args) > 1 else "load") != "load":
-                raise ValueError("with an input filter, a load of constant power or a diode "
-                                 "as its lower switch the compensator has to act on the "
-                                 "load voltage")
-            comp = kw.get("comp", args[0] if args else None)
-            return (b.netlist if isinstance(b, Buck) else b.exact)(comp, src, cpl)
+    def __new__(cls, b, comp=None, sense="load", D=None, src=None, cpl=0.0):
+        sense = _feedback(sense)
+        if not isinstance(b, Buck) and D is not None:
+            raise ValueError("a duty cycle can be given for a buck converter only")
+        if not 0.0 <= cpl <= 1.0:
+            raise ValueError("cpl, the part of the load that is constant power, lies between 0 "
+                             "and 1 (got %r)" % (cpl,))
+        many = isinstance(b, Buck) and b.N > 1   # several phases: in closed form
+        sh = getattr(b, "shunt", None)
+        if src is not None or (cpl and not many) or getattr(b, "diode", False) or (
+                isinstance(b, Buck) and sh is not None and not many
+                and (sh.place != "inductor" or not sh.lags)):
+            # input filter, load of constant power, a rectifier that conducts one way only, a shunt
+            # whose signal stops: from the netlist
+            return (b.netlist if isinstance(b, Buck) else b.exact)(comp, src, cpl, sense)
         if isinstance(b, Forward):                   # for a Forward: a circuit of its own in
-            if b.sr or not b.ccm or b.ct or b.side != "primary":     # every interval;
-                return b.exact(*args, **kw)          # transistors as rectifiers, discontinuous
-            # conduction, a current transformer, the current of the secondary side: netlist
+            if b.sr or not b.ccm or b.ct or b.shunt or b.side != "primary":  # every interval;
+                return b.exact(comp, sense=sense)    # transistors as rectifiers, discontinuous
+            # conduction, a current transformer or a shunt, the secondary side: netlist
             try:
-                return Switched(b, *args, **kw)
+                return Switched(b, comp, sense)
             except _Discontinuous:
-                return b.exact(*args, **kw)
+                return b.exact(comp, sense=sense)
         if hasattr(b, "exact"):                      # from Chapter 19 on: from a netlist
-            return b.exact(*args, **kw)
+            return b.exact(comp, sense=sense)
         return super().__new__(cls)
 
     def __init__(self, b, comp=None, sense="load", D=None, src=None, cpl=0.0):
-        self.b, self.T, self.td, self.twin = b, b.Ts, b.td, None
+        self.b, self.T, self.td, self.twin, self.cpl = b, b.Ts, b.td, None, cpl
         N, T, td = b.N, b.Ts, b.td
-        Ap, r1, ro, Bo, Do, D1 = _network(b)
+        Ap, r1, ro, Bo, Do, D1 = _network(b, (1.0 - 2.0*cpl)/b.R)
+        io = -2.0*cpl*b.Vload/b.R                # the constant current that goes with it
         if N > 1:                                # one inductor current for every phase
             idx = np.r_[np.zeros(N, dtype=int), 1:Ap.shape[0]]
             Ap, r1, ro, Bo = Ap[np.ix_(idx, idx)], r1[idx], ro[idx], Bo[idx]
@@ -1063,11 +1574,24 @@ class Exact:
             Ap[k], Bo[k] = Ap[k]*b.L/b.Ls[k], Bo[k]*b.L/b.Ls[k]
         self.D = D = b.D if D is None else D
         self.comp, self.sense = comp, sense
+        sh, sees = b.shunt, [b.Ris[k]*np.eye(Ap.shape[0])[k] for k in range(N)]
+        if sh is not None:                       # shunts in line: every phase has its network
+            m0, ns = Ap.shape[0], len(sh.lags)
+            F, G, H, J = _chain(sh.lead, sh.lags)
+            pad = lambda v: np.concatenate([v, np.zeros(N*ns)])
+            Ap = np.block([[Ap, np.zeros((m0, N*ns))], [np.zeros((N*ns, m0 + N*ns))]])
+            for k in range(N):
+                j = slice(m0 + k*ns, m0 + (k + 1)*ns)
+                Ap[j, :m0], Ap[j, j] = np.outer(G, sees[k]), F
+                sees[k] = pad(J*sees[k])
+                sees[k][j] = H
+            r1, ro, Bo = pad(r1), pad(ro), pad(Bo)
         _blank(D*T - td, b.tb)
+        _command(b, D*T - td)
         vref = b.Vo if b.Lf is None else b.Vo*b.R/(b.R + b.RLf)     # dc load voltage
         if comp is None:                         # voltage loop open: vc is a constant
             n = Ap.shape[0]
-            A, c, hv = Ap, np.zeros(n), np.zeros(n)
+            A, c, hv = Ap, Bo*io, np.zeros(n)
             hio, Dc, self.vrow = 0.0, 0.0, None
         else:                                    # compensator states: vc = A(s)(vref - vs)
             if sense == "load":
@@ -1088,7 +1612,8 @@ class Exact:
             n = m + nc
             A = np.zeros((n, n))
             A[:m, :m], A[m:, :m], A[m:, m:] = Ap, -np.outer(Bc, rs), Ac
-            c = np.concatenate([np.zeros(m), Bc*vref])
+            vref = vref - Ds*io                  # what io brings to vs goes with the reference
+            c = np.concatenate([Bo*io, Bc*vref])
             self.vrow = np.concatenate([-Dc*rs, Cc])       # vc = vrow x + Dc (vref - Ds io)
             hv = -self.vrow
             hio = Dc*Ds
@@ -1096,7 +1621,8 @@ class Exact:
             r1, ro = np.concatenate([r1, np.zeros(nc)]), np.concatenate([ro, np.zeros(nc)])
         I = np.eye(n)
         bVs = [b.Vg/b.Ls[k]*I[k] for k in range(N)]                 # kick of each phase
-        hk = [hv + b.Ris[k]*I[k] for k in range(N)]                 # its comparator row
+        sees = [np.concatenate([v, np.zeros(n - len(v))]) for v in sees]
+        hk = [hv + sees[k] for k in range(N)]                       # its comparator row
         h = hk[0]
 
         def step(t):                             # e^{At} and its integral from 0 to t
@@ -1118,7 +1644,12 @@ class Exact:
         xt = [Et @ x0 + xf for Et, xf in map(forced, self.trips)]   # states at the trips
         # the circuit leaves N - 1 current differences free, and the integrator's state
         # (the compensator's last): the N comparators settle them
-        n0 = np.array([I[k] - I[0] for k in range(1, N)]
+        rest = [np.array(v) for v in I[:N]]      # with a network behind it, that has settled
+        if sh is not None:
+            for k in range(N):
+                j = slice(m0 + k*ns, m0 + (k + 1)*ns)
+                rest[k][j] = -np.linalg.solve(F, G)*b.Ris[k]
+        n0 = np.array([rest[k] - rest[0] for k in range(1, N)]
                       + ([I[-1]] if comp is not None else [])).reshape(-1, n).T
         ramp = b.Se*(D*T - td)
         H0 = np.array([hk[k] @ n0 for k in range(N)]).reshape(N, -1)
@@ -1147,8 +1678,7 @@ class Exact:
         self.Ed = [step(d)[0] for d in self.dl]
         self.dg = [d - (1.0 - D)*T for d in self.dl]                 # > 0: it is on again
         self.Eg = [step(g)[0] if g > 0 else None for g in self.dg]
-        self.hi = np.zeros(n)
-        self.hi[0] = b.Ris[0]                    # current-loop part of the comparator row
+        self.hi = sees[0]                        # current-loop part of the comparator row
         self.hv = h - self.hi                    # voltage-loop part
         self.Si = self.hi @ f_on + b.Se          # comparator slope from current and ramp
         self.Sv = self.hv @ f_on                 # slope added by the compensator's ripple
@@ -1157,7 +1687,7 @@ class Exact:
         self._first(Dc*vref if comp is not None else self.Vc)
         # Gvc is the plant's, with the voltage loop open, whether or not a compensator
         # was given
-        self._open = self if comp is None else Exact(b, None, "load", D)
+        self._open = self if comp is None else Exact(b, None, "load", D, cpl=cpl)
 
     def _first(self, level):
         """The equations of the operating point want the comparator's input to be zero at the
@@ -1222,7 +1752,7 @@ class Exact:
         self._eq()
         e = self._open
         C = e._out(at)[0]
-        return _each(lambda x: C @ e._kick(x)/e._den(x), s)
+        return _each(lambda x: C @ e._kick(x)/e._den(x), s, self.T)
 
     def Zo(self, s, at="load"):
         self._eq()
@@ -1231,7 +1761,7 @@ class Exact:
         def f(x):
             trip = (self.h @ self._R(x, self.Bo) + self.hio)/self._den(x)
             return C @ self._R(x, self.Bo) + Dd - (C @ self._kick(x))*trip
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def Gvg(self, s, at="load"):
         self._eq()
@@ -1240,7 +1770,7 @@ class Exact:
         def f(x):
             trip = self.b.Vg*np.exp(-x*self.td)*(self.h @ self._Lam(x))/self._den(x)
             return (C @ self._R(x, self.bsum/self.b.Vg))*(self.D - trip)
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def Zin(self, s, closed=None):
         """Input impedance vg/iin: with the voltage loop closed if a compensator was given,
@@ -1256,13 +1786,22 @@ class Exact:
             self.twin = _twin(self.b.netlist, self.comp, self.sense)
         return self.twin
 
+    def output_ripple(self, npts=400):
+        """Ripple at the operating point, V peak to peak: of the voltage of the first output
+        capacitor and of the load voltage (one and the same without a second filter stage)."""
+        T, N, D = self.T, self.N, self.D
+        on = [(k/N + d) % 1.0 for k in range(N) for d in (0.0, D)]       # the corners as well
+        xs = [E @ self.x0 + x for E, x in map(self._forced, T*np.unique(np.append(
+            np.linspace(0.0, 1.0, npts + 1), on)))]
+        return tuple(float(np.ptp([row @ x for x in xs])) for row in (self.C1, self.Co))
+
     # loop gains (need a compensator)
     def Tv(self, s):
         self._eq()
 
         def f(x):
             return (self.hv @ self._kick(x))/(self.T*(self.Si + self.hi @ self._Psi(x)))
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def Tm(self, s):
         self._eq()
@@ -1273,7 +1812,7 @@ class Exact:
         def f(x):
             Y = (self.vrow @ self._kick(x))/self._den(x)
             return -Y/(1.0 + Y)
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def Tstar(self, s):
         self._eq()
@@ -1281,7 +1820,7 @@ class Exact:
         def f(x):
             P = self._Psi(x)
             return (self.Sv + self.hv @ P)/(self.Si + self.hi @ P)
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def stable(self, tol=1e-9):
         """True if every multiplier of the operating point lies inside the unit circle. A
@@ -1296,7 +1835,9 @@ class Exact:
         """Return (factor, frequency in Hz): the compensator gain can rise by this factor
         before the loop loses stability, and the oscillation starts at this frequency.
         (nan, None): the converter is unstable as it stands, there is no margin to give.
-        (inf, None): the folded loop gain is never real and negative up to N Fs/2.
+        (inf, None): the folded loop gain is never real and between -1 and 0 up to N Fs/2.
+        Where it is real and below -1, a loop that is stable needs its gain: that is a limit
+        for less gain, not for more.
         N interleaved phases are sampled N times per period: the search goes to N Fs/2.
         Unequal phases: found by raising the gain until a multiplier reaches the unit
         circle (factors up to 1000); the frequency is that multiplier's, below Fs/2."""
@@ -1313,7 +1854,7 @@ class Exact:
         cross = _real(fun, f)
         if self.N % 2:                           # real at N Fs/2 (zero there if N is even)
             cross.append((top, fun(2j*np.pi*top).real))
-        fz, re = min(cross, key=lambda p: p[1])
+        fz, re = min([p for p in cross if p[1] > -1.0], key=lambda p: p[1], default=(None, 0.0))
         return (-1.0/re, fz) if re < 0 else (np.inf, None)
 
     def multipliers(self):
@@ -1337,7 +1878,7 @@ class Exact:
     def _gm_scan(self, kmax=1e3, npts=121):
         """Gain margin of unequal phases, from the multipliers."""
         num, den = self.comp
-        mk = lambda k: Exact(self.b, ([x*k for x in num], den), self.sense, self.D)
+        mk = lambda k: Exact(self.b, ([x*k for x in num], den), self.sense, self.D, cpl=self.cpl)
         rho = lambda k: abs(mk(k).multipliers()).max() - 1.0
         ks = np.logspace(0.0, np.log10(kmax), npts)
         for lo, hi in zip(ks[:-1], ks[1:]):
@@ -1375,10 +1916,7 @@ class Exact:
 # ---------------------------------------------------------------- the forward converter
 def _twin(make, comp, sense):
     """The same converter as a netlist, whose input current the fast exact models lack."""
-    if sense != "load":
-        raise ValueError("the input impedance is worked out for a compensator that acts on the "
-                         "load voltage")
-    return make(comp)
+    return make(comp, sense=sense)
 
 
 def _pair(v):
@@ -1398,13 +1936,14 @@ class Forward:
     the drops are then taken at half its peak, D and Ds are the parts of the period in which
     it rises and falls, and kpk, Gp, geq, Kdc, wp and tlag are the constants of Chapter 26,
     as Buck has them with diode=True. Ipk (peak of iL), ton and Vc are there in both modes.
-    side, ct: where and how the current is sensed (Chapter 27); Rs is the sense gain per
+    side, ct: where and how the current is sensed (Chapters 27 and 28); Rs is the sense gain per
     ampere of iL, Sd the droop of a current transformer."""
 
     def __init__(self, Vg, Vo, n, L, C, Rc, R, Fs, Ri, Se=0.0, Lm=None, Llk=0.0, Rpri=0.0,
                  Rsec=0.0, RL=0.0, VF=0.0, rF=0.0, td=0.0, tb=0.0, tf=0.0, Dmax=0.5,
                  Lf=None, RLf=0.0, Cf=None, Rcf=0.0, sr=False, tsr=0.0, Vsd=2.0, rsd=0.0,
-                 kind="two", nr=1.0, side="primary", ct=None):
+                 kind="two", nr=1.0, side="primary", ct=None, shunt=None):
+        kw, self.shunt = _args(locals()), shunt
         _need(Vg=Vg, Vo=Vo, n=n, L=L, R=R, Fs=Fs, Ri=Ri, nr=nr)
         _nonneg(Llk=Llk, Rpri=Rpri, Rsec=Rsec, RL=RL, td=td, tb=tb, tf=tf, tsr=tsr, VF=VF,
                 rF=rF, Vsd=Vsd, rsd=rsd)
@@ -1427,11 +1966,8 @@ class Forward:
         self.Dreset = (0.5 if kind == "two" else 1.0/(1.0 + nr)) if Lm else 1.0
         (self.VF1, self.VF2), (self.rF1, self.rF2) = _pair(0.0 if sr else VF), _pair(rF)
         self.td, self.tb, self.tf, self.Dmax = td, tb, tf, Dmax
-        self.Lf, self.RLf, self.Cf, self.Rcf = Lf, RLf, Cf, Rcf
-        self.bank1 = _bank(C, Rc)
-        self.bank2 = _bank(Cf, Rcf) if Lf is not None else None
-        Ts = self.Ts
-        self.Io = Io = Vo/(R + (RLf if Lf is not None else 0.0))
+        _stages(self, Lf, RLf, Cf, Rcf)
+        Ts, Io = self.Ts, self.Io
         self.Ron = n*n*Rpri + Rsec + self.rF1            # in the path of iL while on
         self.Voff = Vo + self.VF2 + (self.rF2 + RL)*Io   # across L while off
         # across L while on: Llk is in series and takes its share of the voltage
@@ -1474,6 +2010,7 @@ class Forward:
             self.eps = 0.0
             _packet(self, n, tf, Lm if prim else None)
             self.Vc += (self.Sm*(self.ton - td - tf)) - self.Vd
+            _behind(self, shunt, kw)
             return
         _qp(self, self.mcDp, Se != 0)
         self.Vc = (Ri*self.Ip if prim else self.Rs*self.Ipk) - self.Vd \
@@ -1490,6 +2027,7 @@ class Forward:
             + (Se + self.Sm - self.Sd)*kcom/self.Rs
         if Lm and prim:
             self.eps -= Rpri*self.D*Ts/Lm
+        _behind(self, shunt, kw)
 
     Znet = Buck.Znet
 
@@ -1501,7 +2039,10 @@ class Forward:
             up = (n*self.Vg - self.VF1 - (self.Ron + self.RL)*i - self.Vo)/Lt
             down = (self.Vo + self.VF2 + (self.rF2 + self.RL)*i)/L
             return i - 0.5*self.Ts*up*down/(up + down) if up > 0 else i
-        return brentq(valley, 0.0, self.Vo*self.Ts/L + 1.0, xtol=1e-14)
+        top = self.Vo*self.Ts/L + 1.0
+        while valley(top) <= 0.0:                # a low output voltage: the drop counts for more
+            top *= 2.0
+        return brentq(valley, 0.0, top, xtol=1e-14)
 
     def _sr(self):
         """Transistors as rectifiers (Chapter 21). While its gate is off the freewheel
@@ -1528,6 +2069,8 @@ class Forward:
 
     def ramp(self, Qp=1.0):
         """External ramp slope in V/s for which the current loop has this Q_p."""
+        if self.hand is not None:                # a shunt adds to the ramp or takes from it
+            return self.hand.ramp(Qp) - self.extra
         return (1.0/(np.pi*Qp) + 0.5)*(self.Sn + self.Sf) - self.Sn - self.Sm + self.Sd
 
     def circuit(self, src=None, cpl=0.0):
@@ -1538,11 +2081,9 @@ class Forward:
         device and the two clamp diodes as one, which ties the winding's end to 2 Vg; "reset":
         a reset winding of nr turns per primary turn. A quarter of Rpri is taken as the
         winding's."""
-        if self.Lf is not None or np.ndim(self.C):
-            raise ValueError("the netlist takes one output capacitor and no second stage")
         net, two, Rw, tsr, td = Net(), self.kind == "two", 0.25*self.Rpri, self.tsr, self.td
         kq = 2 if two else 1
-        guess = {"iL": self.Io - self.dIL/2.0 if self.ccm else 0.0, "vC": self.Vo}
+        guess = {"iL": self.Io - self.dIL/2.0 if self.ccm else 0.0}
         _source(net, src, guess, self.Vg, self.Vo*self.Io, clamp="cl" if two else None)
         net.W("in", "pw", 1.0, name="Wp")
         net.R("pw", "p", max(Rw, 1e-9))
@@ -1557,7 +2098,7 @@ class Forward:
             guess["im"] = 0.0
         _rect(net, self.n, self.Llk, self.Rsec, (self.VF1, self.VF2), (self.rF1, self.rF2),
               self.sr, self.Vsd, self.rsd)
-        _filter(net, "x", self.L, self.C, self.Rc, self.R, self.RL, self.Vo, cpl)
+        _filter(net, "x", self, guess, cpl)
         if self.sr:
             # QW is on while Q1 is off, less the dead time tsr at either end; QF is on from
             # QW's turn-off to the trip
@@ -1567,17 +2108,17 @@ class Forward:
         else:
             g0, tsr = {"Q1": 0}, 0.0
             prog = [[("clk", 0.0, {"Q1": 1}), ("trip", td, {"Q1": 0})]]
-        sense = [("Q1", 1.0)] if self.side == "primary" else [("Ws", -1.0)]
+        sense = [("Q1", 1.0)] if self.side == "primary" else [("iL", 1.0)]
         if self.ct is not None:
             sense = self.ct._net(net, sense, self.Ri, guess)
-        c = Circuit(net, prog, g0, self.Ts, self.Ri, sense, self.Vg, self.Vo,
-                    Se=self.Se, tb=self.tb, tf=self.tf, tarm=tsr, Dmax=self.Dmax, guess=guess,
+        c = Circuit(net, prog, g0, self.Ts, self.Ri, sense, self.Vg, self.Vload,
+                    Se=self.Se, tb=self.tb, **_net_of(self), tarm=tsr, Dmax=self.Dmax, guess=guess,
                     Vc0=self.Rs*self.Ipk + (self.Ri*self.Im if self.side == "primary" else 0.0)
-                    - self.Vd + self.Se*self.D*self.Ts)
+                    - self.Vd + self.Se*self.D*self.Ts, first=_first(self))
         c.ptol = 1e-8                # a current that a transistor cuts off leaves a trace of
         return c                     # rounding in the state: the orbit closes less sharply
 
-    def exact(self, comp=None, src=None, cpl=0.0):
+    def exact(self, comp=None, src=None, cpl=0.0, sense="load"):
         """Exact model from the netlist: the solved Circuit, with the voltage loop closed
         if a compensator is given, behind the filter src if one is given. D is the duty
         cycle of the switch."""
@@ -1589,7 +2130,7 @@ class Forward:
             raise ValueError("the core cannot reset: the switch is on for %.3f of the "
                              "period, and the reset allows %.3f" % (c.D, self.Dreset))
         c.x0 = dict(zip(c.net.st, c.orbit["x"]))
-        return c.close(comp) if comp is not None else c
+        return c.close(comp, sense) if comp is not None else c
 
     def slew(self):
         """Fastest rise of the average inductor current in A/s: the duty cycle of the switch
@@ -1601,6 +2142,8 @@ class Forward:
 
     def buck(self):
         """The buck converter that the output inductor sees: for pocket() and refined()."""
+        if self.hand is not None:
+            return self.hand.buck()
         if not self.ccm:
             raise ValueError("the equivalent buck converter is one of continuous conduction: "
                              "at this load the inductor current stops in every period")
@@ -1610,10 +2153,9 @@ class Forward:
             warnings.simplefilter("ignore")
             b = Buck(self.Von + self.Voff, self.Voff + self.Vdt, self.L, self.C, self.Rc,
                      self.R, self.Fs, self.Rs, Se=self.Se + self.Sm - self.Sd,
-                     td=self.td + self.tf, tb=self.tb, Lf=self.Lf, RLf=self.RLf, Cf=self.Cf,
-                     Rcf=self.Rcf)
+                     td=self.td, tb=self.tb, Lf=self.Lf, RLf=self.RLf, Cf=self.Cf, Rcf=self.Rcf)
         b._damp = b._damp[:2] + (True,)
-        b.eps = self.eps
+        b.eps, b.tf, b.follow = self.eps, self.tf, getattr(self, "follow", None)
         return b
 
 
@@ -1633,8 +2175,8 @@ def _forward(model, f, s, at):
     Gvg = f.n*Gvg
     if f.Lm and f.side == "primary":             # -(Ri t1/Lm) (1 - e^(-s t1))/(s t1)
         t1 = f.D*f.Ts - f.td - f.tf
-        Gvg = Gvg - f.Ri*t1/f.Lm*_ex(s*t1)*Gvc
-    return Gvc*np.exp(s*f.tf), Gvg, Zo
+        Gvg = Gvg - f.Ri*t1/f.Lm*_ex(s*t1)*Gvc*np.exp(-s*f.tf)
+    return Gvc, Gvg, Zo
 
 
 def _mode_of(c, td, name):
@@ -1760,7 +2302,9 @@ class Switched:
             rv = rs @ S/T - vref
             return [gc @ xs[0], rv] if gc is not None else [rv]
 
-        u = fsolve(resid, ([f.tc/T] if gc is not None else []) + [f.D - td/T], xtol=1e-12)
+        with warnings.catch_warnings():          # (what the search says of itself; the
+            warnings.simplefilter("ignore")      # result is tested in the next line)
+            u = fsolve(resid, ([f.tc/T] if gc is not None else []) + [f.D - td/T], xtol=1e-12)
         if max(abs(np.asarray(resid(u)))) > 1e-9:
             raise ValueError("no periodic operating point found")
         tc, ttrip = (u[0]*T, u[1]*T) if gc is not None else (0.0, u[0]*T)
@@ -1881,16 +2425,16 @@ class Switched:
         """vo/vc of the plant: the voltage loop is open here, compensator or not."""
         e = self._open
         C = e._out(at)[0]
-        return _each(lambda x: C @ e._resp(x, None, -1.0, e.h, e.Stot), s)
+        return _each(lambda x: C @ e._resp(x, None, -1.0, e.h, e.Stot), s, self.T)
 
     def Gvg(self, s, at="load"):
         C = self._out(at)[0]
-        return _each(lambda x: C @ self._resp(x, self.Bg, 0.0, self.h, self.Stot), s)
+        return _each(lambda x: C @ self._resp(x, self.Bg, 0.0, self.h, self.Stot), s, self.T)
 
     def Zo(self, s, at="load"):
         C, Dd = self._out(at)
         f = lambda x: C @ self._resp(x, self.Bi, self.hio, self.h, self.Stot) + Dd
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def Zin(self, s, closed=None):
         """Input impedance vg/iin: with the voltage loop closed if a compensator was given,
@@ -1906,8 +2450,14 @@ class Switched:
             self.twin = _twin(self.f.exact, *self.given)
         return self.twin
 
+    def output_ripple(self, npts=200):
+        """Ripple of the first output capacitor's voltage and of the load voltage, V peak to
+        peak. From the converter's netlist."""
+        return self._netlist().output_ripple(npts)
+
     def Tv(self, s):
-        return _each(lambda x: self.hv @ self._resp(x, None, -1.0, self.hi, self.Si), s)
+        return _each(lambda x: self.hv @ self._resp(x, None, -1.0, self.hi, self.Si), s,
+                     self.T)
 
     def Tm(self, s):
         if self.vrow is None:
@@ -1917,19 +2467,20 @@ class Switched:
         def f(x):
             Y = self.vrow @ self._resp(x, None, -1.0, self.h, self.Stot)
             return -Y/(1.0 + Y)
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def Tstar(self, s):
         def f(x):
             P = self._Psi(x)
             return (self.Sv + self.hv @ P)/(self.Si + self.hi @ P)
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def gain_margin(self, npts=4000):
         """Return (factor, frequency in Hz): the compensator gain can rise by this factor
         before the loop loses stability, and the oscillation starts at this frequency.
         (nan, None): the converter is unstable as it stands. (inf, None): the folded loop
-        gain is never real and negative up to Fs/2."""
+        gain is never real and between -1 and 0 up to Fs/2 (below -1 it is a limit for less
+        gain, not for more)."""
         if self.vrow is None:
             raise ValueError("the voltage loop is open: this needs a compensator, as in "
                              "Exact(converter, comp)")
@@ -1939,7 +2490,7 @@ class Switched:
         f = np.logspace(np.log10(Fs/5000.0), np.log10(Fs/2.0), npts)[:-1]
         fun = lambda x: self.Tstar(x)[0]
         cross = _real(fun, f) + [(Fs/2.0, fun(1j*np.pi*Fs).real)]
-        fz, re = min(cross, key=lambda p: p[1])
+        fz, re = min([p for p in cross if p[1] > -1.0], key=lambda p: p[1], default=(None, 0.0))
         return (-1.0/re, fz) if re < 0 else (np.inf, None)
 
     def multipliers(self):
@@ -2132,8 +2683,10 @@ class Net:
         else:
             m.P, m.Pu, m.Zx, m.Zu = np.eye(n), np.zeros((n, 3)), Kp @ Fx, Kp @ Fu
             m.Cx, m.Cu, m.Zimp = np.zeros((0, n)), np.zeros((0, 3)), np.zeros((nz, 0))
+        # (P once more in front: a current without a path stays at rest, where rounding would
+        # let it drift as soon as an inductance is very small)
         A0 = G @ m.Zx + Gx
-        m.A, m.B = A0 @ m.P, G @ m.Zu + A0 @ m.Pu
+        m.A, m.B = m.P @ A0 @ m.P, m.P @ (G @ m.Zu + A0 @ m.Pu)
         # condition of every device, g >= 0: its current if it conducts, VF - v if it blocks.
         # imp: its forward voltage in the impulse that a current without a path would cause
         nd = len(self.dev)
@@ -2216,12 +2769,14 @@ class Circuit:
       sense   [(element, weight)]: the comparator sees Ri x sum(weight x current), through an
               RC filter if tf > 0, plus the ramp Se x (time since the clock); it is blind
               until tarm + tb after the clock (tarm: when the transistor closes)
-      Vref    mean value of the regulated node out; Vg: input voltage
+      Vref    mean value of the node out, the load; Vg: input voltage
+      first   behind a second filter stage: (node, mean voltage) of the first output capacitor
       guess   {state: value} to start from; Vc0: a first control voltage
-    solve() finds the periodic operating point, close(comp) closes the voltage loop. Then:
+    solve() finds the periodic operating point, close(comp, sense) closes the voltage loop,
+    with sense as for Exact. Then:
     Gvc(s), Gvg(s), Zo(s), Tv(s), Tm(s), Tstar(s), gain_margin(), gain_range(), multipliers(),
-    Se_min() as for Exact, ring() for the frequency of the least damped deviation, and wave()
-    for the waveforms. A perturbation is followed through
+    Se_min() as for Exact, ring() for the frequency of the least damped deviation, wave()
+    for the waveforms and output_ripple(). A perturbation is followed through
     one full cycle: it obeys the circuit of every interval; at an event whose instant depends
     on the state it is kicked by (velocity before - velocity after) x (shift of the instant);
     a device that takes a current's path away projects it. The response at the injected
@@ -2233,21 +2788,29 @@ class Circuit:
     # this (A) is what rounding has left of a current that a device has ended
 
     def __init__(self, net, prog, gates0, Ts, Ri, sense, Vg, Vref, Se=0.0, tb=0.0, tf=0.0,
-                 tarm=0.0, Dmax=0.99, out="out", guess=None, Vc0=1.0, nsub=6):
+                 tarm=0.0, Dmax=0.99, out="out", guess=None, Vc0=1.0, nsub=6, first=None,
+                 z0=None, tspike=0.0):
         prog, gates0 = _sensegate(net, prog, gates0)
         self.net, self.prog, self.gates0, self.Ts, self.Ri = net, prog, gates0, Ts, Ri
         self.sense, self.Vg, self.Vref, self.Se, self.tb = sense, Vg, Vref, Se, tb
         self.tf, self.tarm, self.Dmax, self.out, self.nsub = tf, tarm, Dmax, out, nsub
+        self.first, self.fb = first, "load"      # where the compensator is connected
         self.Nph = len(prog)
         self.T = self.Nph*Ts                     # the full cycle
         self.u = np.array([Vg, 0.0, 1.0])
         self.names = [d["name"] for d in net.dev]
         self.np_ = len(net.st)
-        self.ivf = self.np_ if tf > 0 else None
-        self.m = self.np_ + (1 if tf > 0 else 0)             # circuit and sense filter
+        # between the current and the comparator: a shunt with all that it brings along, or tf
+        sh = tf if isinstance(tf, Shunt) else None
+        self.lead, self.lags = (sh.lead, sh.lags) if sh else (0.0, [tf] if tf > 0 else [])
+        self.held = sh.ke if sh and sh.place == "low" else None          # what is held, and ramp
+        self.ns = len(self.lags) + (0 if self.held is None else 1)
+        self.m = self.np_ + self.ns              # circuit and sense network, and its states to
+        self.z0 = np.zeros(self.ns) if z0 is None or len(z0) != self.ns else z0       # start from
         self.ext, self.tol, self.lost = {}, 1e-10, 0
         self.guess, self.Vc0, self.orbit = guess or {}, Vc0, None
         self.valley = None                       # iL at the clock, for a second start
+        self.tspike = tspike                     # so long a spike of the signal would trip it
         self.notes = set()                       # what the last logged cycle came close to
         net.frozen = True
 
@@ -2256,10 +2819,10 @@ class Circuit:
         """Circuit key with the sense filter and, comp None: the integral of vo - Vref (to
         find the operating point); comp "open": nothing more; else the compensator's states.
         Returns A, B, P, Pu on that state, M (A and B in one matrix), the devices' conditions
-        (g, act, imp, C), the rows of the sensed signal (sx, su), of vo (ox, ou), of vo and
-        the input current together (O, Ou) and of the control voltage (vx, vu; None if the
-        loop is open)."""
-        ck = (key, comp if (comp is None or isinstance(comp, str)) else comp[4])
+        (g, act, imp, C), the rows of the sensed signal (sx, su), of vo (ox, ou), of vo, the
+        input current and, behind a second stage, the voltage of the first capacitor together
+        (O, Ou) and of the control voltage (vx, vu; None if the loop is open)."""
+        ck = (key, comp if (comp is None or isinstance(comp, str)) else (comp[4], self.fb))
         if ck in self.ext:
             return self.ext[ck]
         pm, n0, m = self.net.mode(key), self.np_, self.m
@@ -2270,27 +2833,49 @@ class Circuit:
             cx, cu = cx + self.Ri*wt*rx, cu + self.Ri*wt*ru
         e = _Rec()
         e.key = key
-        e.N = N = m + (1 if comp is None else (0 if isinstance(comp, str) else len(comp[1])))
+        e.N = N = m + (1 if comp is None else (0 if isinstance(comp, str) else self._nc(comp)))
         A, B, P, Pu = np.zeros((N, N)), np.zeros((N, 3)), np.eye(N), np.zeros((N, 3))
         A[:n0, :n0], B[:n0], P[:n0, :n0], Pu[:n0] = pm.A, pm.B, pm.P, pm.Pu
         pad = lambda v: np.concatenate([v, np.zeros(N - n0)])
         e.ox, e.ou = pad(ox), ou
         nx, nu = self.net.inrow(key)
         e.O, e.Ou = np.array([e.ox, pad(nx)]), np.array([ou, nu])
-        if self.ivf is not None:
-            A[self.ivf, :n0], A[self.ivf, self.ivf] = cx/self.tf, -1.0/self.tf
-            B[self.ivf] = cu/self.tf
-            e.sx, e.su = np.eye(N)[self.ivf], np.zeros(3)
-        else:
-            e.sx, e.su = pad(cx), cu
+        fx, fu = ox, ou                          # the voltage of the first capacitor
+        if self.first is not None:
+            fx, fu = self.net.vrow(key, self.first[0])
+            e.O, e.Ou = np.vstack([e.O, pad(fx)]), np.vstack([e.Ou, fu])
+        e.sx, e.su = pad(cx), cu
+        if self.lead and not self.lags:          # Rs i + Ls di/dt as it is
+            e.sx, e.su = e.sx + self.lead*pad(cx @ pm.A), cu + self.lead*(cx @ pm.B)
+        for j, tau in enumerate(self.lags):      # one stage of the network after the other
+            k = self.lead/tau if j == 0 else 0.0
+            A[n0 + j], B[n0 + j] = e.sx/tau, e.su/tau
+            A[n0 + j, n0 + j] -= 1.0/tau
+            e.sx, e.su = k*e.sx, k*e.su
+            e.sx[n0 + j] += 1.0 - k
+        if self.held is not None:                # the value at the clock, and a ramp that is
+            iy, il = m - 1, self.net.st.index("iL")          # made from the voltages
+            e.take, e.takeu = e.sx, e.su         # (what the clock takes over)
+            A[iy, :n0], B[iy] = self.held*self.Ri*pm.A[il], self.held*self.Ri*pm.B[il]
+            e.sx, e.su = np.eye(N)[iy], np.zeros(3)
         ref = np.array([0.0, 0.0, self.Vref])
         e.vx = e.vu = None
         if comp is None:
             A[m, :n0], B[m] = ox, ou - ref
         elif not isinstance(comp, str):          # vc = A(s) (Vref - vo)
             Ac, Bc, Cc, Dc = comp[:4]
-            A[m:, :n0], A[m:, m:], B[m:] = -np.outer(Bc, ox), Ac, np.outer(Bc, ref - ou)
-            e.vx = np.concatenate([-Dc*ox, np.zeros(m - n0), Cc])
+            j, w = m, np.zeros(0)
+            if self.fb != "load":                # vs = v1, or split: vs = v1 + w, where
+                if self.fb != "first":           # (tau/k) dw/dt = vo/k - v1 - w
+                    tau, k = self.fb[1:]
+                    A[m, :n0], A[m, m], B[m] = (ox/k - fx)*k/tau, -k/tau, (ou/k - fu)*k/tau
+                    ref, j, w = ref/k, m + 1, np.array([-Dc])
+                    A[j:, m] = -Bc
+                elif self.first is not None:
+                    ref = np.array([0.0, 0.0, self.first[1]])
+                ox, ou = fx, fu
+            A[j:, :n0], A[j:, j:], B[j:] = -np.outer(Bc, ox), Ac, np.outer(Bc, ref - ou)
+            e.vx = np.concatenate([-Dc*ox, np.zeros(m - n0), w, Cc])
             e.vu = Dc*(ref - ou)
         e.A, e.B, e.P, e.Pu = A, B, P, Pu
         e.M = np.zeros((N + 3, N + 3))
@@ -2303,6 +2888,10 @@ class Circuit:
         e.wosc = abs(np.linalg.eigvals(A).imag).max()        # its fastest oscillation, rad/s
         self.ext[ck] = e
         return e
+
+    def _nc(self, comp):
+        """Number of the controller's states: the compensator's, and that of a split network."""
+        return len(comp[1]) + (0 if isinstance(self.fb, str) else 1)
 
     # ------------------------------------------------------------ which devices conduct
     def settle(self, key, x, comp=None, hold=()):
@@ -2380,9 +2969,21 @@ class Circuit:
         """First zero of row.y(tau) - slope tau + off on [0, h], y(tau) = expm(M tau) ya."""
         f = lambda y, tau: row @ y - slope*tau + off
         lo, hi, glo = 0.0, h, f(ya, 0.0)
+        ghi = f(expm(e.M*h) @ ya, h)
         if glo <= 0.0:
-            return 0.0, ya
-        tau = h*glo/(glo - f(expm(e.M*h) @ ya, h))
+            up = row @ (e.M @ ya) - slope
+            if up <= 0.0 or -glo > max(self.tol, 1e-9*self.Ts*up):
+                return 0.0, ya
+            # it starts at zero, but for rounding, and rises: a device that has just begun to
+            # conduct and stops within this step. Go back from h to an instant at which it does
+            while glo <= 0.0:
+                lo = 0.5*hi
+                if lo < 1e-15*self.Ts:
+                    return 0.0, ya
+                glo = f(expm(e.M*lo) @ ya, lo)
+                if glo <= 0.0:
+                    hi, ghi = lo, glo
+        tau = lo + (hi - lo)*glo/(glo - ghi)
         for it in range(60):
             y = expm(e.M*tau) @ ya
             g = f(y, tau)
@@ -2396,6 +2997,12 @@ class Circuit:
             if done:
                 break
         return tau, expm(e.M*tau) @ ya
+
+    def _take(self, e, x):
+        """Sample and hold (place "low"): the last state of the network at the clock."""
+        x = x.copy()
+        x[self.m - 1] = e.take @ x + e.takeu @ self.u
+        return x
 
     def _advance(self, e, y, t0, t1, armed, Vc):
         """Circuit e from t0 to t1. Returns (t, y, what): what is None at t1, "trip", or the
@@ -2423,19 +3030,21 @@ class Circuit:
                 tau, yr = self._root(e, ya, h, crow, self.Se, -self.Se*ta)
                 if best is None or tau < best[0]:
                     best = (tau, yr, "trip")
-            if best is None:
-                best = self._dip(e, ya, yb, h, ta, idx, crow)
+            # (a condition may have failed before that and recovered within this step)
+            best = self._dip(e, ya, yb, h, ta, idx, crow, best) or best
             if best is not None:
                 return ta + best[0], best[1], best[2]
             ya, ta = yb, ta + h
         return t1, ya, None
 
-    def _dip(self, e, ya, yb, h, ta, idx, crow):
+    def _dip(self, e, ya, yb, h, ta, idx, crow, first=None):
         """A condition that falls and rises again inside one step (its slope turns from
         negative to positive) can have crossed zero and come back unseen: look at its
-        minimum. Returns (tau, y, what) of the first such crossing, or None. A minimum
+        minimum. Returns (tau, y, what) of the first such crossing, or None. first: an event
+        that is known already in this step; only what comes before it counts. A minimum
         within 0.1 % of the threshold is noted as grazing."""
         da, db, best = e.M @ ya, e.M @ yb, None
+        end = h if first is None else first[0]
         rows = [(e.g[j], 0.0, 0.0, -self.tol, int(j)) for j in idx]
         if crow is not None:
             rows.append((crow, self.Se, -self.Se*ta, 0.0, "trip"))
@@ -2446,12 +3055,12 @@ class Circuit:
             tm = brentq(dg, 0.0, h, xtol=1e-12*self.Ts)
             gm = row @ (expm(e.M*tm) @ ya) - slope*tm + off
             size = max(abs(row @ ya + off), abs(row @ yb - slope*h + off))
-            if abs(gm - floor) < 1e-3*size:
-                self.notes.add("grazing")
+            if abs(gm - floor) < 1e-3*size and 1e-6*h < tm < end:       # (a device that has
+                self.notes.add("grazing")                               # just turned on is not)
             if gm < floor:
                 tau, yr = self._root(e, ya, tm, row, slope, off)
-                if best is None or tau < best[0]:
-                    best = (tau, yr, what)
+                if tau < end:
+                    end, best = tau, (tau, yr, what)
         return best
 
     def run(self, x, key, gates, nper=None, comp=None, Vc=None, k0=0, log=None):
@@ -2470,12 +3079,20 @@ class Circuit:
             sched += [(self.tarm + self.tb, 1, None, "arm"), (self.Dmax*Ts, 2, None, "dmax")]
             sched.sort(key=lambda q: q[:2])
             t, armed, tripped, zero = 0.0, False, False, 0
+            if self.held is not None:            # the clock takes over what the network shows
+                x = self._take(self.sys(key, comp), x)
+                if log is not None:
+                    log.append(dict(key=key, dur=0.0, ev=("take",), t=0.0, xm=x.copy()))
             held, theld = set(), -1.0            # devices that stopped conducting at theld
             while True:
                 tn = sched[0][0] if sched else Ts
                 last = tn >= Ts
                 if last and sched and sched[0][2] is not None:
-                    raise RuntimeError("a gate event falls behind the end of its period")
+                    raise RuntimeError("a gate event falls behind the end of its period: the "
+                                       "on-time and its delays do not fit into it. Either the "
+                                       "converter cannot reach Vo at this input voltage and "
+                                       "load (look at D), or its delays are too long for this "
+                                       "clock")
                 e = self.sys(key, comp)
                 t1, y, what = self._advance(e, np.concatenate([x, self.u]), t, min(tn, Ts),
                                             armed and not tripped, Vc)
@@ -2551,6 +3168,9 @@ class Circuit:
                 hi, hv = e.sx, (np.zeros(N) if e.vx is None else -e.vx)
                 d.update(ph=ev[1], hi=hi, hv=hv, su=e.su, Si=hi @ fm + self.Se, Sv=hv @ fm)
                 d["vu"] = np.zeros(3) if e.vx is None else e.vu
+            elif ev[0] == "take":                # state after = Pn state before + Pun u
+                d["Pn"], d["Pun"] = np.eye(N), np.zeros((N, 3))
+                d["Pn"][self.m - 1], d["Pun"][self.m - 1] = e.take, e.takeu
             elif ev[0] in ("blank", "dmax"):
                 raise ValueError("the comparator does not decide the on-time (%s): there "
                                  "is no small-signal current loop" % ev[0])
@@ -2576,22 +3196,44 @@ class Circuit:
                     row, c = dts[d["ref"][0]]
                 Phi = d["Pn"] @ Phi + np.outer(d["kv"], row)
                 phc = d["Pn"] @ phc + d["kv"]*c
+            elif k == "take":
+                Phi, phc = d["Pn"] @ Phi, d["Pn"] @ phc
         return Phi, phc
 
     def solve(self, warm=6, tol=None, verbose=False):
         """Periodic operating point with the mean of vo equal to Vref: Newton's method on the
         state at the clock and on the control voltage. If that leads nowhere, a second start
-        lets the control voltage change by a fifth at most from step to step, and a third one
-        begins at the valley of iL besides."""
+        lets the control voltage change by a fifth at most from step to step, a third one
+        begins at the valley of iL besides, and the last one takes no step that makes the
+        cycle close worse."""
+        if self.tspike > 0 and self.orbit is None:
+            # the search passes the spike at the turn-on with a longer blanking time, and what it
+            # finds is then followed once with the true one
+            tb, self.tb = self.tb, max(self.tb, 2.0*self.tspike)
+            try:
+                self.tspike = 0.0
+                self.solve(warm, tol, verbose)
+            finally:
+                self.tb = tb
+            need = self._spike_ends() - self.tarm
+            if need > tb:
+                raise ValueError("the inductance of the shunt turns the edge of the current into "
+                                 "a spike that trips the comparator at once: a blanking time tb "
+                                 "of at least %.0f ns, or a filter nearer to RC = Ls/Rs = %.0f ns"
+                                 % (np.ceil(1e9*need), 1e9*self.lead))
         starts = [(self.guess, None)]
         if self.orbit is None:
             starts.append((self.guess, 0.2))
             if self.valley is not None:
                 starts.append((dict(self.guess, iL=self.valley), 0.2))
+            starts.append((self.guess, "short"))
         first = None
         for guess, limit in starts:
             try:
-                x, key, gates, Vc, log = self._newton(guess, limit, warm, tol, verbose)
+                if limit == "short":
+                    x, key, gates, Vc, log = self._short_steps(guess, tol)
+                else:
+                    x, key, gates, Vc, log = self._newton(guess, limit, warm, tol, verbose)
                 break
             except (RuntimeError, ValueError) as why:
                 first = first or why
@@ -2616,6 +3258,28 @@ class Circuit:
         self.Vc = Vc
         return self
 
+    def _spike_ends(self):
+        """The last instant after a clock, and before the trip, at which signal and ramp together
+        come down through the control voltage at the operating point; 0 if they do not."""
+        x, Vc, last, t0, trip = np.append(self.orbit["x"], 0.0), self.orbit["Vc"], 0.0, 0.0, False
+        for sg in self.orbit["log"]:
+            dur = sg["dur"]
+            if dur > 0 and not trip:
+                e, y = self.sys(sg["key"], None), np.concatenate([x, self.u])
+                row, h = self._crow(e, Vc), dur/1000
+                E, m0 = expm(e.M*h), 0.0
+                for k in range(1001):
+                    m = row @ y - self.Se*(t0 + k*h)
+                    if k and m0 < 0.0 <= m:
+                        last = max(last, t0 + (k - m/(m - m0))*h)
+                    y, m0 = E @ y, m
+            t0 += dur
+            trip = trip or sg["ev"][0] == "trip"
+            if sg["ev"][0] == "end":
+                t0, trip = 0.0, False
+            x = sg["ev"][3].copy() if sg["ev"][0] in ("gate", "auto") else sg["xm"].copy()
+        return last
+
     def _newton(self, guess, limit, warm, tol, verbose):
         """State at the clock, devices, gates and control voltage of the periodic operating
         point, and the log of its cycle. limit: the largest step of the control voltage, as a
@@ -2629,6 +3293,7 @@ class Circuit:
             x, gates, Vc = np.zeros(m + 1), dict(self.gates0), self.Vc0
             for name, v in guess.items():
                 x[self.net.st.index(name)] = v
+            x[self.np_:m] = self.z0
             key = tuple(2 if (d["kind"] == "Q" and gates.get(d["name"], 0)) else 0
                         for d in self.net.dev)
             key, x = self.settle(key, x)
@@ -2670,13 +3335,72 @@ class Circuit:
                                                       if sg["ev"][0] == "auto" else sg["ev"][0]
                                                       for sg in log)))
 
-    def close(self, comp):
+    def _short_steps(self, guess, tol):
+        """The same search without a run-up and with steps that are halved until the cycle
+        closes better than before: for a very large ripple, and for a current loop that is
+        unstable, so that a run-up leads away from the operating point."""
+        m, dmax = self.m, self.Dmax
+        tol = self.ptol if tol is None else tol
+
+        def look(x, key, gates, Vc):
+            x, log = x.copy(), []
+            x[m] = 0.0
+            xT, keyT, gatesT = self.run(x, key, gates, Vc=Vc, log=log)
+            res = np.append(xT[:m] - x[:m], xT[m]/self.T)
+            rel = res/np.append(1.0 + abs(x[:m]), 1.0)
+            return dict(x=x, key=key, gates=gates, Vc=Vc, log=log, keyT=keyT, gatesT=gatesT,
+                        res=res, err=abs(rel).max(), far=np.sqrt(rel @ rel),
+                        ev=self._events(log, None))
+        x, gates = np.zeros(m + 1), dict(self.gates0)
+        for name, v in guess.items():
+            x[self.net.st.index(name)] = v
+        x[self.np_:m] = self.z0
+        key = tuple(2 if (d["kind"] == "Q" and gates.get(d["name"], 0)) else 0
+                    for d in self.net.dev)
+        self.Dmax = max(dmax, 0.98)              # the duty limit is checked on the result
+        try:
+            key, x = self.settle(key, x)
+            s = look(x, key, gates, self.Vc0)
+            for it in range(80):
+                if s["err"] < (tol if it < 40 else max(tol, 1e-7)) and s["keyT"] == s["key"]:
+                    return s["x"], s["key"], s["gates"], s["Vc"], s["log"]
+                Phi, phc = self._mono(s["ev"], vc_col=True)
+                J = np.zeros((m + 1, m + 1))
+                J[:m, :m], J[:m, m] = Phi[:m, :m] - np.eye(m), phc[:m]
+                J[m, :m], J[m, m] = Phi[m, :m]/self.T, phc[m]/self.T
+                try:
+                    dx = np.linalg.solve(J, -s["res"])
+                except np.linalg.LinAlgError:
+                    break
+                best, part = None, 1.0
+                while part > 1e-3 and (best is None or best["far"] > 0.95*s["far"]):
+                    try:
+                        x = s["x"].copy()
+                        x[:m] += part*dx[:m]
+                        key, x = self.settle(s["keyT"], x)
+                        q = look(x, key, s["gatesT"], s["Vc"] + part*dx[m])
+                        if best is None or q["far"] < best["far"]:
+                            best = q
+                    except (RuntimeError, ValueError):       # a cycle without a trip: this
+                        pass                                 # step is too long
+                    part *= 0.5
+                if best is None:
+                    break
+                s = best
+        finally:
+            self.Dmax = dmax
+        raise RuntimeError("no periodic operating point found")
+
+    def close(self, comp, sense="load"):
         """Close the voltage loop: vc = A(s) (Vref - vo), comp = (num, den) of A(s), with one
-        integrator. The compensator's periodic state follows from the known operating point
+        integrator. sense: "load"; "first", the compensator acts on the voltage of the first
+        output capacitor; ("split", tau, k), on both (as for Exact). The compensator's
+        periodic state follows from the known operating point
         (an affine map with the instants held); Newton on the closed loop itself then covers
         a cycle with more than one trip, whose instants the compensator's ripple can move."""
-        cs = comp_states(comp)
-        if cs[3] != 0.0 and any(abs(d["do"][0]) > 1e-9*max(abs(self.Vref), 1.0)
+        cs, self.fb = comp_states(comp), _feedback(sense)
+        at = 0 if self.fb == "load" or self.first is None else 2
+        if cs[3] != 0.0 and any(abs(d["do"][at]) > 1e-9*max(abs(self.Vref), 1.0)
                                 for d in self.ev_open if "do" in d):
             raise ValueError("this compensator has a direct path from the output voltage to "
                              "the control voltage (numerator and denominator of the same "
@@ -2684,7 +3408,7 @@ class Circuit:
                              "the switching instants. That case is not worked out here: "
                              "give the compensator its high-frequency pole")
         self.comp, m, u, o = cs, self.m, self.u, self.orbit
-        nc = len(cs[1])
+        nc = self._nc(cs)
         N = m + nc
         P, trip = np.eye(N + 3), None
         for sg in o["log"]:
@@ -2692,10 +3416,13 @@ class Circuit:
             P = expm(e.M*sg["dur"]) @ P
             if sg["ev"][0] == "trip" and trip is None:
                 trip = (self._crow(e, None) @ P, sg["t"])
-            if sg["ev"][0] in ("gate", "auto"):
-                e2 = self.sys(sg["ev"][2], cs)
+            if sg["ev"][0] in ("gate", "auto", "take"):
                 J = np.eye(N + 3)
-                J[:N, :N], J[:N, N:] = e2.P, e2.Pu
+                if sg["ev"][0] == "take":        # what the clock takes over (place "low")
+                    J[m - 1, :N], J[m - 1, N:] = e.take, e.takeu
+                else:
+                    e2 = self.sys(sg["ev"][2], cs)
+                    J[:N, :N], J[:N, N:] = e2.P, e2.Pu
                 P = J @ P
         Pcc = P[m:N, m:N]                        # x(T) = P x(0): the plant's part is known
         # the integrator is the compensator's last state, and nothing but the output
@@ -2712,7 +3439,8 @@ class Circuit:
         for it in range(40):
             log = []
             xT, keyT, gatesT = self.run(x, key, gates, comp=cs, log=log)
-            if abs((xT - x)/(1.0 + abs(x))).max() < self.ptol and keyT == key:
+            near = self.ptol if it < 20 else max(self.ptol, 1e-7)       # (as in _newton)
+            if abs((xT - x)/(1.0 + abs(x))).max() < near and keyT == key:
                 break
             Phi = self._mono(self._events(log, cs))[0]
             x = x + np.linalg.solve(Phi - np.eye(N), -(xT - x))
@@ -2728,14 +3456,15 @@ class Circuit:
         vg, 1: io) of unit amplitude; vcinj: a signal added to the control voltage; shift:
         move the trip of this clock period by one second (and let no comparator react).
         Returns the average of p over the cycle, p just before every trip, and the averages
-        of vo e^(-st) and of the input current times e^(-st): an output is its own function
+        of vo e^(-st), of the input current times e^(-st) and, behind a second stage, of the
+        first capacitor's voltage times e^(-st): an output is its own function
         of the state in every interval, and where it steps at an event, a shift of the
         event's instant adds that step times the shift."""
-        N = evs[0]["e"].N
+        N, no = evs[0]["e"].N, len(evs[0]["e"].O)
         I = np.eye(N)
         P, q = I.astype(complex), np.zeros(N, dtype=complex)
         Q, w = np.zeros((N, N), dtype=complex), np.zeros(N, dtype=complex)
-        Qo, wo = np.zeros((2, N), dtype=complex), np.zeros(2, dtype=complex)
+        Qo, wo = np.zeros((no, N), dtype=complex), np.zeros(no, dtype=complex)
         kg = 0.0 if cur_only else kgain
         dts, at = {}, {}
         for d in evs:
@@ -2772,28 +3501,37 @@ class Circuit:
                 Qo, wo = Qo + np.outer(d["do"], row), wo + d["do"]*c
                 P = d["Pn"] @ P + np.outer(d["kv"], row)
                 q = d["Pn"] @ q + d["kv"]*c + pu
+            elif k == "take":
+                P, q = d["Pn"] @ P, d["Pn"] @ q + (d["Pun"][:, chan] if chan is not None else 0.0)
         p0 = np.linalg.solve(I - P, q)
         return ((Q @ p0 + w)/self.T, {j: Pj @ p0 + qj for j, (Pj, qj) in at.items()},
                 (Qo @ p0 + wo)/self.T)
 
     def _resp(self, s, closed, out=0, **kw):
-        """Response of vo (out 0) or of the input current (1), at the injected frequency,
-        loop open or closed."""
+        """Response of vo (out 0), of the input current (1) or of the first capacitor's voltage
+        (2), at the injected frequency, loop open or closed."""
         evs = self.ev_cl if (closed or (closed is None and self.ev_cl is not None)) \
             else self.ev_open
-        return _each(lambda x: self._lin(evs, x, **kw)[2][out], s)
+        return _each(lambda x: self._lin(evs, x, **kw)[2][out], s, self.T)
 
-    def Gvc(self, s):
-        """vo/vc with the voltage loop open."""
-        return self._resp(s, False, vcinj=1.0)
+    def _at(self, at):
+        """The output that at="load" or at="first" (the first output capacitor) means."""
+        if at not in ("load", "first"):
+            raise ValueError('at is "load" or "first" (got %r)' % (at,))
+        return 2 if at == "first" and self.first is not None else 0
 
-    def Gvg(self, s, closed=None):
+    def Gvc(self, s, at="load"):
+        """vo/vc with the voltage loop open; at="first": v1/vc, v1 the voltage of the first of
+        two filter stages (so too for Gvg and Zo)."""
+        return self._resp(s, False, self._at(at), vcinj=1.0)
+
+    def Gvg(self, s, closed=None, at="load"):
         """vo/vg; once close() was called it is the closed-loop value, unless closed=False."""
-        return self._resp(s, closed, chan=0)
+        return self._resp(s, closed, self._at(at), chan=0)
 
-    def Zo(self, s, closed=None):
+    def Zo(self, s, closed=None, at="load"):
         """vo/io, io fed into the load node; closed-loop once close() was called."""
-        return self._resp(s, closed, chan=1)
+        return self._resp(s, closed, self._at(at), chan=1)
 
     def Zin(self, s, closed=None):
         """Input impedance vg/iin; with the voltage loop closed once close() was called,
@@ -2836,6 +3574,14 @@ class Circuit:
         return (float(np.ptp(v)), float(np.sqrt(area(i*i)/self.T)),
                 float(2.0/self.T*abs(area(src*np.exp(-2j*np.pi*t/self.Ts)))))
 
+    def output_ripple(self, npts=200):
+        """Ripple at the operating point, V peak to peak: of the voltage of the first output
+        capacitor and of the load voltage (one and the same without a second filter stage)."""
+        nodes = (self.first[0] if self.first else self.out, self.out)
+        w = self.wave({j: lambda k, a=a: self.net.vrow(k, a) for j, a in enumerate(nodes)},
+                      npts)[1]
+        return float(np.ptp(w[0])), float(np.ptp(w[1]))
+
     def mean(self, node):
         """Mean voltage of a node at the operating point, e.g. mean("out2")."""
         def row(e):
@@ -2847,7 +3593,8 @@ class Circuit:
         """Response of one state to the control voltage (chan None), vg (0) or io (1), loop
         open."""
         i, vc = self.net.st.index(name), (1.0 if chan is None else 0.0)
-        return _each(lambda x: self._lin(self.ev_open, x, chan=chan, vcinj=vc)[0][i], s)
+        return _each(lambda x: self._lin(self.ev_open, x, chan=chan, vcinj=vc)[0][i], s,
+                     self.T)
 
     def _loop(self):
         """The events of the cycle with the voltage loop closed."""
@@ -2860,7 +3607,8 @@ class Circuit:
         """Ordinary loop gain: the compensator acting on the response of the current loop."""
         evs = self._loop()
         vx = evs[0]["e"].vx
-        return _each(lambda x: -(vx @ self._lin(evs, x, vcinj=1.0, cur_only=True)[0]), s)
+        return _each(lambda x: -(vx @ self._lin(evs, x, vcinj=1.0, cur_only=True)[0]), s,
+                     self.T)
 
     def Tm(self, s):
         """Loop gain that a network analyzer reads (injection at the compensator's output)."""
@@ -2869,7 +3617,7 @@ class Circuit:
         def f(x):
             Y = vx @ self._lin(self.ev_cl, x, vcinj=1.0)[0]
             return -Y/(1.0 + Y)
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def Tstar(self, s):
         """Folded loop gain. With several trips in a cycle it is a matrix over them; returned
@@ -2886,7 +3634,7 @@ class Circuit:
                     Dv[j, mc] = dj["hv"] @ psi[dj["ph"]] + (dj["Sv"] if j == mc else 0.0)
             w, v = np.linalg.eig(np.linalg.solve(Di, Dv))
             return w[np.argmax(abs(v.sum(axis=0))/np.linalg.norm(v, axis=0))]
-        return _each(f, s)
+        return _each(f, s, self.T)
 
     def multipliers(self, kgain=1.0, closed=None):
         """Multipliers of the map over one cycle; stable if all are inside |z| = 1."""
@@ -3074,11 +3822,38 @@ def _load(net, R, Vo, cpl):
     net.I("0", "out", io=1.0)
 
 
-def _filter(net, node, L, C, Rc, R, RL, Vo, cpl, name="iL"):
-    """Output inductor from node to the load node "out", capacitor with ESR and load."""
-    net.L(node, "out", L, name, r=RL)
-    net.C("out", "0", C, "vC", r=Rc)
-    _load(net, R, Vo, cpl)
+def _feeds(c):
+    """The node that the power stage of the converter c feeds: that of the load, or that of the
+    first capacitor if a second filter stage lies between the two."""
+    return "out" if c.Lf is None else "v1"
+
+
+def _first(c):
+    """That node and its mean voltage, for a Circuit; None without a second stage."""
+    return None if c.Lf is None else ("v1", c.Vo)
+
+
+def _outlet(net, c, guess, cpl):
+    """What the power stage feeds: its output capacitor (or several), a second filter stage if
+    there is one, and the load. guess gets a first value for every state."""
+    a, one = _feeds(c), np.ndim(c.C) == 0
+    for k, (C, r) in enumerate(c.bank1):
+        name = "vC" if one else "vC%d" % k
+        net.C(a, "0", C, name, r=r)
+        guess.setdefault(name, c.Vo)
+    if c.Lf is not None:
+        net.L(a, "out", c.Lf, "iLf", r=c.RLf)
+        guess["iLf"] = c.Io
+        for k, (C, r) in enumerate(c.bank2):
+            net.C("out", "0", C, "vCf%d" % k, r=r)
+            guess["vCf%d" % k] = c.Vload
+    _load(net, c.R, c.Vload, cpl)
+
+
+def _filter(net, node, c, guess, cpl, name="iL"):
+    """Output inductor from node to the output capacitor, and what follows it."""
+    net.L(node, _feeds(c), c.L, name, r=c.RL)
+    _outlet(net, c, guess, cpl)
 
 
 class ActiveClamp:
@@ -3086,7 +3861,7 @@ class ActiveClamp:
     the main transistor's current. n = Ns/Np; Ri: volts per ampere of primary current; Se:
     external ramp, V/s. The attributes are the operating point by hand: Von, Voff, De, tc and
     D as for a Forward; Dcl (part of the period in which the clamp conducts), Vcl, Imv and Imp
-    (valley and peak of the magnetizing current), Ip (peak primary current), the slopes Sn,
+    (valley and peak of the magnetizing current), Ip (peak primary current), Vc, the slopes Sn,
     Sf, Sm and Sr (Sr: fall of the magnetizing current), mcDp (the common m_c D' of the two
     inductors), Qp, fr (clamp resonance), Kinf (share of a fast change of the commanded
     current that reaches the output inductor), Vsw (voltage of the main transistor), RLe
@@ -3096,14 +3871,15 @@ class ActiveClamp:
     their on-resistance, VF is not used, tsr their dead time (default tdz); Vdt is then the
     mean voltage that their reverse conduction costs, rev says whether the inductor current
     is negative when the freewheel transistor turns off. side, ct: where and how the current
-    is sensed (Chapter 27). With side="secondary" the comparator does not see the magnetizing
+    is sensed (Chapter 28). With side="secondary" the comparator does not see the magnetizing
     current: Sm and Sr are zero, Kinf is one, and the law is that of the output inductor
     alone."""
 
     def __init__(self, Vg, Vo, n, L, C, Rc, R, Fs, Ri, Lm, Ccl, Se=0.0, Llk=0.0, Rpri=0.0,
                  Rw=0.0, Rcl=0.0, Rsec=0.0, RL=0.0, VF=0.0, rF=0.0, td=0.0, tb=0.0, tf=0.0,
                  tdz=0.0, Dmax=0.75, Cd=None, Rd=0.0, Vsd=2.0, rsd=0.0, sr=False, tsr=None,
-                 side="primary", ct=None):
+                 side="primary", ct=None, Lf=None, RLf=0.0, Cf=None, Rcf=0.0, shunt=None):
+        kw, self.shunt = _args(locals()), shunt
         _one(C=C, Rc=Rc)
         _need(Vg=Vg, Vo=Vo, n=n, L=L, C=C, R=R, Fs=Fs, Ri=Ri, Lm=Lm, Ccl=Ccl)
         _nonneg(Rc=Rc, Llk=Llk, Rpri=Rpri, Rsec=Rsec, RL=RL, td=td, tb=tb, tf=tf, tdz=tdz,
@@ -3128,11 +3904,14 @@ class ActiveClamp:
             raise ValueError("Rw is the winding's part of Rpri and cannot exceed it")
         self.td, self.tb, self.tf, self.tdz, self.Dmax = td, tb, tf, tdz, Dmax
         self.Cd, self.Rd, self.Vsd, self.rsd, self.sr = Cd, Rd, Vsd, rsd, sr
-        Ts, (VF1, VF2), (rF1, rF2) = self.Ts, self.VF, self.rF
-        self.Io = Io = Vo/R
+        _stages(self, Lf, RLf, Cf, Rcf)
+        Ts, (VF1, VF2), (rF1, rF2), Io = self.Ts, self.VF, self.rF, self.Io
         self.Ron = n*n*Rpri + Rsec + rF1                 # in the path of iL while Q1 is on
         self.Voff = Vo + VF2 + (rF2 + RL)*Io
         self.Von = (n*Vg - VF1 - (self.Ron + RL)*Io - Vo)*L/(L + Llk)
+        if self.Von <= 0:
+            raise ValueError("no operating point: n Vg less the drops is below the output "
+                             "voltage")
         self.De = self.Voff/(self.Von + self.Voff)
         self.dIL = self.Voff*(1.0 - self.De)*Ts/L
         D, self.Vdt, self.rev = self.De, 0.0, False
@@ -3164,6 +3943,8 @@ class ActiveClamp:
         self.ccm = bool(sr or Ic >= 0)
         self.D = D
         self.Dcl = 1.0 - D - tdz/Ts
+        if self.Dcl <= 0:
+            raise ValueError("no time is left for the clamp: the duty cycle would be %.3f" % D)
         self.Vcl = (Vg - Rpri*n*Io)*D/self.Dcl
         self.Imp = self.Imv + Vg*D*Ts/Lm
         self.Ip = n*(Io + self.dIL/2.0) + self.Imp
@@ -3171,6 +3952,8 @@ class ActiveClamp:
         self.Sn, self.Sf = self.Rs*self.Von/L, self.Rs*self.Voff/L
         self.Sm, self.Sr = (Ri*Vg/Lm, Ri*self.Vcl/Lm) if prim else (0.0, 0.0)
         _droop(self, self.Ip, self.Sn + self.Sm, D*Ts, (1.0 - D)*Ts)
+        self.Vc = (Ri*self.Ip if prim else self.Rs*(Io + self.dIL/2.0)) - self.Vd \
+            - (self.Sn + self.Sm)*(td + tf) + Se*(D*Ts - td + tdz)
         self.mcDp = (self.Sn + self.Sm + Se - self.Sd)/(self.Sn + self.Sf + self.Sm + self.Sr)
         _qp(self, self.mcDp, Se != 0)
         self.fr = self.Dcl/(2.0*np.pi*np.sqrt(Lm*Ccl))
@@ -3181,19 +3964,26 @@ class ActiveClamp:
         gy_ = gy_ if prim else 0.0
         self.Rx = 1.0/gx_ if gx_ != 0 else np.inf        # kept as conductances: either
         self.Ry = 1.0/gy_ if gy_ != 0 else np.inf        # may be zero
-        self.Kdc = 1.0/((1.0/R + gx_ + gy_)*self.Rs)
+        self.Kdc = R/self.Rdc/((1.0/self.Rdc + gx_ + gy_)*self.Rs)
+        _behind(self, shunt, kw)
+
+    Znet = Buck.Znet
 
     def ramp(self, Qp=1.0):
         """External ramp slope in V/s for which the current loop has this Q_p."""
+        if self.hand is not None:                # a shunt adds to the ramp or takes from it
+            return self.hand.ramp(Qp) - self.extra
         return (1.0/(np.pi*Qp) + 0.5)*(self.Sn + self.Sf + self.Sm + self.Sr) \
             - self.Sn - self.Sm + self.Sd
 
-    def pocket(self, s):
+    def pocket(self, s, at="load"):
         """Model of Chapter 19: Gvc, Gvg, Zo. The sum of the reflected inductor current and
         the magnetizing current obeys the one-line law; the clamp branch (Lm in series with
         the clamp capacitor) takes its share of that sum. The leakage inductance moves charge
         into the clamp capacitor at every turn-off: the resistance Rlk across it, the current
         glk per ampere of load into it, and the bias of the magnetizing current."""
+        if self.hand is not None:                # a shunt with all that it brings along
+            return self.hand.pocket(s, at)
         if not self.ccm:
             raise ValueError("at this load the rectifiers do not change over as the hand "
                              "model assumes (light load with diodes): use Exact")
@@ -3206,9 +3996,11 @@ class ActiveClamp:
         n, L, T, D, De = self.n, self.L, self.Ts, self.D, self.De
         m, Dp = self.mcDp, self.Dcl
         th = (self.td + self.tf)/T
-        Z = _Zload(self.R, self.C, self.Rc, s)
-        A = _he(s*T) + s*T*m
-        inv_Rx = (T/L)*(m - 0.5 + th)
+        Zs = self.Znet(s)                        # what the stage feeds, and what follows it
+        Z = Zs[0]
+        shown, more = _settling(self, s)
+        A = _he(s*T)*shown + s*T*m
+        inv_Rx = (T/L)*(m - 0.5 + th + more)
         gx = (T/L)*(De*(m - 1.0 + De/2.0) + th)
         glk = self.Llk*self.Fs*self.Ipk/self.Vcl
         bz = glk*self.Ipk/(2.0*n*self.Vg*Dp)
@@ -3225,7 +4017,7 @@ class ActiveClamp:
             + gx*(self.Ron + self.RL) + (self.Se - self.Sd)*kcom/self.Rs    # (Chapter 18)
         if self.side == "secondary":             # the comparator sees iL alone
             q = A + Z*inv_Rx + eps
-            return np.exp(-s*self.td)*Z/(self.Rs*q), Z*n*gx/q, Z*(A + eps)/q
+            return _beyond(Zs, at, np.exp(-s*self.td)*Z/(self.Rs*q), Z*n*gx/q, Z*(A + eps)/q)
         Vb = s*L + self.RLe + Z - n*Dp*Dp*Zcl*beta                   # drives the clamp branch
         q = A + Z*inv_Rx + eps + kcl*Zcl*beta/n + Y*(A + rho)*Vb
         gg = n*gx + (T/(n*self.Lm))*(D*(m - 1.0 + D/2.0) + th) + kcl*Zcl*bz*De \
@@ -3233,12 +4025,12 @@ class ActiveClamp:
         Vz = 1.0 - n*Dp*Dp*Zcl*bz
         num = A + eps + kcl*Zcl*(beta - bz*Z)/n + Y*(A + rho)*(Vb - Z*Vz)
         den = inv_Rx + kcl*Zcl*bz/n + Y*(A + rho)*Vz
-        return np.exp(-s*self.td)*Z/(self.Rs*q), Z*gg/q, Z*num/(num + Z*den)
+        return _beyond(Zs, at, np.exp(-s*self.td)*Z/(self.Rs*q), Z*gg/q, Z*num/(num + Z*den))
 
     def circuit(self, src=None, cpl=0.0):
         """The converter as a netlist with its gate program (a Circuit, not yet solved)."""
         net, tdz = Net(), self.tdz
-        guess = {"iL": self.Io, "vC": self.Vo, "vcl": self.Vcl, "im": self.Imv}
+        guess = {"iL": self.Io, "vcl": self.Vcl, "im": self.Imv}
         _source(net, src, guess, self.Vg, self.Vo*self.Io)
         net.W("in", "pw", 1.0, name="Wp")                # primary winding, its resistance
         net.R("pw", "sw", max(self.Rw, 1e-9))
@@ -3250,7 +4042,7 @@ class ActiveClamp:
         net.L("core", "0", self.Lm, "im")
         _rect(net, self.n, self.Llk, self.Rsec, self.VF, self.rF, self.sr, self.Vsd,
               self.rsd)
-        _filter(net, "x", self.L, self.C, self.Rc, self.R, self.RL, self.Vo, cpl)
+        _filter(net, "x", self, guess, cpl)
         td, tsr, g0 = self.td, self.tsr, {"Q1": 0, "Q2": 1}
         prog = [[("clk", 0.0, {"Q2": 0}), ("clk", tdz, {"Q1": 1}), ("trip", td, {"Q1": 0}),
                  ("trip", td + tdz, {"Q2": 1})]]         # the main transistor and the clamp
@@ -3262,26 +4054,27 @@ class ActiveClamp:
                         ("trip", td + tsr, {"QW": 1})]
         if self.Cd:
             guess["vcd"] = self.Vcl
-        sense = [("Q1", 1.0)] if self.side == "primary" else [("Ws", -1.0)]
+        sense = [("Q1", 1.0)] if self.side == "primary" else [("iL", 1.0)]
         if self.ct is not None:
             sense = self.ct._net(net, sense, self.Ri, guess)
         top = self.Ri*self.Ip if self.side == "primary" else self.Rs*self.Ipk
-        c = Circuit(net, prog, g0, self.Ts, self.Ri, sense, self.Vg, self.Vo,
-                    Se=self.Se, tb=self.tb, tf=self.tf, tarm=tdz, Dmax=self.Dmax,
-                    guess=guess, Vc0=top - self.Vd + self.Se*self.D*self.Ts)
+        c = Circuit(net, prog, g0, self.Ts, self.Ri, sense, self.Vg, self.Vload,
+                    Se=self.Se, tb=self.tb, **_net_of(self), tarm=tdz, Dmax=self.Dmax,
+                    guess=guess, Vc0=top - self.Vd + self.Se*self.D*self.Ts,
+                    first=_first(self))
         if self.sr or self.ct:       # a current that a transistor cuts off leaves a trace of
             c.ptol = 1e-8            # rounding in the state: the orbit closes less sharply
         c.valley = self.Io - self.dIL/2
         return c
 
-    def exact(self, comp=None, src=None, cpl=0.0):
+    def exact(self, comp=None, src=None, cpl=0.0, sense="load"):
         """Exact model: the solved Circuit, with the voltage loop closed if a compensator is
         given, behind the filter src if one is given. D is the duty cycle of the main
         transistor, x0 the states at the clock."""
         c = self.circuit(src, cpl).solve()
         c.D = (c.ttrip[0] + self.td - self.tdz)/self.Ts
         c.x0 = dict(zip(c.net.st, c.orbit["x"]))
-        return c.close(comp) if comp is not None else c
+        return c.close(comp, sense) if comp is not None else c
 
 
 class PushPull:
@@ -3298,7 +4091,7 @@ class PushPull:
     dIm (swing of the magnetizing current), Ip (peak primary current), Vc, the slopes Sn, Sf
     and Sm, mS = (Sn + Sm + Se)/(Sn + Sf), mm = Sm/(Sn + Sf), mc = mS - mm, Qp (from mc: the
     magnetizing ramp does not damp the current loop), Rx, eps and Kdc. side, ct: where and how
-    the current is sensed (Chapter 27). With side="secondary" it is the current of the output
+    the current is sensed (Chapter 28). With side="secondary" it is the current of the output
     inductor (center tap only), which says nothing of the magnetizing current: nothing then
     centers the flux, and the exact model shows it."""
     _bridge, Lr, shifted, tdz, Cb = False, 0.0, False, 0.0, None
@@ -3306,7 +4099,9 @@ class PushPull:
     def __init__(self, Vg, Vo, n, L, C, Rc, R, Fs, Ri, Lm, Se=0.0, Llk=0.0, Rpri=0.0, Rw=0.0,
                  Rsec=0.0, RL=0.0, VF=0.0, rF=0.0, td=0.0, tb=0.0, tf=0.0, Dmax=0.9,
                  Vsd=2.0, rsd=0.0, doubler=False, dtd=0.0, L2=None, RL2=None, sr=False,
-                 tsr=None, tsoff=None, side="primary", ct=None):
+                 tsr=None, tsoff=None, side="primary", ct=None, Lf=None, RLf=0.0, Cf=None,
+                 Rcf=0.0, shunt=None):
+        kw, self.shunt = _args(locals()), shunt
         _one(C=C, Rc=Rc)
         _need(Vg=Vg, Vo=Vo, n=n, L=L, C=C, R=R, Fs=Fs, Ri=Ri, Lm=Lm)
         _nonneg(Rc=Rc, Llk=Llk, Rpri=Rpri, Rsec=Rsec, RL=RL, td=td, tb=tb, tf=tf, Rw=Rw, VF=VF,
@@ -3335,14 +4130,15 @@ class PushPull:
         self.ton = self.tdz if self.shifted else (self.tsr if sr else 0.0)
         # and the gate of the rectifier that has to block goes off this long after it
         self.tsoff, self.toff = tsoff, (self.ton - self.tsr if tsoff is None else tsoff)
+        _stages(self, Lf, RLf, Cf, Rcf)
         self._hand()
+        _behind(self, shunt, kw)
 
     def _hand(self):
         n, L, T, Lm, Lr, Vg, Vo = self.n, self.L, self.Ts, self.Lm, self.Lr, self.Vg, self.Vo
         Llk, Rpri, Rsec, RL = self.Llk, self.Rpri, self.Rsec, self.RL
         sr, Vsd, tsr, rF = self.sr, self.Vsd, self.tsr, self.rF
-        VF = 0.0 if sr else self.VF
-        self.Io = Io = Vo/self.R
+        VF, Io = 0.0 if sr else self.VF, self.Io
         Ls = Llk + n*n*Lr                        # in series with L while it is fed
         Vp = n*Vg*Lm/(Lm + Lr)                   # Lr and Lm divide the input voltage
         self.both = True                         # both rectifiers freewheel
@@ -3361,6 +4157,9 @@ class PushPull:
                 for it in range(12):             # the diodes' drop depends on De
                     self.Voff = Vo + VF + RL*Io/2 + rF*Io/(2.0 - De)
                     De = 2*(self.Voff + Vdt)/(self.Von + self.Voff)
+                    if self.Von <= 0 or De >= 2:
+                        raise ValueError("no operating point: n Vg less the drops is below "
+                                         "twice the output voltage")
                 self.Roff = RL + 2*rF/(2.0 - De)
                 self.dIL = self.Von*De*T/L
                 Iavg, self.TL, self.Dph = Io/2, 2*T, De/2
@@ -3368,6 +4167,9 @@ class PushPull:
                 self.N, self.Lc = 1, Llk/2 + n*n*Lr
                 self.Ron = n*n*Rpri + Rsec + rF + RL
                 self.Von = (Vp - VF - self.Ron*Io - Vo)*L/(L + Ls)
+                if self.Von <= 0:
+                    raise ValueError("no operating point: n Vg less the drops is below the "
+                                     "output voltage")
                 if self.shifted and not sr:      # does the shorted primary keep its current?
                     Rc, Lp = Rpri + (rF + Rsec)/(2*n*n), Lr + Llk/(2*n*n)
                     self.both = Rc*n*Io > Lp*n*(Vo + VF)/L
@@ -3405,14 +4207,17 @@ class PushPull:
         prim = self.side == "primary"
         self.Sn, self.Sf = self.Rs*self.Von/L, self.Rs*self.Voff/L
         self.Sm = self.Ri*Vg/(Lm + Lr) if prim else 0.0
-        _droop(self, self.Ip, self.Sn + self.Sm, self.D*T, (1.0 - self.D)*T)
+        # the energy of the leakage inductance goes back to the input through the transistors that
+        # are off; in a phase-shifted bridge Lr does the same at the start of every half-cycle
+        Qr = 0.5*self.Lc*(self.Iv if self.shifted else self.Ipk)**2/Vg
+        _droop(self, self.Ip, self.Sn + self.Sm, self.D*T, (1.0 - self.D)*T, Qr)
         self.mS = (self.Sn + self.Sm + self.Se - self.Sd)/(self.Sn + self.Sf)
         self.mm = self.Sm/(self.Sn + self.Sf)
         self.mc = self.mS - self.mm
         _qp(self, self.mc, self.Se != 0, "m_S - m_m")
         # with diodes the hand values hold while the rectifiers change over as assumed
         self.ccm = bool(sr or (self.Iv > 0 and self.tc >= 0))
-        th = self.td/self.TL
+        th = (self.td + self.tf)/self.TL
         self.inv_Rx = (self.TL/L)*(self.mS - self.mm/2 - 0.5 + th)       # of one inductor
         self.gx = (self.TL/L)*(self.Dph*(self.mS - self.mm/2 - 1.0 + self.Dph/2) + th)
         vk = kd*Vsd if sr else 0.0               # drives the commutation along with n Vg
@@ -3422,7 +4227,8 @@ class PushPull:
             - (Rpri*De*T/(2*Lm) if prim else 0.0)
         self.gxc = kcom*self.Iv/Vg               # the commutation time falls as vg rises
         self.Rx = 1.0/(self.N*self.inv_Rx)
-        self.Kdc = self.N/(self.Rs*((1.0 + self.eps)/self.R + self.N*self.inv_Rx))
+        self.Kdc = self.N/(self.Rs*((1.0 + self.eps)/self.Rdc + self.N*self.inv_Rx))
+        self.Kdc *= self.R/self.Rdc
         ttrip = self.D*T - self.td + (0.0 if self.shifted else self.ton)  # from the clock
         self.ttrip = ttrip                       # the comparator sees the current as it is
         self.Vc = (self.Ri*self.Ip if prim else self.Rs*self.Ipk) - self.Vd \
@@ -3489,6 +4295,8 @@ class PushPull:
         """External ramp slope in V/s for which the current loop peaks as that of a buck
         converter with this Q_p does. The magnetizing ramp is not counted: it adds to the
         ramp in one clock period what it takes away in the next."""
+        if self.hand is not None:                # a shunt adds to the ramp or takes from it
+            return self.hand.ramp(Qp) - self.extra
         return (1.0/(np.pi*Qp) + 0.5)*(self.Sn + self.Sf) - self.Sn + self.Sd
 
     def bias(self, dtd=None):
@@ -3500,10 +4308,14 @@ class PushPull:
         dtd = self.dtd if dtd is None else dtd
         return -(self.Sn + self.Sm + self.Se - self.Sd)*dtd/(2.0*self.Ri)
 
-    def pocket(self, s):
+    Znet = Buck.Znet
+
+    def pocket(self, s, at="load"):
         """Hand model of Chapter 20: Gvc, Gvg, Zo. The one-line law with the flux term:
         iL [He + s T (mS - mm/(1 + e^(sTs)))] = e^(-s td) vc/(n Ri) - vo/Rx + gx vg, He and T
         those of one inductor (T = Ts, with a doubler 2 Ts), losses as eps."""
+        if self.hand is not None:                # a shunt with all that it brings along
+            return self.hand.pocket(s, at)
         if not self.ccm:
             raise ValueError("at this load the rectifiers do not change over as the hand "
                              "model assumes (light load with diodes): use Exact")
@@ -3518,23 +4330,28 @@ class PushPull:
         if self.side != "primary":
             _warn("the current is sensed on the secondary side: the hand model is that of the "
                   "output voltage, and nothing centers the flux of the transformer "
-                  "(Chapter 27). Look at multipliers() of the exact model")
+                  "(Chapter 28). Look at multipliers() of the exact model")
         s = np.asarray(s, dtype=complex)
         n, T, TL, N = self.n, self.Ts, self.TL, self.N
-        Z = _Zload(self.R, self.C, self.Rc, s)
-        A = _he(s*TL) + s*TL*(self.mS - self.mm/(1.0 + np.exp(s*T)))
+        Zs = self.Znet(s)
+        Z = Zs[0]
+        A = _he(s*TL)*_settling(self, s)[0] + s*TL*(self.mS - self.mm/(1.0 + np.exp(s*T)))
         # the magnetizing current at the trip: its swing follows the whole on-time, and the
         # comparator sees it td before the end
         gg = n*self.gx + self.gxc
         if self.side == "primary":
             gg = gg - (self.De*T/(1.0 + np.exp(-s*T)) - self.td)/(n*self.Lm)
         q = A + self.eps + N*Z*self.inv_Rx
-        return np.exp(-s*self.td)*N*Z/(self.Rs*q), N*Z*gg/q, Z*(A + self.eps)/q
+        return _beyond(Zs, at, np.exp(-s*self.td)*N*Z/(self.Rs*q), N*Z*gg/q,
+                       Z*(A + self.eps)/q)
 
     def _winding(self):
         """The winding's part of Rpri. The diodes of a netlist without any resistance there do
-        not settle: where Rw is left out, a quarter of Rpri is taken."""
-        return self.Rw if self.Rw > 0 or self.shifted else 0.25*self.Rpri
+        not settle: where Rw is left out, a quarter of Rpri is taken. Less than 0.1 mOhm is
+        taken as 0.1 mOhm, or rounding would hide it (the sum stays Rpri)."""
+        if self.Rw > 0:
+            return max(self.Rw, 1e-4)
+        return 0.0 if self.shifted else 0.25*self.Rpri
 
     def _primary(self, net):
         """Two halves of one turn each from the input, QA and QB from their ends to ground."""
@@ -3549,15 +4366,24 @@ class PushPull:
                 [("clk", t0, {"QB": 1}), ("trip", td + self.dtd, {"QB": 0})]]
         return prog, {"QA": 0, "QB": 0}, [("QA", 1.0), ("QB", 1.0)], {}
 
+    def _start(self):
+        """Valley current and magnetizing current from which the search for the cycle starts.
+        Diodes at light load: the hand model's valley is negative there, so take currents
+        that they can carry."""
+        if self.sr:
+            return self.Iv, self.Imv
+        Iv = max(self.Iv, 0.0)
+        return Iv, min(max(self.Imv, -self.n*Iv), self.n*Iv)
+
     def circuit(self, src=None, cpl=0.0):
         """The converter as a netlist with its gate program (a Circuit, not yet solved)."""
         net, n, Llk, flt = Net(), self.n, self.Llk, {}
-        _source(net, src, flt, self.Vg, self.Vo**2/self.R)
+        _source(net, src, flt, self.Vg, self.Vo**2/self.Rdc)
         prog, g0, sense, guess = self._primary(net)
         guess.update(flt)
         net.L("core", "0", self.Lm, "im")
-        Iv, dI = self.Iv, self.dIL
-        guess.update(vC=self.Vo, im=self.Imv)
+        (Iv, Im), dI = self._start(), self.dIL
+        guess["im"] = Im
         if self.doubler:                         # one winding; from each end a rectifier
             net.W("sx", "x2", n, name="Ws")      # to ground and an inductor to the output
             if Llk > 0:
@@ -3570,8 +4396,8 @@ class PushPull:
                     net.Q("x" + k, "0", "QS" + k, ron=self.rF, vsd=self.Vsd, rsd=self.rsd)
                 else:
                     net.D("0", "x" + k, "D" + k, vf=self.VF, rf=self.rF)
-            _filter(net, "x1", self.L, self.C, self.Rc, self.R, self.RL, self.Vo, cpl, "iL1")
-            net.L("x2", "out", self.L if self.L2 is None else self.L2, "iL2",
+            _filter(net, "x1", self, guess, cpl, "iL1")
+            net.L("x2", _feeds(self), self.L if self.L2 is None else self.L2, "iL2",
                   r=self.RL if self.RL2 is None else self.RL2)
             guess.update(iL1=Iv, iL2=Iv + dI/(2.0 - self.De))
         else:                                    # two halves, center tap grounded
@@ -3581,7 +4407,7 @@ class PushPull:
                 a, m = "s" + h.lower(), "m" + h.lower()
                 if Llk > 0:              # at the clock B carries the freewheeling current, or
                     net.L(a, m, Llk, "i" + h, r=self.Rsec)           # the two share it
-                    guess["i" + h] = (Iv + sg*self.Imv/n)/2 if self.both else \
+                    guess["i" + h] = (Iv + sg*Im/n)/2 if self.both else \
                         (0.0 if h == "A" else Iv)
                 else:
                     net.R(a, m, max(self.Rsec, 1e-9))
@@ -3589,7 +4415,7 @@ class PushPull:
                     net.Q("x", m, "QS" + h, ron=self.rF, vsd=self.Vsd, rsd=self.rsd)
                 else:
                     net.D(m, "x", "D" + h, vf=self.VF, rf=self.rF)
-            _filter(net, "x", self.L, self.C, self.Rc, self.R, self.RL, self.Vo, cpl)
+            _filter(net, "x", self, guess, cpl)
             guess["iL"] = Iv
         if self.sr:                              # a rectifier transistor is on except while
             # it has to block: off tsr before the primary is switched on in that clock period
@@ -3603,23 +4429,23 @@ class PushPull:
             sense = [("iL", 1.0)]
         if self.ct is not None:
             sense = self.ct._net(net, sense, self.Ri, guess)
-        c = Circuit(net, prog, g0, self.Ts, self.Ri, sense, self.Vg, self.Vo, Se=self.Se,
-                    tb=self.tb, tf=self.tf, tarm=self.ton, Dmax=self.Dmax, guess=guess,
-                    Vc0=self.Vc)
+        c = Circuit(net, prog, g0, self.Ts, self.Ri, sense, self.Vg, self.Vload, Se=self.Se,
+                    tb=self.tb, **_net_of(self), tarm=self.ton, Dmax=self.Dmax, guess=guess,
+                    Vc0=self.Vc, first=_first(self))
         if self._bridge:                         # the ties that hold a floating leg make the
             c.tol, c.ptol = 1e-8, 1e-9           # equations stiff: rounding is larger
         if self.sr or self.ct:
             c.ptol = max(c.ptol, 1e-8)
         return c
 
-    def exact(self, comp=None, src=None, cpl=0.0):
+    def exact(self, comp=None, src=None, cpl=0.0, sense="load"):
         """Exact model: the solved Circuit, with the voltage loop closed if a compensator is
         given, behind the filter src if one is given. D is the duty cycle per clock period
         (clock to turn-off), x0 the states at the clock that turns QA on."""
         c = self.circuit(src, cpl).solve()
         c.D = (c.ttrip[0] + self.td - (0.0 if self.shifted else self.ton))/self.Ts
         c.x0 = dict(zip(c.net.st, c.orbit["x"]))
-        return c.close(comp) if comp is not None else c
+        return c.close(comp, sense) if comp is not None else c
 
 
 class FullBridge(PushPull):
@@ -3653,7 +4479,8 @@ class FullBridge(PushPull):
         guess = {}
         if self.Lr > 0:
             net.L("p1", "pl", self.Lr, "ip", r=max(Rw, 1e-9))
-            guess["ip"] = (-self.n*self.Iv + self.Imv) if self.shifted else 0.0
+            Iv, Im = self._start()
+            guess["ip"] = Im - self.n*Iv if self.shifted else 0.0
         else:
             net.R("p1", "pl", max(Rw, 1e-9))
         if self.Cb:
@@ -3713,6 +4540,42 @@ def losses(c, npts=80):
     return {name: (p[0]/c.T, p[1]/c.T) for name, p in out.items()}, cut/c.T
 
 
+def _merge(f):
+    """The frequencies f in rising order, each of them once."""
+    f = np.sort(f)
+    return f[np.append(True, np.diff(f) > 1e-7*f[1:])]
+
+
+def _rings(mu, T, a, b):
+    """The frequencies in Hz between a and b at which a converter rings: they belong to the
+    multipliers mu of its map over the cycle T. Each comes with two neighbors at half its
+    width. A narrow peak of a response stands at one of them, where a plain grid may step
+    over it."""
+    r, g = abs(mu), abs(np.angle(mu))/(2*np.pi)
+    keep = (r > 0.2) & (g > 1e-6)
+    g, w = g[keep], abs(np.log(r[keep]))/(2*np.pi)
+    k = np.arange(np.floor(b*T) + 1.0)[:, None]
+    x = np.concatenate([k + g, k + 1.0 - g])
+    y = np.concatenate([x - w, x, x + w]).ravel()/T
+    y = y[(y > a) & (y < b)]
+    return _merge(y) if y.size else y
+
+
+def _with_rings(e, f, opened=False):
+    """The grid f with the frequencies at which the exact model e rings, its voltage loop as
+    it is or opened."""
+    if not opened:
+        mu = e.multipliers()
+    else:
+        mu = e._open.multipliers() if hasattr(e, "_open") else e.multipliers(closed=False)
+    return _merge(np.append(f, _rings(mu, e.T, f[0], f[-1])))
+
+
+def _away(m):
+    """Distance in degrees of a phase margin m from the nearest odd multiple of 180 degrees."""
+    return abs(m - 360.0*np.round(m/360.0))
+
+
 def crossover(e, fmin=10.0, npts=600, every=False):
     """Crossover frequency in Hz of the loop gain Tv of an exact model whose voltage loop is
     closed, and the phase margin there in degrees: (fx, pm). The first downward crossing
@@ -3720,11 +4583,13 @@ def crossover(e, fmin=10.0, npts=600, every=False):
     phase is followed from fmin upward (where it is taken between -360 and 0 degrees: near
     -90 with an integrator, near -270 if the load makes the plant unstable, Chapter 25), so
     a loop whose phase has passed -180 degrees gets a negative margin. A positive margin
-    does not prove stability: see gain_margin() and multipliers().
+    does not prove stability: see gain_margin() and multipliers(). If the loop gain of a stable
+    loop crosses 0 dB again and comes closer to -180 degrees there, a warning says so:
+    margins() returns the smallest margin.
     every=True: all crossings of 0 dB up to there, as a list of (Hz, margin in degrees,
     "down" or "up")."""
     Ts = getattr(e, "Ts", None) or e.T
-    f = np.logspace(np.log10(fmin), np.log10(0.499/Ts), npts)
+    f = _with_rings(e, np.logspace(np.log10(fmin), np.log10(0.499/Ts), npts), opened=True)
     tv = lambda x: e.Tv(np.array([2j*np.pi*x]))[0]
     lg = lambda lf: np.log(abs(tv(np.exp(lf))))
     T = e.Tv(2j*np.pi*f)
@@ -3740,7 +4605,27 @@ def crossover(e, fmin=10.0, npts=600, every=False):
     if every:
         return out
     down = [c for c in out if c[2] == "down"]
-    return down[0][:2] if down else (np.nan, np.nan)
+    if not down:
+        return np.nan, np.nan
+    near = min(out, key=lambda c: _away(c[1]))
+    if _away(near[1]) < _away(down[0][1]) - 1e-6 and e.stable():
+        _warn("the loop gain crosses 0 dB %d times, and at %.4g Hz its phase is only %.1f "
+              "degrees away from -180: that margin counts, see margins()"
+              % (len(out), near[0], _away(near[1])))
+    return down[0][:2]
+
+
+def margins(e):
+    """What a designer reads off a closed voltage loop: (crossover frequency in Hz, phase margin
+    in degrees, gain margin in dB). The crossover is the first downward crossing of 0 dB, as in
+    crossover(). The phase margin is the smallest of all crossings, whether the gain falls or
+    rises there: at that one the loop comes closest to an oscillation. An unstable loop has
+    no margins: they are nan."""
+    cross = crossover(e, every=True)
+    fx = next((c[0] for c in cross if c[2] == "down"), np.nan)
+    if not e.stable():
+        return fx, np.nan, np.nan
+    return fx, min((_away(c[1]) for c in cross), default=np.nan), 20*np.log10(e.gain_margin()[0])
 
 
 class Boost:
@@ -3761,7 +4646,9 @@ class Boost:
     cg = 1.0                                     # voff = vo - cg vg + drops
 
     def __init__(self, Vg, Vo, L, C, Rc, R, Fs, Ri, Se=0.0, RL=0.0, Ron=0.0, VF=0.0, rF=0.0,
-                 td=0.0, tb=0.0, tf=0.0, Dmax=0.9):
+                 td=0.0, tb=0.0, tf=0.0, Dmax=0.9, Lf=None, RLf=0.0, Cf=None, Rcf=0.0,
+                 shunt=None):
+        kw, self.shunt = _args(locals()), shunt
         _one(C=C, Rc=Rc)
         _need(Vg=Vg, Vo=Vo, L=L, C=C, R=R, Fs=Fs, Ri=Ri)
         _nonneg(Rc=Rc, RL=RL, Ron=Ron, VF=VF, rF=rF, td=td, tb=tb, tf=tf)
@@ -3771,8 +4658,9 @@ class Boost:
         self.Fs, self.Ts, self.Ri, self.Se = Fs, 1.0/Fs, Ri, Se
         self.RL, self.Ron, self.VF, self.rF = RL, Ron, VF, rF
         self.td, self.tb, self.tf, self.Dmax = td, tb, tf, Dmax
-        self.Io = Vo/R
+        _stages(self, Lf, RLf, Cf, Rcf)
         self._hand()
+        _behind(self, shunt, kw)
 
     def _volts(self, D):                         # inductor voltages for a duty cycle D
         IL = self.Io/(1.0 - D)
@@ -3788,6 +4676,9 @@ class Boost:
         ds = np.linspace(1e-4, 0.995, 400)
         b = np.array([bal(d) for d in ds])
         up = np.nonzero((b[:-1] < 0) & (b[1:] >= 0))[0]
+        if len(up) == 0 and self.cg and self.Vo <= self.Vg:
+            raise ValueError("a boost converter needs Vo above Vg (got %g V from %g V)"
+                             % (self.Vo, self.Vg))
         if len(up) == 0:
             raise ValueError("no operating point: the losses are too high for this output")
         self.D = D = brentq(bal, ds[up[0]], ds[up[0] + 1], xtol=1e-14)
@@ -3812,20 +4703,26 @@ class Boost:
         self.wrz = self.Do*Vap/(L*IL)
         self.ag = D + self.cg*Dp                 # what vg adds to the volt-seconds
         self.gg = self.gon + self.cg/self.Roff   # and to the law
-        gl = 1.0/self.R + self.Gp + self.Do/(self.Roff*(1.0 + self.eps))
-        self.Kdc = self.Do/(Ri*(1.0 + self.eps)*gl)
-        self.wp = gl/self.C                      # the capacitor against load, stage and law
+        gl = 1.0/self.Rdc + self.Gp + self.Do/(self.Roff*(1.0 + self.eps))
+        self.Kdc = self.Do/(Ri*(1.0 + self.eps)*gl)*(self.R/self.Rdc)
+        self.wp = gl/self.Cdc                    # the capacitor against load, stage and law
         self.wz = 1.0/(self.Rc*self.C) if self.Rc > 0 else np.inf
         self.geq = self.ag*IL/Vap + self.Do*self.gg/(1.0 + self.eps)
         self.Iocrit = Dp*self.dIL/2.0
 
+    Znet = Buck.Znet
+
     def ramp(self, Qp=1.0):
         """External ramp (V/s) for a given Qp at this operating point."""
+        if self.hand is not None:                # a shunt adds to the ramp or takes from it
+            return self.hand.ramp(Qp) - self.extra
         return (0.5 + 1.0/(np.pi*Qp))*(self.Sn + self.Sf) - self.Sn
 
-    def pocket(self, s):
+    def pocket(self, s, at="load"):
         """Hand model: the one-line law in von and voff, and the output current
         D' iL - IL d with its right-half-plane zero. Returns Gvc, Gvg, Zo."""
+        if self.hand is not None:                # a shunt with all that it brings along
+            return self.hand.pocket(s, at)
         if not self.ccm:
             raise ValueError("below %.2f A the inductor current reaches zero: the hand model "
                              "is for continuous conduction, use Exact" % self.Iocrit)
@@ -3833,39 +4730,40 @@ class Boost:
         _command(self, self.D*self.Ts - self.td)
         _undamped(self)
         s = np.asarray(s, dtype=complex)
-        Z = _Zload(self.R, self.C, self.Rc, s)
-        q = _he(s*self.Ts) + s*self.Ts*self.mcDp + self.eps
+        Zs = self.Znet(s)
+        Z = Zs[0]
+        q = _he(s*self.Ts)*_settling(self, s)[0] + s*self.Ts*self.mcDp + self.eps
         N = self.Do*(1.0 - s/self.wrz)            # inductor current to output current
         den = q*(1.0 + Z*self.Gp) + Z*N/self.Roff
-        return (np.exp(-s*self.td)*Z*N/(self.Ri*den),
-                Z*(N*self.gg + q*self.ag*self.IL/self.Vap)/den, Z*q/den)
+        return _beyond(Zs, at, np.exp(-s*self.td)*Z*N/(self.Ri*den),
+                       Z*(N*self.gg + q*self.ag*self.IL/self.Vap)/den, Z*q/den)
 
     def _net(self, src, guess, cpl):
         net = Net()
         _source(net, src, guess, self.Vg, self.Vo*self.Io)
         net.L("in", "sw", self.L, "iL", r=self.RL)
         net.Q("sw", "0", "Q1", ron=self.Ron)
-        net.D("sw", "out", "D1", vf=self.VF, rf=self.rF)
-        net.C("out", "0", self.C, "vC", r=self.Rc)
-        _load(net, self.R, self.Vo, cpl)
+        net.D("sw", _feeds(self), "D1", vf=self.VF, rf=self.rF)
+        _outlet(net, self, guess, cpl)
         return net
 
     def circuit(self, src=None, cpl=0.0):
         """The converter as a netlist with its gate program (a Circuit, not yet solved)."""
         prog = [[("clk", 0.0, {"Q1": 1}), ("trip", self.td, {"Q1": 0})]]
-        guess = {"iL": max(self.Iv, 0.0), "vC": self.Vo}
+        guess = {"iL": max(self.Iv, 0.0)}
         return Circuit(self._net(src, guess, cpl), prog, {"Q1": 0}, self.Ts, self.Ri,
-                       [("Q1", 1.0)], self.Vg, self.Vo, Se=self.Se, tb=self.tb, tf=self.tf,
-                       Dmax=self.Dmax, guess=guess, Vc0=self.Vc)
+                       _where(self, "Q1", "iL"), self.Vg, self.Vload, Se=self.Se, tb=self.tb,
+                       **_net_of(self), Dmax=self.Dmax, guess=guess, Vc0=self.Vc,
+                       first=_first(self))
 
-    def exact(self, comp=None, src=None, cpl=0.0):
+    def exact(self, comp=None, src=None, cpl=0.0, sense="load"):
         """Exact model: the solved Circuit, with the voltage loop closed if a compensator is
         given, behind the filter src if one is given. D is the duty cycle of the switch, x0
         the states at the clock."""
         c = self.circuit(src, cpl).solve()
         c.D = (c.ttrip[0] + self.td)/self.Ts
         c.x0 = dict(zip(c.net.st, c.orbit["x"]))
-        return c.close(comp) if comp is not None else c
+        return c.close(comp, sense) if comp is not None else c
 
 
 class BuckBoost(Boost):
@@ -3876,14 +4774,15 @@ class BuckBoost(Boost):
 
     cg = 0.0
 
-    def _net(self, src, guess, cpl):                  # node "out" is the common rail, node "0"
-        net = Net()                              # the negative output: v(out) = |vo|
-        _source(net, src, guess, self.Vg, self.Vo*self.Io, ret="out")
+    def _net(self, src, guess, cpl):                  # node a is the common rail, node "0"
+        net, a = Net(), _feeds(self)             # the negative output: v(a) = |vo|. A second
+        # stage has its inductor in the common rail here; it belongs into the other one, and
+        # for the load, which has no other connection, that is the same circuit
+        _source(net, src, guess, self.Vg, self.Vo*self.Io, ret=a)
         net.Q("in", "sw", "Q1", ron=self.Ron)
-        net.L("sw", "out", self.L, "iL", r=self.RL)
+        net.L("sw", a, self.L, "iL", r=self.RL)
         net.D("0", "sw", "D1", vf=self.VF, rf=self.rF)
-        net.C("out", "0", self.C, "vC", r=self.Rc)
-        _load(net, self.R, self.Vo, cpl)
+        _outlet(net, self, guess, cpl)
         return net
 
 
@@ -3913,13 +4812,15 @@ class Flyback:
     C2, Rc2 and the load R2, Rsec2, VF2, rF2 as for the first; Llk1 and Llk2 are then the
     leakage inductances of the two outputs, each seen from its own winding. Vo is the first
     output, which is regulated. The hand model takes both for one output at Vo: R and C are
-    then those of that one, V2 is the second output voltage as the turns give it, and the
-    exact model has the voltage that the leakage inductances leave of it."""
+    then those of that one, and V2 is the second output voltage as the turns give it. That
+    is right at low frequency. Higher up the leakage inductances part the two capacitors, and
+    only Exact follows them; it also has the V2 that the leakage inductances leave."""
 
     def __init__(self, Vg, Vo, n, Lm, C, Rc, R, Fs, Ri, Se=0.0, Llk=0.0, Rpri=0.0, Rsec=0.0,
                  VF=0.0, rF=0.0, Rcl=None, Ccl=None, td=0.0, tb=0.0, tf=0.0, Dmax=0.9,
                  kind="clamp", ct=None, n2=None, C2=None, Rc2=0.0, R2=None, Llk1=0.0, Llk2=0.0,
-                 Rsec2=0.0, VF2=0.0, rF2=0.0):
+                 Rsec2=0.0, VF2=0.0, rF2=0.0, Lf=None, RLf=0.0, Cf=None, Rcf=0.0, shunt=None):
+        kw, self.shunt = _args(locals()), shunt
         _one(C=C, Rc=Rc)
         _need(Vg=Vg, Vo=Vo, n=n, Lm=Lm, C=C, R=R, Fs=Fs, Ri=Ri)
         _nonneg(Rc=Rc, Llk=Llk, Rpri=Rpri, Rsec=Rsec, VF=VF, rF=rF, td=td, tb=tb, tf=tf)
@@ -3931,8 +4832,11 @@ class Flyback:
                              'switches), not %r' % (kind,))
         self.kind = kind
         _side(self, "primary", ct)
-        self.first, self.second = (C, Rc, R), None
+        self.first, self.second, self._told = (C, Rc, R), None, False
         if n2 is not None:
+            if Lf is not None:
+                raise ValueError("a second filter stage is worked out for a flyback converter "
+                                 "with one output")
             _need(n2=n2, C2=C2, R2=R2)
             _nonneg(Rc2=Rc2, Llk1=Llk1, Llk2=Llk2, Rsec2=Rsec2, VF2=VF2, rF2=rF2)
             _one(C2=C2, Rc2=Rc2)
@@ -3950,8 +4854,10 @@ class Flyback:
         if Llk > 0 and kind == "clamp" and not (Rcl and Ccl):
             raise ValueError("with a leakage inductance the converter needs its clamp: "
                              "give Rcl and Ccl")
-        self.Io, self.L = Vo/R, n*n*Lm
+        self.L = n*n*Lm
+        _stages(self, Lf, RLf, Cf, Rcf)
         self._hand()
+        _behind(self, shunt, kw)
 
     # ---------------------------------------------------------------- operating point
     def _clamp(self, Ipk, Vor):
@@ -3972,7 +4878,8 @@ class Flyback:
         """Continuous conduction by hand for a load current Io (a dict)."""
         n, Lm, Llk, Ts, Vg = self.n, self.Lm, self.Llk, self.Ts, self.Vg
         Im, tc, tc2, Ipk, Iv = n*Io/(1.0 - self.Vo/(self.Vo + n*Vg)), 0.0, 0.0, 0.0, 0.0
-        for it in range(60):
+        over = None
+        for it in range(400):
             Is = Im/n
             Vor = (self.Vo + self.VF + (self.rF + self.Rsec)*Is + self.Rc*(Is - Io))/n
             Vonp = (Vg - self.Rpri*Im)*Lm/(Lm + Llk)   # across Lm while it is charged
@@ -3981,7 +4888,6 @@ class Flyback:
             Ipk, Iv = Im + dIm/2.0, Im - dIm/2.0
             Vcl, tc = self._clamp(Ipk, Vor)
             tc2 = Llk*max(Iv, 0.0)/(Vg + Vor)
-            over = None
             if self.kind == "two":
                 # The charge that two switches send back grows with the square of the peak
                 # current: there is a largest load, at which the leakage inductance takes
@@ -3994,14 +4900,23 @@ class Flyback:
             new = (n*Io + 0.5*(Ipk*tc + Iv*tc2)/Ts)/(1.0 - De)
             if abs(new - Im) < 1e-13*abs(Im):
                 break
-            Im = new
+            Im = new if it < 60 else Im + 0.3*(new - Im)
+        else:
+            # What the resistances and the leakage inductance take grows with the current:
+            # there is a largest load, and beyond it no current feeds the output.
+            if not (abs(new - Im) < 1e-6*abs(Im) and 0.0 < De < 1.0):
+                Iv, over = np.inf, "drops"
         return dict(Im=Im, De=De, Ipk=Ipk, Iv=Iv, Vor=Vor, Vonp=Vonp, Vcl=Vcl, tc=tc, tc2=tc2,
-                    D=De + tc2/Ts, Ds=1.0 - De, over=None)
+                    D=De + tc2/Ts, Ds=1.0 - De, over=over)
 
     def _dcm(self, Io):
         """Discontinuous conduction by hand for a load current Io (a dict)."""
         n, Lm, Llk, Ts, Vg = self.n, self.Lm, self.Llk, self.Ts, self.Vg
         Lp = Lm + Llk
+        if self.Vo + self.VF <= self.Rc*Io:
+            raise ValueError("no operating point: the load current takes %.3g V in the "
+                             "resistance of the output capacitor, more than the output "
+                             "voltage" % (self.Rc*Io))
 
         def out(Ipk):
             Is = Ipk/(2.0*n)                           # mean of the secondary triangle
@@ -4026,6 +4941,10 @@ class Flyback:
             if k is None:
                 self._nopass(vmax)
             lo, top = (xs[k - 1] if k else 1e-9), xs[k]
+        elif out(top)[0] <= Io:
+            clamp = "the clamp resistor, Rcl = %.4g ohm, or " % self.Rcl if self.Rcl else ""
+            raise ValueError("no operating point at this load: %sthe resistances of the secondary "
+                             "side take the energy meant for the output" % clamp)
         Ipk = brentq(lambda x: out(x)[0] - Io, lo, top, xtol=1e-15, rtol=1e-14)
         Iout, Vor, Vcl, tc, t2 = out(Ipk)
         Vonp = (Vg - self.Rpri*Ipk/2.0)*Lm/Lp          # across Lm while it is charged
@@ -4043,12 +4962,19 @@ class Flyback:
         o = self._ccm(Io)
         if o["over"] == "Vor":
             self._nopass(o["Vor"])
-        if o["over"]:
+        if o["over"] == "tc":
             raise ValueError("the hand model finds no operating point at this load: the "
                              "leakage inductance would take the whole off-time to hand its "
                              "current over to the secondary. Two switches leave it only "
                              "Vg - Vor for that; give the secondary more turns")
-        self.ccm = o["Iv"] > 0
+        self.ccm = o["Iv"] > 0 and not o["over"]
+        if o["over"]:                                  # discontinuous, or not at all
+            d = self._dcm(Io)
+            if not (d["Vonp"] > 0 and d["D"] + d["Ds"] <= 1.0):
+                raise ValueError("no operating point at this load: with more current the "
+                                 "resistances, the leakage inductance and its clamp take more "
+                                 "than the output gains. Lower them or the load, or raise the "
+                                 "input voltage")
         self.Iocrit = np.nan                           # the load at which the mode changes
         Dp0 = n*self.Vg/(n*self.Vg + self.Vo)          # searched around the ideal converter's
         xs = self.Vo*Dp0**2*Ts/(2.0*self.L)*np.logspace(-2, 2, 81)
@@ -4118,6 +5044,19 @@ class Flyback:
     def _Hcl(self, s):
         return self.Hcl0/(1.0 + s/(2*np.pi*self.fcl))
 
+    def _parted(self):
+        """Warn, once, that two outputs are not one above a few kilohertz. Each capacitor then
+        has only its own share of the current, and the regulated one's share of the current may
+        be larger or smaller than its share of the capacitance."""
+        if self.second is None or self._told:
+            return
+        self._told = True
+        off = 20*np.log10(self.R*self.C/(self.first[2]*self.first[0]))
+        way = "" if abs(off) < 1.0 else ", and vo/vc is %s than this model says, by something " \
+            "like %.0f dB" % ("higher" if off > 0 else "lower", abs(off))
+        _warn("the hand model takes the two outputs for one. Above a few kilohertz, at light "
+              "load far below that, their capacitors part%s: use Exact there" % way)
+
     def _small_ccm(self, o):
         """Constants of the model of Chapter 23, seen from the secondary: L = n^2 Lm, the
         input voltage n Vg and the sense gain n Ri."""
@@ -4142,38 +5081,38 @@ class Flyback:
         self.Do0 = self.Do + self.tc/Ts*self.Hcl0
         self.Gp0 = self.Gp - self.acl/n**2*self.Hcl0
         self.wrz = self.Do*Vap/(L*IL)
-        gl = 1.0/self.R + self.Gp0 + self.Do0/(self.Roff*(1.0 + self.eps))
-        self.Kdc = self.Do0/(n*self.Ri*(1.0 + self.eps)*gl)
-        self.wp = gl/self.C
+        gl = 1.0/self.Rdc + self.Gp0 + self.Do0/(self.Roff*(1.0 + self.eps))
+        self.Kdc = self.Do0/(n*self.Ri*(1.0 + self.eps)*gl)*(self.R/self.Rdc)
+        self.wp = gl/self.Cdc
         self.geq = (n*self.kL*(De*IL/Vap + self.Do0*self.gon/(1.0 + self.eps)) + self.a2
                     + self.avg)
 
     def _small_dcm(self, o):
         """The converter as a source of charge packets: the peak current sets the charge,
         and the rectifier delivers it in the time Ds Ts after the switch has opened."""
-        n, Lm, Llk, Ts, td, Ri = self.n, self.Lm, self.Llk, self.Ts, self.td, self.Ri
-        Lp, Io, Ipk = Lm + Llk, self.Io, self.Ipk
+        n, Lm, Ts, td, Ri = self.n, self.Lm, self.Ts, self.td, self.Ri
+        Lp, Ipk = Lm + self.Llk, self.Ipk
         self.IL = Ipk/(2.0*n)
-        h = 1e-6
-
-        def iout(Ipk, Vo):                             # mean output current, clamp held
-            Is = Ipk/(2.0*n)
-            Vor = (Vo + self.VF + (self.rF + self.Rsec)*Is + self.Rc*(Is - Io))/n
-            tc = Llk*Ipk/(self.Vcl - Vor) if Llk > 0 else 0.0
-            return Ipk*(Lm*Ipk/Vor - tc)/(2.0*n*Ts)
-        # output current per ampere of peak current, and the stage as a load on its output
-        self.kpk = (iout(Ipk*(1 + h), self.Vo) - iout(Ipk*(1 - h), self.Vo))/(2*h*Ipk)
-        self.Gp = -(iout(Ipk, self.Vo*(1 + h)) - iout(Ipk, self.Vo*(1 - h)))/(2*h*self.Vo)
-        self.kpk0 = self.kpk + self.tc/(n*Ts)*self.Hcl0
+        # The mean output current is Ipk (Lm Ipk/Vor - tc)/(2 n Ts). An ampere more of peak
+        # current raises Vor by rv ohm (the drops of the secondary), a volt more at the output
+        # by 1/n. With the clamp voltage held, a volt more of Vor costs aor + acl/n amperes at
+        # the output. kpk: output current per ampere of peak current; Gp: the stage as a load
+        # on its output. Where the clamp voltage follows, it gives back kcl and acl/n^2.
+        rv = (self.rF + self.Rsec + self.Rc)/(2.0*n*n)
+        aor = Lm*(Ipk/self.Vor)**2/(2.0*n*Ts)
+        self.kcl = self.tc/(n*Ts) + self.acl/n*rv
+        self.kpk = Lm*Ipk/(self.Vor*n*Ts) - aor*rv - self.kcl
+        self.Gp = (aor + self.acl/n)/n
+        self.kpk0 = self.kpk + self.kcl*self.Hcl0
         self.Gp0 = self.Gp - self.acl/n**2*self.Hcl0
         self.t1 = self.ton - td                        # the comparator trips
         self.gvc = 1.0/(Ri*self.mc)                    # peak current per volt of control
         # and per volt of input: a sense filter makes the comparator see the ramp tf late
         self.gpk = (self.t1*(1.0 - 1.0/self.mc) + td + self.tf/self.mc)/Lp
         self.rho = self.Sf/self.Sn                     # on-time over fall time
-        gl = 1.0/self.R + self.Gp0
-        self.Kdc = self.kpk0*self.gvc/gl
-        self.wp = gl/self.C
+        gl = 1.0/self.Rdc + self.Gp0
+        self.Kdc = self.kpk0*self.gvc/gl*(self.R/self.Rdc)
+        self.wp = gl/self.Cdc
         self.geq = self.kpk0*self.gpk + self.avg
         self.wrz, self.Qp = np.inf, 0.0
         self.tlag = td + 0.5*(self.ton + self.Ds*Ts)   # delay of the packet at low frequency
@@ -4181,18 +5120,26 @@ class Flyback:
     def ramp(self, Qp=1.0):
         """External ramp (V/s) for a given Qp at this operating point, which has to be
         one of continuous conduction."""
+        if self.hand is not None:                # a shunt adds to the ramp or takes from it
+            return self.hand.ramp(Qp) - self.extra
         return (0.5 + 1.0/(np.pi*Qp))*(self.Sn + self.Sf) - self.Sn + self.Sd
 
     # ---------------------------------------------------------------- hand model
-    def pocket(self, s):
+    Znet = Buck.Znet
+
+    def pocket(self, s, at="load"):
         """Hand model of Chapter 24. Continuous conduction: the model of Chapter 23 through
         the turns ratio. Discontinuous conduction: charge packets, a first-order plant with
         the delay of a packet. Returns Gvc, Gvg, Zo."""
+        if self.hand is not None:                # a shunt with all that it brings along
+            return self.hand.pocket(s, at)
         _blank(self.ton - self.td, self.tb)
         _command(self, self.ton - self.td)
+        self._parted()
         s = np.asarray(s, dtype=complex)
         n, Ts = self.n, self.Ts
-        Z = _Zload(self.R, self.C, self.Rc, s)
+        Zs = self.Znet(s)
+        Z = Zs[0]
         H = self._Hcl(s)
         Gp = self.Gp - self.acl/n**2*H
         if self.ccm:
@@ -4201,18 +5148,18 @@ class Flyback:
             N = self.Do + self.tc/Ts*H - s*self.L*self.IL/self.Vap
             den = q*(1.0 + Z*Gp) + Z*N/self.Roff
             kg = n*self.kL                             # volts at Lm, seen from the secondary
-            return (np.exp(-s*self.td)*Z*N/(n*self.Ri*den),
-                    Z*(kg*(N*self.gon + q*self.De*self.IL/self.Vap) + q*(self.a2 + self.avg))
-                    /den, Z*q/den)
-        kpk = self.kpk + self.tc/(n*Ts)*H
+            return _beyond(Zs, at, np.exp(-s*self.td)*Z*N/(n*self.Ri*den),
+                           Z*(kg*(N*self.gon + q*self.De*self.IL/self.Vap)
+                              + q*(self.a2 + self.avg))/den, Z*q/den)
+        kpk = self.kpk + self.kcl*H
         E = _ex(s*self.Ds*Ts)                          # a packet is spread over Ds Ts
         phi = _ex(s*self.t1)                           # vg acts all through the on-time
         Lp = self.Lm + self.Llk
         gI = (self.t1*phi*(1.0 - 1.0/self.mc) + self.td + self.tf/self.mc)/Lp
         gt = self.rho*(self.t1*phi - self.tf)/(Lp*self.mc)   # what shifting the packet does
         den, dly = 1.0 + Z*Gp, np.exp(-s*self.td)
-        return (dly*Z*kpk*self.gvc*((1.0 + self.rho)*E - self.rho)/den,
-                (dly*Z*kpk*(gI*E + gt*(1.0 - E)) + Z*self.avg)/den, Z/den)
+        return _beyond(Zs, at, dly*Z*kpk*self.gvc*((1.0 + self.rho)*E - self.rho)/den,
+                       (dly*Z*kpk*(gI*E + gt*(1.0 - E)) + Z*self.avg)/den, Z/den)
 
     # ---------------------------------------------------------------- exact model
     def _net(self, src, guess, cpl):
@@ -4232,7 +5179,7 @@ class Flyback:
         net.W("p" if self.Llk > 0 else "in", "sw", 1.0, name="Wp")
         net.Q("sw", "0", "Q1", ron=self.Rpri)
         net.L("core", "0", self.Lm, "im")
-        (C, Rc, R), two = self.first, self.second
+        two = self.second
         net.W("0", "s1", n, name="Ws")                 # dot at the return: it conducts when
         a = "s1"                                       # the switch is off
         if two is not None and two[4] > 0:
@@ -4241,30 +5188,33 @@ class Flyback:
         elif self.Rsec > 0:
             net.R("s1", "s2", self.Rsec)
             a = "s2"
-        net.D(a, "out", "D1", vf=self.VF, rf=self.rF)
+        net.D(a, _feeds(self), "D1", vf=self.VF, rf=self.rF)
+        if two is None:
+            _outlet(net, self, guess, cpl)
+            return net
+        C, Rc, R = self.first                          # of the first output alone
         net.C("out", "0", C, "vC", r=Rc)
         _load(net, R, self.Vo, cpl)
-        if two is not None:
-            _second(net, *two)
-            guess["v2"] = self.V2
+        _second(net, *two)
+        guess.update(vC=self.Vo, v2=self.V2)
         return net
 
     def circuit(self, src=None, cpl=0.0):
         """The converter as a netlist with its gate program (a Circuit, not yet solved)."""
         prog = [[("clk", 0.0, {"Q1": 1}), ("trip", self.td, {"Q1": 0})]]
-        guess = {"im": max(self.Iv, 0.0), "vC": self.Vo}
+        guess = {"im": max(self.Iv, 0.0)}
         if self.Llk > 0 and self.kind == "clamp":
             guess["vcl"] = self.Vcl
         net, sense = self._net(src, guess, cpl), [("Q1", 1.0)]
         if self.ct is not None:
             sense = self.ct._net(net, sense, self.Ri, guess)
         c = Circuit(net, prog, {"Q1": 0}, self.Ts, self.Ri, sense,
-                    self.Vg, self.Vo, Se=self.Se, tb=self.tb, tf=self.tf, Dmax=self.Dmax,
-                    guess=guess, Vc0=self.Vc)
+                    self.Vg, self.Vload, Se=self.Se, tb=self.tb, **_net_of(self),
+                    Dmax=self.Dmax, guess=guess, Vc0=self.Vc, first=_first(self))
         c.ptol = 1e-8                # a current that a diode cuts off leaves a trace of
         return c                     # rounding in the state: the orbit closes less sharply
 
-    def exact(self, comp=None, src=None, cpl=0.0):
+    def exact(self, comp=None, src=None, cpl=0.0, sense="load"):
         """Exact model: the solved Circuit, with the voltage loop closed if a compensator is
         given, behind the filter src if one is given. D is the duty cycle of the switch, Ds
         the part of the period in which the rectifier conducts, ccm whether the magnetizing
@@ -4278,12 +5228,12 @@ class Flyback:
         c.ccm = idle < 1e-12*self.Ts
         if self.second is not None:
             c.V2 = c.mean("out2")
-        return c.close(comp) if comp is not None else c
+        return c.close(comp, sense) if comp is not None else c
 
 
-# ---------------------------------------------------------------- Chapter 27: the bias supply
+# ---------------------------------------------------------------- Chapter 28: the bias supply
 class Flybuck:
-    """Isolated buck converter ("flybuck") with peak current-mode control (Chapter 27): a
+    """Isolated buck converter ("flybuck") with peak current-mode control (Chapter 28): a
     synchronous buck converter whose inductor carries a second winding. The output Vo on the
     primary side (C, Rc, load R) is regulated; the isolated output (C2, Rc2, load R2) is fed
     through a diode while the lower switch is on. n = Ns/Np. Lm: inductance of the primary
@@ -4300,7 +5250,9 @@ class Flybuck:
     diode conducts all through the off-time, as the hand model assumes."""
 
     def __init__(self, Vg, Vo, n, Lm, C, Rc, R, C2, Rc2, R2, Fs, Ri, Se=0.0, Llk=0.0, Rpri=0.0,
-                 Rsec=0.0, Ron=0.0, Rlo=0.0, VF=0.0, rF=0.0, td=0.0, tb=0.0, tf=0.0, Dmax=0.7):
+                 Rsec=0.0, Ron=0.0, Rlo=0.0, VF=0.0, rF=0.0, td=0.0, tb=0.0, tf=0.0, Dmax=0.7,
+                 shunt=None):
+        kw, self.shunt = _args(locals()), shunt
         _one(C=C, Rc=Rc, C2=C2, Rc2=Rc2)
         _need(Vg=Vg, Vo=Vo, n=n, Lm=Lm, C=C, R=R, C2=C2, R2=R2, Fs=Fs, Ri=Ri)
         _nonneg(Rc=Rc, Rc2=Rc2, Llk=Llk, Rpri=Rpri, Rsec=Rsec, Ron=Ron, Rlo=Rlo, VF=VF, rF=rF,
@@ -4318,6 +5270,7 @@ class Flybuck:
         self.Ron, self.Rlo, self.VF, self.rF = Ron, Rlo, VF, rF
         self.td, self.tb, self.tf, self.Dmax = td, tb, tf, Dmax
         self._hand()
+        _behind(self, shunt, kw)
 
     def _hand(self):
         Vg, Vo, n, Lm, T, Ri = self.Vg, self.Vo, self.n, self.Lm, self.Ts, self.Ri
@@ -4347,6 +5300,10 @@ class Flybuck:
                 + 0.5*i2(E)*tc(E)                                # charge per period
             Emax = n*Vo + n*rl*Ipk - self.VF
             f = lambda V: q(Emax - V)/T - V/self.R2
+            if not f(-10.0*Emax) > 0.0 > f(Emax):
+                raise ValueError("no operating point: the resistance of the lower switch and "
+                                 "of the windings takes more than the outputs leave. Lower it "
+                                 "or the loads")
             Vn = brentq(f, -10.0*Emax, Emax, xtol=1e-14, rtol=1e-14)
             Dn = Voff/(Von + Voff)
             step = abs(Vn - V2) + abs(Dn - D)
@@ -4381,6 +5338,8 @@ class Flybuck:
 
     def ramp(self, Qp=1.0):
         """External ramp (V/s) for a given Qp: the rule of the buck converter with Lm."""
+        if self.hand is not None:                # a shunt adds to the ramp or takes from it
+            return self.hand.ramp(Qp) - self.extra
         return (0.5 + 1.0/(np.pi*Qp))*(self.Sn + self.Sf) - self.Sn
 
     def _both(self, s):
@@ -4410,13 +5369,15 @@ class Flybuck:
             raise ValueError("at this load the diode of the isolated output stops conducting "
                              "before the off-time ends: use Exact")
 
-    def pocket(self, s):
-        """Hand model of Chapter 27 for the regulated output: Gvc, Gvg, Zo."""
+    def pocket(self, s, at="load"):
+        """Hand model of Chapter 28 for the regulated output: Gvc, Gvg, Zo."""
+        if self.hand is not None:                # a shunt with all that it brings along
+            return self.hand.pocket(s, at)
         self._ready()
         return self._both(np.asarray(s, dtype=complex))[:3]
 
     def second(self, s):
-        """Hand model of Chapter 27 for the isolated output: v2/vc."""
+        """Hand model of Chapter 28 for the isolated output: v2/vc."""
         self._ready()
         return self._both(np.asarray(s, dtype=complex))[3]
 
@@ -4435,19 +5396,19 @@ class Flybuck:
                 self.rF)
         prog = [[("clk", 0.0, {"Q2": 0, "Q1": 1}), ("trip", self.td, {"Q1": 0, "Q2": 1})]]
         c = Circuit(net, prog, {"Q1": 0, "Q2": 1}, self.Ts, self.Ri, [("Q1", 1.0)], self.Vg,
-                    self.Vo, Se=self.Se, tb=self.tb, tf=self.tf, Dmax=self.Dmax, guess=guess,
+                    self.Vo, Se=self.Se, tb=self.tb, **_net_of(self), Dmax=self.Dmax, guess=guess,
                     Vc0=self.Vc)
         c.ptol = 1e-8                # see Forward.circuit
         return c
 
-    def exact(self, comp=None, src=None, cpl=0.0):
+    def exact(self, comp=None, src=None, cpl=0.0, sense="load"):
         """Exact model: the solved Circuit, with the voltage loop closed if a compensator is
         given, behind the filter src if one is given. D is the duty cycle of the upper switch,
         V2 the mean voltage of the isolated output, x0 the states at the clock."""
         c = self.circuit(src, cpl).solve()
         c.D, c.V2 = (c.ttrip[0] + self.td)/self.Ts, c.mean("out2")
         c.x0 = dict(zip(c.net.st, c.orbit["x"]))
-        return c.close(comp) if comp is not None else c
+        return c.close(comp, sense) if comp is not None else c
 
 
 # ---------------------------------------------------------------- Chapter 25
@@ -4522,7 +5483,7 @@ class InputFilter:
 
 class TL431:
     """TL431 and optocoupler between the output of the converter c and a controller on the
-    primary side (Chapter 28).
+    primary side (Chapter 29).
     Secondary side: a divider Ru, Rl holds the output at Vo; C1, with R2 in series, from the
     cathode to the reference pin; from the cathode the LED, bridged by Rb, and RLED to the
     output voltage (feed="output") or to a quiet supply (feed= its voltage).
@@ -4552,16 +5513,16 @@ class TL431:
         out = isinstance(feed, str)
         if out and feed != "output":
             raise ValueError('feed is "output" or the voltage of a quiet supply (got %r)' % feed)
-        Vs = c.Vo if out else feed
+        Vs, Vl = c.Vo if out else feed, getattr(c, "Vload", c.Vo)      # (the divider: the load)
         _need(feed=Vs)
-        if c.Vo <= Vref:
+        if Vl <= Vref:
             raise ValueError("the output, %.3g V, is not above the reference, %.3g V: there is no "
-                             "divider that would fit" % (c.Vo, Vref))
+                             "divider that would fit" % (Vl, Vref))
         for k, v in list(locals().items()):
-            if k not in ("self", "c", "out", "k", "v"):
+            if k not in ("self", "c", "out", "k", "v", "Vl"):
                 setattr(self, k, v)
         self.c, self.Vc = c, c.Vc if Vc is None else Vc
-        self.Rl = Ru*Vref/(c.Vo - Vref)
+        self.Rl = Ru*Vref/(Vl - Vref)
         self.pin = Voff + kd*self.Vc
         self.IC = (Vdd - self.pin)/Rpu
         if self.IC <= 0:
@@ -4576,9 +5537,9 @@ class TL431:
                              "(RLED %.3g Ohm at most)" % (self.Vk, self._largest(self.IC)))
         if RLED > self.RLmax:
             _warn("with RLED = %.3g Ohm the LED cannot pull the pin down to Voff at this "
-                  "transfer ratio: %.3g Ohm at most (Chapter 28)" % (RLED, self.RLmax))
+                  "transfer ratio: %.3g Ohm at most (Chapter 29)" % (RLED, self.RLmax))
         if self.IK < Ikmin:
-            _warn("the TL431 gets %.2g mA and needs %.2g mA: a smaller Rb (Chapter 28)"
+            _warn("the TL431 gets %.2g mA and needs %.2g mA: a smaller Rb (Chapter 29)"
                   % (1e3*self.IK, 1e3*Ikmin))
         self.rd = nVT/self.IF
         self.wz, self.wo = 1.0/(Ru*C1), 1.0/max(tau0 + Rpu*(Co + C2), 1e-12)
@@ -4618,19 +5579,399 @@ class TL431:
     @classmethod
     def design(cls, c, fx, wz, Ru=10e3, **kw):
         """RLED and C1 for a crossover at fx (Hz) by the hand model of c, with the zero at wz
-        (rad/s; the pole of the plant) and the LED on the output. Give the largest CTR."""
+        (rad/s; the pole of the plant) and the LED on the output, or on the first capacitor
+        if there are two filter stages. Give the largest CTR."""
         _need(fx=fx, wz=wz, Ru=Ru)
         t = cls(c, 1e-3, 1.0/(wz*Ru), Ru=Ru, **kw)
         if not isinstance(t.feed, str) or t.R2:
             raise ValueError("design is for RLED on the output and no R2")
         s = np.array([2j*np.pi*fx])
-        want = t.kp/abs(pocket(c, s)[0]*A_of_s(t.comp, s))[0]          # kp for |T(fx)| = 1
+        G = pocket(c, s)[0]*A_of_s(t.comp, s)
+        if getattr(c, "Lf", None) is not None:                         # split feedback
+            G = (pocket(c, s, "first")[0] + pocket(c, s)[0]*t.wz/s)*t.kp/(1.0 + s/t.wo)
+        want = t.kp/abs(G)[0]                                          # kp for |T(fx)| = 1
         R = ((1.0 + t.alpha)*t.CTR*t.Rpu/(t.kd*want) - t.rd)/(1.0 + t.rd/t.Rb)
         if R <= 0:
             raise ValueError("no RLED is small enough: the LED's own resistance, %.3g Ohm at %.2g "
                              "mA, leaves a gain of %.3g, and this crossover needs %.3g"
                              % (t.rd, 1e3*t.IF, t._gain(0.0), want))
         return cls(c, R, 1.0/(wz*Ru), Ru=Ru, **kw)
+
+
+SPREADS = dict(                             # the assumptions of Table 29.1; use those of your parts
+    # name: ((tolerance), (drift: temperature, bias, age)), each a pair of factors
+    C=((0.80, 1.20), (0.80, 1.10)),         # output capacitor, polymer tantalum
+    Rc=((0.50, 1.00), (1.00, 2.00)),        # its ESR, the limit of the data sheet as nominal value
+    L=((0.80, 1.20), (0.90, 1.00)),         # inductor with a powder core at its current
+    Lg=((0.90, 1.10), (0.95, 1.00)),        # inductance of a gapped core (flyback transformer)
+    Lm=((0.75, 1.25), (1.00, 1.00)),        # magnetizing inductance without a gap
+    Llk=((0.70, 1.30), (1.00, 1.00)),       # leakage inductance
+    Ri=((0.97, 1.03), (0.98, 1.02)),        # current sense
+    Se=((0.80, 1.20), (1.00, 1.00)),        # ramp generator
+    Fs=((0.90, 1.10), (1.00, 1.00)),        # clock
+    td=((0.50, 2.00), (1.00, 1.00)),        # delay from the comparator to the switch
+    R1=((0.99, 1.01), (0.99, 1.01)),        # parts around the error amplifier
+    R2=((0.99, 1.01), (0.99, 1.01)),
+    C1=((0.95, 1.05), (0.98, 1.02)),
+    C2=((0.95, 1.05), (0.98, 1.02)),
+    kr=((0.80, 1.20), (0.80, 1.40)),        # all resistances of windings and switches together
+    VF=((0.90, 1.10), (0.75, 1.15)))        # drop of the rectifiers
+
+
+def parts2(R2, C1, C2=0.0, R1=None, gm=None, beta=1.0, kd=1.0):
+    """The Type II compensator from its parts: R2 in series with C1, C2 across the two
+    (Chapters 10, 30 and 31). With R1, the input resistor, it is built around an operational
+    amplifier; with gm around a transconductance amplifier, behind a divider of the ratio
+    beta = Vref/Vo, and the parts go from its output to ground. With both, the parts of a
+    transconductance amplifier go from its output to its inverting input, and R1 is the upper
+    resistor of the divider. Between zero and pole the gain is R2/R1, or beta gm R2, or
+    R2/(R1 + 1/(beta gm)), times C1/(C1 + C2). kd: the controller divides the amplifier's
+    output by kd before it compares."""
+    if R1 is None and gm is None:
+        raise ValueError("give R1 (operational amplifier), gm (transconductance amplifier), or "
+                         "both")
+    _need(R2=R2, C1=C1, beta=beta, kd=kd)
+    if beta > 1.0:
+        raise ValueError("beta = Vref/Vo is the ratio of a divider, 1 or less (got %g)" % beta)
+    _given(R1=R1, gm=gm)
+    _nonneg(C2=C2)
+    k = 1.0/(kd*((R1 or 0.0) + (1.0/(beta*gm) if gm else 0.0)))
+    num, den = [k*R2*C1, k], [R2*C1*C2, C1 + C2, 0.0]
+    return num, den if C2 else den[1:]
+
+
+def _peak(e, fx, npts=48):
+    """The largest |Zo| of an exact model between fx/50 and half the switching frequency. It is
+    looked for on a grid and where the closed loop rings; every value that is higher than its
+    neighbors is followed to its top, unless it lies far below the highest one."""
+    Ts = getattr(e, "Ts", 0) or e.T
+    fx = fx if np.isfinite(fx) else 0.02/Ts
+    z = lambda x: -abs(e.Zo(np.array([2j*np.pi*np.exp(x)]))[0])
+    x = np.log(_with_rings(e, np.geomspace(fx/50.0, 0.49/Ts, npts)))
+    y = abs(e.Zo(2j*np.pi*np.exp(x)))
+    best, far = y.max(), 0.6*y.max()
+    for i in range(1, len(x) - 1):
+        if y[i] >= far and y[i] >= y[i - 1] and y[i] > y[i + 1]:
+            tol = 1e-3*min(1.0, 20.0*(x[i + 1] - x[i - 1]))
+            best = max(best, -minimize_scalar(z, bounds=(x[i - 1], x[i + 1]), method="bounded",
+                                              options=dict(xatol=tol)).fun)
+    return best
+
+
+class Worst:
+    """The worst case of a voltage loop over the spread of its parts (Chapter 30).
+      build      a function that makes the design from its values, build(**values), and returns
+                 (converter, comp), or (converter, comp, {further arguments of Exact})
+      nominal    {name: value}, the values as designed
+      limits     {name: spread}, for the values that move. A spread is a pair of factors on the
+                 nominal value, (0.8, 1.2), for a tolerance: it differs from part to part and
+                 is as likely up as down. Or two pairs, ((0.8, 1.2), (0.8, 1.1)): the second
+                 is a drift, by temperature, bias or age, that all units share. SPREADS has
+                 the assumptions of the chapter
+      at         the operating points, [{name: value}, ...]: input voltage, load, ...
+      more       further quantities, {name: (function(converter, e), "low" or "high")}, with
+                 the direction that is the bad one; e is the exact model, loop closed
+    Quantities: "fx", the crossover frequency (Hz) where high is bad, and "slow", the same
+    frequency where low is bad; "pm" (degrees, at the crossover), "gm" (dB), "zo" (the peak of
+    the closed loop's |Zo|, in Ohm) and those of more. An unstable loop has a negative gm, the
+    change in gain that would make it stable, and an infinite zo; its pm means nothing. A corner
+    at which the converter has no operating point has margins of -inf.
+      w.nominal(q)     the least good value of the quantity q over the operating points, all
+                       parts at their nominal values, and the number of that point
+      w.each(q)        one part at a time: {name: (value at its lower end, at its upper end)}
+      w.corner(q)      all parts at once at their worst ends
+      w.back(q)        the same with one part at a time back at its nominal value: {name:
+                       value}, which shows what a better part would bring
+      w.rss(q)         drifts at their worst ends, tolerances added as root of the sum of squares
+      w.sample(q, n)   drifts at their worst ends, tolerances at random, n times
+      w.inside(q)      parts whose worst value lies inside their range, not at its ends: {name:
+                       (position from -1 to 1, value)}; empty in the ordinary case
+      w.count()        (how many corners there are, over all operating points; how many of them
+                       have been computed; how many of these have no operating point)
+      w.later()        where the gain comes back above 0 dB behind the crossover: (the smallest
+                       phase margin of these later crossings, at how many of the corners that
+                       have been computed there are any, the number of the operating point,
+                       ends); (inf, 0, None, None) if there are none. Unstable corners are left
+                       out. With several crossings the smallest margin counts, see margins()
+      w.report()       all of it as a table, printed
+    corner returns a record: value, at (the number of the operating point), ends ({name: -1 or
+    1}), values (those of build), others (the other quantities there, and "ccm", the mode of
+    conduction, if the converter can have both), all (True if every corner was computed). Up to
+    FEW corners it computes them all. With more it climbs, at every
+    operating point, from the signs of each(): it turns one part after the other around in the
+    company of the others, until none of them wants to be turned. From one start such a climb
+    can end at a corner that only looks like the worst. So it climbs again from the two worst of
+    all corners that it has seen, from whatever operating point they are, and of a set of corners
+    that looks at all parts evenly, the rows of a two-level orthogonal array. At last it turns
+    the parts of the worst corner around two at a time. The result is an estimate then, not a
+    proof: count() says how much of the whole was looked at.
+    Many small processes at once run faster with OPENBLAS_NUM_THREADS=1 in the environment."""
+
+    bad = dict(fx="high", slow="low", pm="low", gm="low", zo="high")
+    FEW = 512                                    # up to so many corners all are computed
+
+    def __init__(self, build, nominal, limits, at=({},), more=None):
+        self.build, self.values, self.at = build, dict(nominal), [dict(a) for a in at]
+        self.tol, self.drift = {}, {}
+        for name, v in limits.items():
+            if name not in self.values:
+                raise ValueError("limits has %r, which is not among the nominal values" % name)
+            v = v if np.ndim(v[0]) else (v, (1.0, 1.0))
+            for lo, hi in v:
+                if not 0 < lo <= 1 <= hi < np.inf:
+                    raise ValueError("the spread of %s is a pair of factors around 1, such as "
+                                     "(0.8, 1.2); got (%g, %g)" % (name, lo, hi))
+            self.tol[name], self.drift[name] = [tuple(map(float, x)) for x in v]
+        self.names, self.more = list(limits), dict(more or {})
+        self.bad = dict(self.bad, **{q: d for q, (_, d) in self.more.items()})
+        self.seen, self.why, self._found, self._start = {}, {}, {}, {}
+
+    def _factor(self, name, t, d):
+        """Factor on the nominal value: tolerance at t, drift at d, both from -1 to 1."""
+        f = 1.0
+        for x, (lo, hi) in ((t, self.tol[name]), (d, self.drift[name])):
+            f *= 1.0 + x*(hi - 1.0) if x >= 0 else 1.0 - x*(lo - 1.0)
+        return f
+
+    def set(self, k, t=(), d=None):
+        """The values at operating point k with tolerances t and drifts d (as t if left out),
+        {name: -1 ... 1}."""
+        t = dict(t)
+        d = t if d is None else dict(d)
+        p = dict(self.values, **self.at[k])
+        for name in self.names:
+            p[name] = p[name]*self._factor(name, t.get(name, 0.0), d.get(name, 0.0))
+        return p
+
+    def look(self, k, t=(), d=None):
+        """All quantities at one set of values, {name: value}."""
+        t = dict(t)
+        d = t if d is None else dict(d)
+        key = (k, tuple((t.get(n, 0.0), d.get(n, 0.0)) for n in self.names))
+        if key in self.seen:
+            return self.seen[key]
+        lost = {q: -np.inf if b == "low" else np.inf for q, b in self.bad.items()}
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            try:
+                made = self.build(**self.set(k, t, d))
+                c, e = made[0], Exact(made[0], made[1], **(made[2] if len(made) > 2 else {}))
+            except (ValueError, RuntimeError) as err:
+                self.why[key], out = str(err), lost
+            else:
+                out = dict(lost)
+                cross = crossover(e, npts=120, every=True)
+                fx, pm = next((c[:2] for c in cross if c[2] == "down"), (np.nan, np.nan))
+                if np.isfinite(fx):
+                    out.update(fx=fx, slow=fx, pm=pm)
+                if e.stable():
+                    npts = (800,) if isinstance(e, (Exact, Switched)) else ()
+                    out.update(gm=20*np.log10(e.gain_margin(*npts)[0]), zo=_peak(e, fx))
+                    if len(cross) > 1:           # the gain comes back above 0 dB
+                        out["later"] = min(_away(c[1]) for c in cross[1:])
+                else:
+                    self.why[key] = "the loop is unstable"
+                    out.update(gm=self._short(*made))
+                out.update({q: float(fun(c, e)) for q, (fun, _) in self.more.items()})
+                ccm = True if isinstance(e, Switched) else getattr(e, "ccm", None)
+                if ccm is not None:
+                    out["ccm"] = bool(ccm)
+        self.seen[key] = out
+        return out
+
+    @staticmethod
+    def _short(c, comp, kw=None):
+        """The gain margin in dB of a loop that is unstable: how far, as a negative number, the
+        gain has to come down before it is stable; -inf if 40 dB do not help."""
+        def ok(x):
+            return Exact(c, (10**(x/20.0)*np.atleast_1d(comp[0]), comp[1]), **(kw or {})).stable()
+        lo, hi = -40.0, 0.0
+        if not ok(lo):
+            return -np.inf
+        while hi - lo > 0.005:
+            x = 0.5*(lo + hi) if lo > -40.0 or hi < -3.0 else max(hi - 1.0, lo)
+            lo, hi = (x, hi) if ok(x) else (lo, x)
+        return 0.5*(lo + hi)
+
+    def _worse(self, q, a, b):
+        """Is a worse than b?"""
+        return a < b if self.bad[q] == "low" else a > b
+
+    def _worst(self, q, rows):
+        """The worst of [(value, ...), ...]."""
+        return (min if self.bad[q] == "low" else max)(rows, key=lambda r: r[0])
+
+    def nominal(self, q):
+        return self._worst(q, [(self.look(k)[q], k) for k in range(len(self.at))])
+
+    def each(self, q, k=None):
+        """One part at a time, at operating point k (the nominal worst one if left out)."""
+        k = self.nominal(q)[1] if k is None else k
+        return {n: (self.look(k, {n: -1})[q], self.look(k, {n: 1})[q]) for n in self.names}
+
+    def _climb(self, q, k, ends=None):
+        """The worst corner at operating point k: (value, ends), from the signs of each() or from
+        given ends."""
+        one = self.each(q, k)
+        ends = ends or {n: -1 if self._worse(q, a, b) else 1 for n, (a, b) in one.items()}
+        order = sorted(self.names, key=lambda n: -abs(np.nan_to_num(one[n][1] - one[n][0])))
+        now, turned = self.look(k, ends)[q], True
+        while turned and np.isfinite(now):
+            turned = False
+            for n in order:
+                other = dict(ends, **{n: -ends[n]})
+                v = self.look(k, other)[q]
+                if self._worse(q, v, now):
+                    now, ends, turned = v, other, True
+        return now, ends
+
+    def _evenly(self):
+        """Corners that look at all parts evenly, the rows of a two-level orthogonal array: every
+        part stands at each of its ends equally often, and every pair of parts in each
+        combination of its ends."""
+        m = 1
+        while m <= len(self.names):
+            m *= 2
+        odd = lambda x: bin(x).count("1") % 2
+        return [{n: -1 if odd(i & (j + 1)) else 1 for j, n in enumerate(self.names)}
+                for i in range(m)]
+
+    def _signs(self, q, k):
+        """The climb at operating point k from the signs of each()."""
+        if (q, k) not in self._start:
+            self._start[q, k] = self._climb(q, k) + (k,)
+        return self._start[q, k]
+
+    def corner(self, q, k=None):
+        """The worst corner, over all operating points or at point k: see the text of the class.
+        |Zo| can have two peaks, at the crossover and at half the switching frequency, so for
+        "zo" the search starts from the corners of the gain margin as well."""
+        if (q, k) not in self._found:
+            r, names = _Rec(), self.names
+            points = range(len(self.at)) if k is None else (k,)
+            r.all = 2**len(names)*len(points) <= self.FEW
+            if r.all:
+                corners = [dict(zip(names, e)) for e in itertools.product((-1, 1),
+                                                                          repeat=len(names))]
+                best = self._worst(q, [(self.look(i, e)[q], e, i) for i in points
+                                       for e in corners])
+            else:
+                rows = [self._signs(q, i) for i in points]
+                pool = [r[1] for r in rows] + self._evenly()
+                if q == "zo":
+                    pool += [self._signs("gm", i)[1] for i in points]
+                pool = {tuple(e[n] for n in names): e for e in pool}.values()
+                sign = 1.0 if self.bad[q] == "low" else -1.0
+                for i in points:
+                    two = sorted(pool, key=lambda e: sign*self.look(i, e)[q])[:2]
+                    rows += [self._climb(q, i, e) + (i,) for e in two]
+                best, turned = self._worst(q, rows), True
+                while turned and np.isfinite(best[0]):       # two parts at a time
+                    turned = False
+                    for a, b in itertools.combinations(names, 2):
+                        e = dict(best[1], **{a: -best[1][a], b: -best[1][b]})
+                        if self._worse(q, self.look(best[2], e)[q], best[0]):
+                            best, turned = self._climb(q, best[2], e) + (best[2],), True
+                            break
+            r.value, r.ends, r.at = best
+            r.values, r.others = self.set(r.at, r.ends), self.look(r.at, r.ends)
+            self._found[q, k] = r
+        return self._found[q, k]
+
+    def count(self):
+        """How many corners there are, over all operating points, how many of them have been
+        computed, and how many of these have no operating point."""
+        full = [key for key in self.seen if all(abs(t) == 1 and t == d for t, d in key[1])]
+        lost = [key for key in full if self.why.get(key, "the loop is unstable")
+                != "the loop is unstable"]
+        return 2**len(self.names)*len(self.at), len(full), len(lost)
+
+    def later(self):
+        """The smallest phase margin of later crossings among the corners that have been computed:
+        see the text of the class."""
+        rows = [(x["later"], key[0], {n: int(t) for n, (t, _) in zip(self.names, key[1])})
+                for key, x in self.seen.items()
+                if "later" in x and all(abs(t) == 1 and t == d for t, d in key[1])]
+        if not rows:
+            return np.inf, 0, None, None
+        least = min(rows, key=lambda r: r[0])
+        return least[0], len(rows), least[1], least[2]
+
+    def back(self, q):
+        """The worst corner with one part at a time back at its nominal value."""
+        r = self.corner(q)
+        return {n: self.look(r.at, dict(r.ends, **{n: 0}))[q] for n in self.names}
+
+    def inside(self, q, at=(-0.5, 0.0, 0.5)):
+        """The parts that are worse inside their range than at its end, at the worst corner."""
+        r, out = self.corner(q), {}
+        for n in self.names:
+            v, x = self._worst(q, [(self.look(r.at, dict(r.ends, **{n: x}))[q], x) for x in at])
+            if self._worse(q, v, r.value) and abs(v - r.value) > 1e-6*abs(r.value):
+                out[n] = (x, v)
+        return out
+
+    def rss(self, q):
+        """The root-sum-square estimate, at the operating point of the worst corner: the drifts
+        stand at their ends of that corner, and the changes by each tolerance alone from there
+        are added as the root of the sum of their squares. Returns the value and the changes."""
+        r = self.corner(q)
+        base = self.look(r.at, {}, r.ends)[q]
+        d = {n: self.look(r.at, {n: r.ends[n]}, r.ends)[q] - base for n in self.names
+             if self.tol[n] != (1.0, 1.0)}
+        s = np.sqrt(sum(x**2 for x in d.values()))
+        return base + (-s if self.bad[q] == "low" else s), d
+
+    def sample(self, q, n, law="uniform", seed=1):
+        """n random units at the operating point of the worst corner, their drifts at the ends of
+        that corner. law: "uniform" between the limits, or "normal" with the limits at three
+        standard deviations, cut off there. Returns the n values."""
+        if law not in ("uniform", "normal"):
+            raise ValueError('law is "uniform" or "normal" (got %r)' % (law,))
+        r, rng = self.corner(q), np.random.default_rng(seed)
+        out = []
+        for _ in range(n):
+            t = rng.uniform(-1, 1, len(self.names))
+            if law == "normal":
+                t = rng.normal(0, 1/3, len(self.names))
+                while np.any(abs(t) > 1):
+                    t = np.where(abs(t) > 1, rng.normal(0, 1/3, len(t)), t)
+            out.append(self.look(r.at, dict(zip(self.names, t)), r.ends)[q])
+        return np.array(out)
+
+    def report(self, quantities=("pm", "gm", "zo", "slow", "fx")):
+        """Print one line for each quantity: nominal value, root-sum-square estimate, worst
+        corner with its operating point, and the parts that matter there, the one with the
+        largest effect first, each with the end at which it stands. Left out: parts that bring
+        less than a fiftieth of the way back when they return to their nominal value. A line
+        more says so if the converter is in another mode of conduction there, or if the gain
+        comes back above 0 dB behind the crossover at some of the corners."""
+        unit = dict(pm=("phase margin (deg)", 1, "%.1f"), gm=("gain margin (dB)", 1, "%.1f"),
+                    zo=("peak of |Zo| (mOhm)", 1e3, "%.1f"), slow=("least crossover (kHz)", 1e-3,
+                    "%.2f"), fx=("greatest crossover (kHz)", 1e-3, "%.2f"))
+        print("%-25s %8s %8s %8s  %s" % ("", "nominal", "RSS", "worst", "at"))
+        for q in quantities:
+            name, k, fmt = unit.get(q, (q, 1, "%.3g"))
+            r, (v, _) = self.corner(q), self.nominal(q)
+            s = self.rss(q)[0] if np.isfinite(r.value) else np.nan
+            print("%-25s %8s %8s %8s  %s" % ((name,) + tuple(fmt % (k*x) for x in (v, s, r.value))
+                  + (", ".join("%s %.4g" % x for x in self.at[r.at].items()),)))
+            if np.isfinite(r.value):
+                gain = {n: abs(x - r.value) for n, x in self.back(q).items()}
+                keep = [n for n in self.names if not gain[n] < 0.02*abs(v - r.value)]
+                keep.sort(key=lambda n: -gain[n])
+                print("%-25s %s" % ("", " ".join(n + "-+"[r.ends[n] > 0] for n in keep)))
+            modes = [x.get("ccm") for x in (self.look(r.at), r.others)]
+            if None not in modes and modes[0] != modes[1]:
+                print("%-25s in %s conduction there" % ("", "continuous" if modes[1]
+                                                        else "discontinuous"))
+        of, seen, lost = self.count()
+        print("%s of the %d corners computed%s" % ("all" if seen == of else seen, of,
+              ", %d of them without an operating point" % lost if lost else ""))
+        pm, n, k, ends = self.later()
+        if n:
+            print("at %d of them the gain comes back above 0 dB: %.1f deg there at the least, %s"
+                  % (n, pm, ", ".join("%s %.4g" % x for x in self.at[k].items())))
 
 
 def _show(mu, digits=4):
@@ -4642,14 +5983,22 @@ def _show(mu, digits=4):
 
 
 def _checks():
-    """Checks of the guards and limits: [(what, passed), ...]. The first 31, and 20 more that
-    come after the 66th, are cases for which an earlier version of this file returned a number
-    that looked right and was not. The four after the first 31 are the guards of the flyback
+    """Checks of the guards and limits: [(what, passed), ...]. The first 32, and 20 more that
+    come after the 67th, are inputs that look harmless and have no answer, or one that is easily
+    got wrong. The four after the first 32 are the guards of the flyback
     converter with two switches, the ten after them those of the input side and of a load of
     constant power (Chapter 25), the next seven those of buck and forward converters in
-    discontinuous conduction (Chapter 26), and then come 14 for the current signal and the bias
-    supplies of Chapter 27. The last nine belong to the TL431 and the optocoupler of
-    Chapter 28."""
+    discontinuous conduction (Chapter 26), and then come 14 for the current transformer of
+    Chapter 27 and the bias supplies of Chapter 28. Nine belong to the TL431 and the optocoupler
+    of Chapter 29, twelve to the search for the worst case of Chapter 30, and fourteen to values
+    at the edge:
+    parasitics that are nearly nothing, resistances that take all the voltage, very light loads
+    and very low outputs, and two outputs that are taken for one. Fourteen are for a second
+    filter stage behind the converters of Chapters 18 to 24, two for the amplifier of the real
+    controller of Chapter 31, and fifteen for loops that cross 0 dB several times, the
+    duty limit of a buck converter, constant power behind several phases and a worst corner that
+    one climb does not find. The last twenty-two are for the shunts, amplifiers and current
+    transformers of Chapter 27."""
     out, s1, s100 = [], np.array([2j*np.pi]), np.array([200j*np.pi])
     dB = lambda x: 20*np.log10(abs(x))
 
@@ -4718,6 +6067,12 @@ def _checks():
                    False, None)[0]
     near("an event between two test points is found", t,
          (np.pi/8 - np.arccos(0.99))/w, 1e-13)
+    # a current that starts at zero, but for rounding, and is back at zero within one step
+    a = np.pi/18
+    fake.g = np.array([[1.0, 0.0, -np.cos(a) - 2e-10]])
+    t = c._advance(fake, np.array([np.cos(a), -np.sin(a), 1.0]), 0.0, 4.95e-6, False, None)[0]
+    near("a device that conducts for less than one step of that search is followed to its end",
+         t, 2*a/w, 1e-14)
     refuses("a direct path in the compensator is refused where the output steps",
             lambda: Exact(Boost(**bo), ([1.7, 810.0], [1.0, 0.0])), "direct path")
     refuses("lists of capacitors and ESRs must fit",
@@ -4818,8 +6173,11 @@ def _checks():
             lambda: InputFilter(10e-6, 100e-6, Cd=47e-6), "Rd")
     refuses("a filter in front of interleaved phases is refused",
             lambda: Exact(Buck(phases=2, **ex), src=flt[0]), "one phase")
-    refuses("and so is a feedback point other than the load",
-            lambda: Exact(b, comp, "first", src=flt[0]), "load voltage")
+    b2, tiny = Buck(Lf=1e-6, RLf=3e-3, Cf=[100e-6, 220e-6], Rcf=[5e-3, 0.1], **ex), \
+        InputFilter(1e-12, 1e-9, Rc=0.2)
+    near("and so does one ahead of two filter stages with the feedback from the first",
+         Exact(b2, comp, "first", src=tiny).Tv(s100)/Exact(b2, comp, "first").Tv(s100), 1.0,
+         1e-4)
     refuses("a share of constant power lies between 0 and 1", lambda: Exact(b, cpl=1.5), "cpl")
     near("a load of constant power: the phase margin is read on the right branch",
          crossover(Exact(b, comp, cpl=1.0)), (5207.1, 69.171), (0.1, 1e-3))
@@ -4840,9 +6198,11 @@ def _checks():
             lambda: pocket(Forward(**dict(fw, Vg=36.0, R=100.0)), s1), "blanking")
     refuses("a diode with interleaved phases is refused", lambda: Buck(phases=2, **dio),
             "one phase")
-    refuses("a diode and a feedback point other than the load",
-            lambda: Exact(Buck(**dio), comp, "first"), "load voltage")
-    # Chapter 27: a current transformer, sensing on the secondary side, the bias supplies
+    x = dict(dio, Lf=1e-6, RLf=3e-3, Cf=[100e-6, 220e-6], Rcf=[5e-3, 0.1])
+    near("a diode that never stops conducting changes none of the three feedback points",
+         [Exact(Buck(**x), comp, y).gain_margin()[0] for y in ("load", "first", ("split", 33e-5))],
+         [Exact(b2, comp, y).gain_margin()[0] for y in ("load", "first", ("split", 33e-5))], 1e-3)
+    # Chapters 27 and 28: a current transformer, sensing on the secondary side, the bias supplies
     ctr = lambda L, **k: CurrentTransformer(N=100, L=L, VF=0.6, **k)
     f = Forward(ct=ctr(2e-3), **fw)
     z = 1.0 - (f.Sn + f.Sf)*np.exp(-(f.ton - f.td)/f.ct.tau(f.Ri))/(f.Sn + f.Sm + f.Se - f.Sd)
@@ -4892,8 +6252,10 @@ def _checks():
                 tb=100e-9, Dmax=0.6, n2=0.575, C2=10e-6, Rc2=5e-3, R2=115.0, Rsec2=0.3,
                 VF2=0.5, rF2=0.2, Llk1=0.1e-6, Llk2=0.14e-6)
     e = Exact(f)
-    near("a flyback converter with two outputs: both as one at low frequency",
-         (abs(pocket(f, s100)[0][0]/e.Gvc(s100)[0]), f.V2/e.V2), (1.0, 1.0), 0.02)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")          # (what happens above comes last of all)
+        near("a flyback converter with two outputs: both as one at low frequency",
+             (abs(pocket(f, s100)[0][0]/e.Gvc(s100)[0]), f.V2/e.V2), (1.0, 1.0), 0.02)
     # the trip has to be the comparator's first crossing
     near("the example trips where the duty cycle says", Exact(Buck(**ex)).trips[0], 5/11*20e-6,
          1e-15)
@@ -4941,7 +6303,7 @@ def _checks():
     x[c.net.st.index("i1")], x[c.net.st.index("vC")] = 2.6e-8, 5.0
     out.append(("what rounding leaves of a current is not taken for a current",
                 c.settle((0, 0, 0, 0), x)[0] == (0, 0, 0, 0)))
-    # Chapter 28: the TL431 and the optocoupler
+    # Chapter 29: the TL431 and the optocoupler
     h = Forward(**fw)
     refuses("TL431: a pin that would have to be above its supply",
             lambda: TL431(h, 100.0, 22e-9, kd=6.0), "above its supply")
@@ -4975,6 +6337,289 @@ def _checks():
     near("TL431: the LED on the first of two capacitors is split feedback",
          Exact(h2, t.comp, sense=t.sense).Tv(s)/(a*(G.Gvc(s, at="first") + G.Gvc(s)*t.wz/s)),
          1.0, 1e-6)
+    # Chapter 30: parts of the compensator, and the worst case of the first converter
+    R1, R2, C1, C2 = 10e3, 42.8e3, 8.18e-9, 191e-12
+    s = 2j*np.pi*np.array([50.0, 3e3, 4e4])
+    val = lambda c: np.polyval(c[0], s)/np.polyval(c[1], s)
+    near("parts2 with R1: the integrator, zero and pole of Chapter 10",
+         val(parts2(R2, C1, C2, R1=R1)),
+         val(type2(1/(R1*(C1 + C2)), 1/(R2*C1), (C1 + C2)/(R2*C1*C2))), 1e-9)
+    near("parts2 with gm: R1 = 1/(beta gm)", val(parts2(R2, C1, C2, gm=1e-3, beta=0.1)),
+         val(parts2(R2, C1, C2, R1=1e4)), 1e-9)
+    refuses("parts2 with neither R1 nor gm", lambda: parts2(R2, C1, C2), "give R1")
+    five = {n: SPREADS[n] for n in ("C", "Rc", "L", "Ri", "Se")}
+    val0 = dict(Vo=5.0, L=37.5e-6, C=400e-6, Rc=20e-3, Fs=50e3, Ri=0.33, Se=26.4e3)
+    bk = lambda **v: (Buck(**v), comp)
+    refuses("spread of a part that has no nominal value",
+            lambda: Worst(bk, val0, dict(five, Lm=(0.8, 1.2))), "nominal")
+    refuses("spread in percent in place of factors", lambda: Worst(bk, val0, dict(C=(-20, 20))),
+            "factors")
+    w = Worst(bk, val0, five, [dict(Vg=9.0, R=10.0), dict(Vg=14.0, R=1.0)],
+              more=dict(Qp=(lambda c, e: c.Qp, "high"),
+                        hill=(lambda c, e: -(c.L/37.5e-6 - 0.9)**2, "high")))
+    r, q = w.corner("gm"), w.corner("Qp")
+    every = [w.look(k, dict(zip(w.names, x))) for k in range(2)
+             for x in itertools.product((-1, 1), repeat=5)]
+    near("worst corner: gain margin and phase margin, against all 64 corners",
+         (r.value, w.corner("pm").value), (min(x["gm"] for x in every),
+                                           min(x["pm"] for x in every)), 1e-12)
+    out.append(("an unstable corner: negative gain margin, no limit for Zo",
+                -3 < r.value < 0 and w.corner("zo").value == np.inf and r.ends["L"] == -1))
+    rho = [Exact(Buck(**r.values), (10**((r.value + x)/20)*np.array(comp[0]), comp[1])).radius()
+           for x in (-0.1, 0.1)]
+    out.append(("that margin is the change in gain that makes it stable", rho[0] < 1 < rho[1]))
+    Q0, x = Buck(**dict(val0, Vg=9.0, R=10.0)).Qp, 0.8*0.8*0.9/(1.03*1.02)
+    near("Qp at the corner: Qp/[1 - (1 - r)(1 + pi Qp (D - 1/2))]", q.value,
+         Q0/(1 - (1 - x)*(1 + np.pi*Q0*(5/9 - 0.5))), 1e-9)
+    (v, d), base = w.rss("pm"), w.look(w.corner("pm").at, {}, w.corner("pm").ends)["pm"]
+    out.append(("root-sum-square: between the corner and the nominal value",
+                w.corner("pm").value < v < w.nominal("pm")[0]
+                and abs(base - v - np.sqrt(sum(y*y for y in d.values()))) < 1e-9))
+    u = w.sample("pm", 20, "normal", seed=3)
+    out.append(("random units: repeatable, none beyond the corner",
+                np.array_equal(u, w.sample("pm", 20, "normal", seed=3))
+                and u.min() >= w.corner("pm").value))
+    out.append(("a part that is worst inside its range", list(w.inside("hill")) == ["L"]
+                and w.inside("gm") == {} and w.back("Qp")["C"] == q.value))
+    # parasitics that are nearly nothing, resistances that take all the voltage, very light
+    # loads and very low outputs, and two outputs that are taken for one
+    s = 2j*np.pi*np.array([60.0, 2e3, 2e4])
+    gfw = [Exact(Forward(sr=True, tsr=20e-9, **dict(fw, Llk=x))).Gvc(s) for x in (1e-9, 0.0)]
+    near("transistors as rectifiers: 1 nH of leakage inductance is next to none",
+         gfw[0]/gfw[1], 1.0, 2e-3)
+    br = dict(ct, Rpri=0.08, Se=46e3, td=50e-9)
+    near("bridge: a winding of 10 uOhm is next to one of 0.1 mOhm",
+         Exact(FullBridge(**dict(br, Rw=1e-5))).D, Exact(FullBridge(**dict(br, Rw=1e-4))).D, 1e-6)
+    light = Flyback(R=28.0, Se=50e3, **dict(exf, Llk=0.1e-9))
+    near("flyback, discontinuous, 0.1 nH of leakage inductance: hand model and exact one",
+         pocket(light, s)[0]/Exact(light).Gvc(s), 1.0, 0.02)
+    refuses("flyback: a clamp resistor that takes all the energy",
+            lambda: Flyback(R=28.0, **dict(exf, Rcl=1e-4)), "clamp resistor")
+    refuses("flyback: resistances that use up the input voltage",
+            lambda: Flyback(R=7.0, **dict(exf, Rpri=5.0)), "no operating point")
+    light = Flyback(R=700.0, Se=0.2e6, **exf)
+    near("flyback at a hundredth of its load, where the clamp conducts before the rectifier",
+         pocket(light, s[:2])[0]/Exact(light).Gvc(s[:2]), 1.0, 0.03)
+    e = Exact(PushPull(Se=5e6, td=50e-9, **dict(ct, L=68e-9)))
+    x, m = np.append(e.orbit["x"], 0.0), e.m
+    for k in range(50):
+        x[m] = 0.0
+        x, key, gates = e.run(x, e.orbit["key"], e.orbit["gates"], Vc=e.Vc)
+    near("push-pull with a hundredth of its inductance: the exact model finds its operating point",
+         x[m]/e.T, 0.0, 1e-6)
+    up = dict(Vg=20.0, Vo=12.0, n=2.0, L=26e-6, C=20e-6, Rc=30e-3, R=20.0, Fs=200e3, Ri=0.04,
+              Se=20e3, Lm=22e-6, Llk=80e-9, Rpri=13e-3, Rw=4e-3, Rsec=3e-3, RL=8e-3, VF=0.5,
+              rF=8e-3, td=50e-9, tb=100e-9)      # the duty cycles are those of the simulation
+    near("push-pull and current doubler with diodes, a tenth of their load: the exact model "
+         "finds its operating point",
+         [Exact(PushPull(**x)).D for x in (up, dict(up, n=4.0, L=52e-6, doubler=True))],
+         (0.2235208, 0.1628342), 1e-6)
+    low = dict(fw, Vo=0.1, n=0.1, L=0.1e-6, Llk=1e-9, Se=0.0)
+    i = Forward(**low).Iocrit
+    near("forward converter: the load at which the current just stops, for an output far below "
+         "the drop of its diodes", Forward(**dict(low, R=0.1/i)).dIL/(2*i), 1.0, 1e-9)
+    c = Forward(**dict(fw, L=50e-9, Llk=0.0, Se=0.0, td=0.0, tb=0.0))
+    near("forward converter with a hundredth of its inductance: hand model and exact one",
+         c.D, Exact(c).D, 1e-3)
+    refuses("current doubler: resistances that use up the input voltage",
+            lambda: PushPull(td=50e-9, **dict(dbl, Rsec=2.14)), "no operating point")
+    refuses("flyback: an output capacitor with more resistance than the load",
+            lambda: Flyback(R=6.0, **dict(exf, Rc=15.0)), "output capacitor")
+    refuses("flybuck: a lower switch with more resistance than the outputs allow",
+            lambda: Flybuck(**dict(hk, Rlo=271.0)), "no operating point")
+    with warnings.catch_warnings(record=True) as told:
+        warnings.simplefilter("always")
+        for C2, R2 in ((330e-6, 6.0), (330e-6, 60.0), (33e-6, 6.0)):
+            pocket(Flyback(R=6.0, n2=2/3, C2=C2, R2=R2, **exf), s)
+    out.append(("two outputs taken for one are flagged, with the direction in which that is wrong",
+                [x in str(w.message) for x, w in zip(("part: use", "higher than", "lower than"),
+                                                     told)] == [True]*3))
+    # Chapters 16 and 24: a second filter stage behind the other converters
+    st = dict(Lf=0.3e-6, RLf=2e-3, Cf=[50e-6, 100e-6], Rcf=[3e-3, 0.1])
+    fa = dict(exf, R=6.0, Lm=60e-6, Llk=0.6e-6, C=220e-6, Rc=10e-3, Ri=0.25, Se=48e3, Rpri=0.08,
+              Rsec=0.02)
+    bb = dict(bo, Vo=28.0, R=18.7, C=150e-6, Rc=15e-3, L=56e-6, Ri=0.2, Se=70e3)
+    acl = dict(Vg=22.0, Vo=5.0, n=0.5, L=6.8e-6, C=470e-6, Rc=8e-3, R=0.5, Fs=200e3, Ri=0.14,
+               Lm=250e-6, Ccl=100e-9, Cd=1e-6, Rd=39.0, Se=47e3, Llk=60e-9, Rpri=0.05, Rw=0.02,
+               Rcl=0.1, Rsec=3e-3, RL=5e-3, VF=0.5, rF=0.01, td=50e-9, tb=150e-9, tdz=30e-9)
+    s = 2j*np.pi*np.array([300.0, 5e3, 40e3])
+    for name, c in (("active clamp", ActiveClamp(**acl, **st)),
+                    ("push-pull", PushPull(td=50e-9, Se=46e3, **ct, **st)),
+                    ("boost", Boost(**bo, **st)), ("buck-boost", BuckBoost(**bb, **st)),
+                    ("flyback, continuous", Flyback(**fa, **st)),
+                    ("flyback, discontinuous", Flyback(R=6.0, **exf, **st))):
+        e = Exact(c)
+        near("second stage, %s: hand model and exact one at both capacitors" % name,
+             [r for at in ("first", "load") for r in (pocket(c, s, at)[0]/e.Gvc(s, at),
+                                                      pocket(c, s, at)[2]/e.Zo(s, at=at))], 1.0,
+             0.04)
+    f, cfl, tau, k = Flyback(**fa, **st), type2(2790.0, 1237.0, 130e3), 60e-6, 1.1
+    e, G = Exact(f, cfl, ("split", tau, k)), Exact(f)
+    near("split feedback of a flyback converter: the two paths added up", e.Tv(s),
+         A_of_s(cfl, s)*(G.Gvc(s) + s*tau*G.Gvc(s, "first"))/(k*(1.0 + s*tau/k)), 1e-7)
+    near("the load gets less than the first capacitor by the drop of the second inductor",
+         (e.mean("v1"), e.mean("out")), (12.0, 12.0/(1.0 + 2e-3/6.0)), 1e-6)
+    h2 = Forward(**fw, **st)
+    near("forward converter: both of its exact models, split feedback",
+         h2.exact(cfw, sense=("split", tau, k)).gain_margin()[0],
+         Exact(h2, cfw, ("split", tau, k)).gain_margin()[0], 0.02)
+    near("ripple from the state equations and from the netlist", Exact(b2).output_ripple(),
+         b2.netlist().output_ripple(), 1e-6)
+    c, w = Boost(**bo, **st), 2j*np.pi*200e3     # twice the fundamental of the chopped current
+    near("ripple at the load of a boost converter by hand",
+         4.0/np.pi*c.IL*np.sin(np.pi*c.D)*abs(c.Znet(w)[1])/Exact(c).output_ripple()[1], 1.0, 0.05)
+    t = TL431.design(h2, 9e3, 4670.0, CTR=1.5)
+    near("TL431: designed for the LED on the first of two capacitors",
+         crossover(Exact(h2, t.comp, t.sense))[0], 9e3, 50.0)
+    refuses("a second stage behind one of two outputs is refused", lambda: Flyback(
+        n2=2/3, C2=1e-4, R2=6.0, **fa, **st), "one output")
+    refuses("a feedback point has to be one of the three", lambda: Exact(f, cfl, "out"), "split")
+    # the amplifier of the real controller of Chapter 31
+    near("parts2 with R1 and gm: R1 + 1/(beta gm) in the place of R1",
+         val(parts2(R2, C1, C2, R1=2e4, gm=1e-3, beta=0.1)), val(parts2(R2, C1, C2, R1=3e4)), 1e-9)
+    near("parts2 with kd: the gain divided",
+         2.06*val(parts2(R2, C1, C2, gm=1e-3, beta=0.1, kd=2.06)),
+         val(parts2(R2, C1, C2, gm=1e-3, beta=0.1)), 1e-9)
+    # a second stage inside the loop: the gain comes back above 0 dB at its resonance
+    ex2 = dict(Vg=11.0, Vo=5.0, L=37.5e-6, C=400e-6, Rc=20e-3, R=1.0, Fs=50e3, Ri=0.33, Se=26.4e3)
+    amp = dict(R2=42.77e3, C1=8.183e-9, C2=191.4e-12)
+    e = Exact(Buck(Lf=8e-6, RLf=5e-4, Cf=[100e-6, 220e-6], Rcf=[5e-4, 0.1], **ex2),
+              parts2(R1=20e3, **amp))
+    c, m = crossover(e, every=True), margins(e)
+    out.append(("three crossings are found, and the last one counts", [x[2] for x in c]
+                == ["down", "up", "down"] and m[0] == c[0][0] and m[1] == c[2][1] < 16 < c[0][1]))
+    with warnings.catch_warnings(record=True) as told:
+        warnings.simplefilter("always")
+        crossover(e)
+        out.append(("crossover says that another crossing is closer", len(told) == 1
+                    and "margins()" in str(told[0].message)))
+    near("the peak of Zo between two points of the grid", _peak(e, m[0]),
+         abs(e.Zo(2j*np.pi*np.geomspace(4e3, 4.8e3, 4000))).max(), 2e-3*_peak(e, m[0]))
+    e = Exact(Buck(**ex2), parts2(R1=2.2e3, **amp))
+    out.append(("an unstable loop has no margins", np.isfinite(margins(e)[0])
+                and bool(np.all(np.isnan(margins(e)[1:])))))
+    # the duty limit of a buck converter
+    c0 = parts2(R1=1e4, **amp)
+    for what, fn in (("Exact", lambda b: Exact(b, c0)), ("pocket", lambda b: pocket(b, s1)),
+                     ("netlist", lambda b: b.netlist(c0))):
+        refuses("%s: a buck converter beyond its duty limit" % what,
+                lambda: fn(Buck(Dmax=0.45, **ex2)), "duty limit")
+    near("Dmax limits the command, the switch conducts td longer",
+         Exact(Buck(Dmax=0.44, td=0.5e-6, **ex2), c0).D, 5/11, 1e-12)
+    # a load of constant power in closed form: one phase against its netlist, then three phases
+    b = Buck(Lf=1e-6, RLf=3e-3, Cf=[100e-6, 220e-6], Rcf=[5e-3, 0.1], **ex2)
+    mine = [object.__new__(Exact) for _ in range(2)]
+    mine[0].__init__(b, c0, "first", cpl=0.8)
+    mine[1].__init__(b, None, cpl=0.8)
+    mine[0]._open, e = mine[1], Exact(b, c0, "first", cpl=0.8)
+    s3 = 2j*np.pi*np.array([50.0, 3e3, 2e4, 6e4])
+    four = ("Gvc", "Gvg", "Zo", "Tv")
+    near("constant power: closed form and netlist",
+         [getattr(mine[0], q)(s3)/getattr(e, q)(s3) for q in four], 1.0, 2e-5)
+    b3 = Buck(phases=3, **dict(ex2, L=3*37.5e-6, Ri=3*0.33, Se=26.4e3))
+    near("three phases and constant power: at low frequency like one phase with L/3 and Ri/3",
+         Exact(b3, c0, cpl=1.0).Zo(s100)/Exact(Buck(**ex2), c0, cpl=1.0).Zo(s100), 1.0, 0.03)
+    # a loop that needs its gain: the margin is the limit upward
+    e = Exact(b3, c0, cpl=1.0)
+    k = e.gain_margin()[0]
+    rho = [Exact(b3, (x*k*np.array(c0[0]), c0[1]), cpl=1.0).radius() for x in (0.99, 1.01, 1e-3)]
+    out.append(("constant power: too much gain is a limit, and too little", rho[0] < 1 < rho[1]
+                and rho[2] > 1 and k > 1))
+    refuses("a divider with a gain above one", lambda: parts2(R2, C1, C2, gm=1e-3, beta=2.0),
+            "divider")
+    # the audit's case for the search: one climb ends at a corner that only looks like the worst
+    def bk2(R1, Cfa, Cd, **v):
+        return (Buck(Lf=v.pop("L2"), RLf=3e-3, Cf=[Cfa, Cd], Rcf=[5e-3, 0.1], **v),
+                parts2(R1=R1, **amp), dict(sense=("split", 330e-6, 1.0 + 1e3/R1)))
+    six = {n: SPREADS[k] for n, k in dict(C="C", Rc="Rc", L="L", L2="L", Cfa="C", Cd="C").items()}
+    w = [Worst(bk2, dict(ex2, R1=18e3, L2=1e-6, Cfa=100e-6, Cd=220e-6), six) for _ in range(2)]
+    w[1].FEW = 0                                 # let it search, although it could count
+    r = [x.corner("gm") for x in w]
+    out.append(("few parts: every corner is computed", r[0].all and w[0].count() == (64, 64, 0)))
+    out.append(("one climb is not enough here", w[1]._signs("gm", 0)[0] > r[0].value + 0.2))
+    near("but the search finds the worst of all 64 corners", r[1].value, r[0].value, 1e-9)
+    # Chapter 27: a shunt and what it brings along
+    pol = dict(Vo=3.3, L=1.2e-6, C=400e-6, Rc=1e-3, R=0.22, Fs=500e3, Ri=0.05, td=40e-9)
+    cp, s3 = type2(3.92e5, 6.28e4, 1.571e6), 2j*np.pi*np.array([500.0, 5e3, 5e4, 2e5])
+    mine = lambda V, Ls=0.0, RC=0.0, fa=None, Rs=1e-3, place="inductor", ke=1.0, **k: Buck(
+        Vg=V, shunt=Shunt(Rs, Ls, RC, fa, place, ke), **dict(pol, **k))
+    b0, m0 = Buck(Vg=36.0, **pol), margins(Exact(Buck(Vg=36.0, **pol), cp))
+    near("a shunt whose filter matches it changes nothing",
+         margins(Exact(mine(36.0, Ls=0.5e-9, RC=5e-7), cp)), m0, 1e-6*np.array([m0[0], 1, 1]))
+    c = mine(36.0, Ls=0.5e-9)
+    near("an inductance without a filter is an offset", (Exact(c).Vc - b0.Vc, c.Qp - b0.Qp),
+         (0.5e-6*b0.Sn, 0.0), 1e-4)
+    c = mine(36.0, Ls=0.35e-9, RC=5e-7, fa=8e6)
+    near("closed form and netlist with a network behind the current",
+         [getattr(Exact(c), q)(s3)/getattr(c.netlist(), q)(s3) for q in ("Gvc", "Gvg", "Zo")], 1.0,
+         1e-5)
+    hand = []
+    for k, tau in ((0.7, 5e-7), (1.3, 1e-6), (0.7, 3e-6), (0.0, 1.0/(2e6*np.pi*2.0)), (0.7, 8e-4)):
+        c = mine(22.0, Ls=k*tau*1e-3, RC=tau, Se=0.25e6)
+        hand += list(pocket(c, s3)[0]/Exact(c).Gvc(s3)) + [c.Vc/Exact(c).Vc]
+        hand.append(mine(22.0, Ls=k*tau*1e-3, RC=tau, Se=c.ramp()).Qp)
+    near("the hand model follows a network of any speed", hand, 1.0, 0.02)
+    lam = Exact(mine(36.0, RC=1.0/(2e6*np.pi))).multipliers()
+    out.append(("an amplifier of twice the clock frequency brings this loop to its limit",
+                -1.02 < min(lam.real) < -0.97))
+    c = mine(22.0, place="low", ke=0.7)
+    near("a held valley and a ramp: the multiplier by hand", min(Exact(c).multipliers().real),
+         1.0 - 1.0/c.mcDp, 0.01)
+    near("and with the true slope it is the inductor's current",
+         margins(Exact(mine(36.0, place="low"), cp)), m0, 1e-4*np.array([m0[0], 1, 1]))
+    with warnings.catch_warnings(record=True) as told:
+        warnings.simplefilter("always")
+        mine(22.0, place="low", fa=0.3e6)
+        out.append(("an amplifier that is too slow for the valley says so", len(told) == 1
+                    and "off-time" in str(told[0].message)))
+    fs = lambda **k: Forward(**dict(fw, tb=0.0, **k))
+    c = fs(shunt=Shunt(0.01, Ls=2e-9, RC=1e-7))
+    refuses("a spike that trips the comparator asks for blanking", lambda: Exact(c),
+            "at least 129 ns")
+    near("with as much of it the loop is as before", margins(Exact(Forward(**dict(
+        fw, tb=1.3e-7, shunt=c.shunt)), cfw))[1:], margins(Exact(Forward(**fw), cfw))[1:], 0.15)
+    c = fs(shunt=Shunt(0.01, fa=0.4e6))
+    near("a slow amplifier in the lead of a switch, by hand",
+         pocket(c, s3[:3])[0]/Exact(c).Gvc(s3[:3]), 1.0, 0.02)
+    r4 = dict(Vg=5.0, Vo=0.8, L=0.33e-6, C=1500e-6, Rc=1e-3, R=0.02, Fs=500e3, Ri=0.05, Se=0.15e6,
+              td=30e-9)
+    c = Buck(phases=4, shunt=Shunt(1e-3, Ls=0.5e-9, RC=4e-7, fa=4e6, place="inductor"), **r4)
+    near("four phases, each with its shunt", pocket(c, s3)[0]/Exact(c).Gvc(s3), 1.0, 0.01)
+    for what, fn, word in (
+            ("a current transformer and a shunt", lambda: fs(
+                shunt=Shunt(0.01), ct=CurrentTransformer(N=100, L=2e-3)), "beside it"),
+            ("the lower switch of several phases", lambda: Buck(phases=2, shunt=Shunt(
+                1e-3, place="low"), **r4), "one phase"),
+            ("a flyback converter has no such inductor", lambda: Flyback(R=6.0, shunt=Shunt(
+                0.01, place="inductor"), **exf), 'place="switch"'),
+            ("nothing resets the core", lambda: CurrentTransformer(N=100, L=2e-3, Vz=None),
+             "nothing resets")):
+        refuses(what, fn, word)
+    for what, k in (("a resistor", dict(Rr=1e3)), ("a supply", dict(Rr=1e4, Vr=12.0)),
+                    ("its own capacitance", dict(Cw=30e-12, Rr=47e3))):
+        with warnings.catch_warnings(record=True) as told:
+            warnings.simplefilter("always")
+            c = Forward(**dict(fw, Se=29e3, ct=CurrentTransformer(N=100, L=2e-3, VF=0.6, Vz=None,
+                                                                  **k)))
+        e = Exact(c)
+        near("a core that %s resets: where it is at the clock" % what, 1e3*c.Ict0,
+             10.0*e.orbit["x"][e.net.st.index("ict")], 0.01)
+    late = len(told) == 1 and c.tback > c.Ts - c.ton and "not back in time" in str(told[0].message)
+    pp = dict(Vg=22.0, Vo=5.0, n=0.375, L=6.8e-6, C=470e-6, Rc=8e-3, R=0.5, Fs=200e3, Ri=0.2,
+              Lm=250e-6, Llk=30e-9, Rpri=0.05, RL=5e-3, VF=0.5, rF=0.01, td=50e-9, Se=46e3)
+    with warnings.catch_warnings(record=True) as told:
+        warnings.simplefilter("always")
+        c = [PushPull(ct=CurrentTransformer(N=100, L=2e-3, VF=0.6, Vz=None, Rr=x, Vr=y), **pp)
+             for x, y in ((1e4, 0.0), (2e4, 12.0))]
+    e = [Exact(x) for x in c]
+    out.append(("a core that is not back in time, or driven the wrong way, says so", late and
+                len(told) == 1 and "needs a clamp" in str(told[0].message) and
+                abs(e[0].Vc/c[0].Vc - 1.0) < 2e-3 < 0.02 < e[1].Vc/c[1].Vc - 1.0))
+    c = [Forward(**dict(fw, Se=29e3, ct=CurrentTransformer(N=100, L=2e-3, VF=0.6, **k))) for k in (
+        dict(Vz=5.0), dict(Vz=5.0, Cw=30e-12, Rr=47e3), dict(Vz=None, Cw=5e-12, Rr=1e4))]
+    gm = [20*np.log10(Exact(x, cfw).gain_margin()[0]) for x in c]
+    near("a clamp low enough to stop the swing of the winding", gm[1], gm[0], 0.25)
+    near("a resistor that just damps the swing", gm[2], gm[0], 0.02)
     return out
 
 
@@ -5157,8 +6802,16 @@ if __name__ == "__main__":
     e = Exact(fw, type2(wI=14800.0, wz=4670.0, wpc=266e3))
     print("forward, 1 A (boundary %.2f A): D %.4f (by hand %.4f), Kdc %.2f (exact %.2f)"
           % (fw.Iocrit, e.D, fw.D, fw.Kdc, abs(e.Gvc(s)[0])))
-    # Chapter 27: the forward converter with its controller on the secondary side, and the
-    # flybuck converter that supplies this controller
+    # Chapter 27: a point-of-load converter with a shunt in line and three states of its parts,
+    # and a current transformer
+    pol = dict(Vg=36.0, Vo=3.3, L=1.2e-6, C=400e-6, Rc=1e-3, R=0.22, Fs=500e3, Ri=0.05, td=40e-9)
+    for name, k in (("0.5 nH without a filter", dict(Ls=0.5e-9)),
+                    ("the same behind 500 ns", dict(Ls=0.5e-9, RC=5e-7)),
+                    ("0.35 nH behind 500 ns", dict(Ls=0.35e-9, RC=5e-7))):
+        b = Buck(shunt=Shunt(1e-3, place="inductor", **k), **pol)
+        print("shunt in line, %s: Qp %.2f, gain margin %.2f dB, reads %+.2f A" % (
+            name, b.Qp, margins(Exact(b, type2(3.92e5, 6.28e4, 1.571e6)))[2],
+            (b.Vc - Buck(**pol).Vc)/b.Ri))
     fw = Forward(Vg=22.0, Vo=5.0, n=0.7, L=6.8e-6, C=470e-6, Rc=8e-3, R=0.5, Fs=200e3, Ri=0.1,
                  Se=29e3, Lm=250e-6, Llk=100e-9, Rpri=0.08, Rsec=5e-3, RL=5e-3, VF=0.5,
                  rF=0.01, td=100e-9, tb=150e-9, Dmax=0.48,
@@ -5166,6 +6819,7 @@ if __name__ == "__main__":
     e = Exact(fw, type2(wI=14800.0, wz=4670.0, wpc=266e3))
     print("forward, current transformer: droop %.1f kV/s, ramp for Qp = 1 %.1f kV/s, gain "
           "margin %.2f dB" % (fw.Sd/1e3, fw.ramp()/1e3, dB(e.gain_margin()[0])))
+    # Chapter 28: the flybuck converter that supplies a controller on the secondary side
     fb = Flybuck(Vg=22.0, Vo=10.0, n=1.2, Lm=150e-6, C=10e-6, Rc=5e-3, R=200.0, C2=10e-6,
                  Rc2=5e-3, R2=109.0, Fs=400e3, Ri=2.0, Se=80e3, Llk=2.5e-6, Rpri=0.3, Rsec=0.4,
                  Ron=0.1, Rlo=0.1, VF=0.5, rF=0.2, td=50e-9, tb=100e-9, Dmax=0.6)
@@ -5177,7 +6831,7 @@ if __name__ == "__main__":
     print("flybuck: crossover %.2f kHz, %.1f deg, %.2f dB (rule: %.2f dB; of a buck: %.2f dB)"
           % (fx/1e3, pmar, dB(gm), dB(fb.Fs/(2*fx*kap*fb.Qp*fb.pulse)),
              dB(fb.Fs/(2*fx*kap*fb.Qp))))
-    # Chapter 28: the forward converter of Chapter 18 with its controller on the primary side,
+    # Chapter 29: the forward converter of Chapter 18 with its controller on the primary side,
     # at both ends of the spread of its optocoupler
     for CTR, R in ((0.5, 0.5), (1.5, 2.0)):
         fw = Forward(Vg=22.0, Vo=5.0, n=0.7, L=6.8e-6, C=940e-6, Rc=4e-3, R=R, Fs=200e3, Ri=0.1,
@@ -5188,6 +6842,22 @@ if __name__ == "__main__":
         print("TL431 and optocoupler, ratio %.1f, %.1f A: LED %.2f mA, crossover %.2f kHz, "
               "%.1f deg, %.2f dB" % ((CTR, 5.0/R, 1e3*t.IF, crossover(e)[0]/1e3, crossover(e)[1],
                                      dB(e.gain_margin()[0]))))
+    # Chapter 30: the converter of the first lines over the spread of its parts, 9 V, 0.5 A
+    p = dict(zip(("R1", "R2", "C1", "C2"), (10e3, 42.8e3, 8.18e-9, 191e-12)))
+    w = Worst(lambda R1, R2, C1, C2, **v: (Buck(**v), parts2(R2, C1, C2, R1=R1)),
+              dict(p, Vg=9.0, Vo=5.0, L=37.5e-6, C=400e-6, Rc=20e-3, R=10.0, Fs=50e3, Ri=0.33,
+                   Se=26.4e3), {n: SPREADS[n] for n in ("C", "Rc", "L", "Ri", "Se") + tuple(p)})
+    for q, what, unit, n in (("gm", "gain", "dB", 1), ("pm", "phase", "deg", 0)):
+        print("worst case at 9 V: %s margin %.*f %s nominal, %.*f by root-sum-square, %.*f at the "
+              "corner" % (what, n, w.nominal(q)[0], unit, n, w.rss(q)[0], n, w.corner(q).value))
+    # Chapter 31: the forward converter with real parts, at typical values of their data sheets
+    fw = Forward(Vg=22.0, Vo=4.992, n=5/7, L=6.8e-6, C=990e-6, Rc=5e-3/3, R=0.5, Fs=200e3, Ri=0.1,
+                 Se=34e3, Lm=390e-6, Llk=30e-9, Rpri=0.052, Rsec=0.011, RL=5.5e-3, rF=5.6e-3,
+                 td=96e-9, tb=102e-9, Dmax=0.48, sr=True, tsr=60e-9, Vsd=2.1, rsd=0.013,
+                 ct=CurrentTransformer(N=100, L=2e-3, VF=0.8, rF=6.2, sync=True))
+    e = Exact(fw, parts2(40.2e3, 10e-9, 38e-12, gm=1.8e-3, beta=1.4/11.4, kd=2.06))
+    print("forward with real parts: D %.4f, crossover %.2f kHz, %.1f deg, %.2f dB" % (
+        e.D, crossover(e)[0]/1e3, crossover(e)[1], dB(e.gain_margin()[0])))
     done = _checks()
     failed = [what for what, ok in done if not ok]
     print("checks of guards and limits: %d of %d passed%s" % (

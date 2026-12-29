@@ -1,0 +1,23 @@
+Chip,Quantity,Data sheet,"Renesas SIMPLIS model, nominal (STAT=0)",Difference,Where in the model,Remark
+ISL73847SEH,Reference voltage,0.600 V (0.596 to 0.604),0.6 V,none,EASS: E7,
+ISL73847SEH,Transconductance of the error amplifier,3.57 mS typical,"3.57 mS; output resistance 2.8 MOhm, 3.8 fF",none,"EASS: G1, R2, C1",The data sheet gives no output resistance that the app uses.
+ISL73847SEH,Range of COMP,0.4 V to 4.1 V,clamps at 0.4 V and 4.1 V,none,"EASS: E1 with R1, R6",
+ISL73847SEH,Gain from the sense pins to the comparator,8 (7.5 to 8.5),0.39 mS into 20 kOhm = 7.8,"-2.5 %, inside the limits","PWMX: G1, R7",The app takes 8.
+ISL73847SEH,Bandwidth of the current-sense amplifier,10 MHz,one pole at 10 MHz,none,"PWMX: R2, C1",
+ISL73847SEH,Current limit that ends a pulse,75 mV,75 mV,none,PWMX: U1,
+ISL73847SEH,"Overcurrent, both directions",100 mV and -71 mV,100 mV and -71 mV,none,"PWMX: U10, U11",
+ISL73847SEH,Shortest on-time and blanking,115 ns; blanking 99 ns,one pulse of 115 ns during which the comparator is ignored; the comparator has no delay,the 16 ns between the end of blanking and the shortest pulse are not there as a delay,OSCSLP: U1,The app takes 99 ns of blanking and 16 ns of delay; for on-times above 115 ns the model switches off 16 ns earlier than the app.
+ISL73847SEH,Shortest off-time,116 ns,116 ns,none,OSCSLP: U11,
+ISL73847SEH,Current out of the SLOPE pin,12 uA,12 uA,none,OSCSLP: G1,
+ISL73847SEH,Switching frequency of the oscillator inside,Fs = 56.5e9/(R_FS + 20.96 kOhm): 491 kHz at 94.2 kOhm (500 kHz in the table of the data sheet),"period = 18.5 pF x R_FS x k + 232 ns, where k comes from a table over V_SLOPE/R_FS. At R_FS = 94.2 kOhm: 507 kHz with R_SLOPE = 33.3 kOhm, 515 kHz with 25 kOhm, 485 kHz with 50 kOhm, 445 kHz with 100 kOhm","+3 % at 33.3 kOhm; it moves with R_SLOPE, from +5 % to -9 % (at 20 kOhm: +0.3 % to -12 %)","OSCSLP: C1, G2, R6 (table), U11",FINDING. In the data sheet the frequency does not depend on R_SLOPE. The table of the model fits it only near V_SLOPE = 0.4 V. No effect with a clock at SYNC. A run with two values of R_SLOPE shows it in a minute.
+ISL73847SEH,Ramp at the comparator,"kS x R_SLOPE/R_FS, kS = 277 kV/s typical (184 to 424): 97.9 kV/s at 33.3 kOhm and 94.2 kOhm",I/(3 x 18.5 pF): 76.6 kV/s at 33.3 kOhm and 94.2 kOhm; 271 kV/s at 33.3 kOhm and 20 kOhm,"-22 % at 500 kHz; -41 % at 1.38 MHz, which is below the least value of the data sheet (306 kV/s)","OSCSLP: C2, C3, G3, G4","FINDING. With less ramp the model shows a current loop that is damped less than a typical chip. For the rail of the app (121 kOhm, 25.5 kOhm): 47.1 kV/s in the model, 58.4 kV/s typical."
+ISL73847SEH,Soft-start current,10 uA,10 uA,none,EASS: I1,
+ISL73847SEH,"Enable threshold, rising",1.8 V,1.8 V,none,HK: U3,
+ISL73847SEH,Load line,the voltage at DROOP is the reference of the amplifier,the amplifier takes the lower one of DROOP and the soft start as its reference,none,EASS: MIN2,As in the app: the load line lowers the reference.
+ISL73847SEH,Current for load line and monitor,398 uA per volt at the sense pins,390 uA per volt,-2 %,"PWMX: G1, F1",
+ISL73041SEH,Propagation delay,29 ns typical (20 to 39),29 ns,none,CONTROL: PROPDELAY,
+ISL73041SEH,Dead time,"5 ns for every kOhm, 1.3 kOhm to 10 kOhm","a timer: 100 pF charged to 1 V with 16.7 times the current of the pin (1.2 V/R): 5.0 ns for every kOhm from 1 kOhm to 10 kOhm, 6.5 above",none in the allowed range,"LEAD_DELAY: C3, R1 (table), U3",
+ISL73041SEH,"Output resistances, typical: upper gate up and down, lower gate up and down","0.9, 0.5, 0.56, 0.27 Ohm (from 90, 50, 56, 27 mV at 100 mA); at the most 1.3, 0.8, 0.9, 0.5 Ohm","0.9, 0.5, 0.56, 0.27 Ohm",none,"OUTPUT: R8, R7, R1, R4","FINDING IN THE APP, not in the model: the library of the app had 0.8 Ohm as the typical value of the upper pull-down. It is 0.5 Ohm; corrected. The delay of the loop is 49 ns now, not 51 ns."
+ISL73041SEH,A typing error,,R8 ... {S_OFF*0.9+S_ON*0.1.3}: the value for runs with spread was meant to be 1.3,matters only with STAT=1,OUTPUT: R8,FINDING.
+GaN_Device.lb,The transistor of Renesas's test benches,"EPC7066PCSH: 0.41 mOhm typical, input capacitance 5.9 nF, reverse conduction above 1.2 V","a switch of 1 mOhm with 10 mOhm in series, 100 pF at the gate, reverse conduction above 2 V",another transistor,,Not the EPC7066PCSH. The netlists of the app take the numbers of its data sheet.
+"ISL73847_iSim.lb, ISL74420_CHIP_iSim.lb, Driver_Fet_iSim.lb",The four-phase test bench with the clock generator,,encrypted,not read,,"Only their manual could be read: 5 V to 0.8 V, 100 A, 1 MHz; clocks of 2 MHz at 0 and 180 degrees give phases at 0, 180, 90 and 270 degrees, as the app sets them; the output sinks by 7 mV at 33 A."
