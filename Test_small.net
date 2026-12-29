@@ -1,0 +1,77 @@
+* Converter Studio Real Parts: a small test circuit for SIMPLIS
+* Every kind of part that the large circuits of the app hold, once: sources, a divider with a named
+* tap, comparators, a flip-flop,
+* an AND and an OR gate, a switch, a rectifier (a piecewise-linear resistor), a capacitor with a
+* start value; and the search for the
+* periodic operating point with its trigger named as a gate.
+*
+* What it should show, by a stand-in for SIMPLIS and by a second calculation in Python: the clock
+* DRIVE first rises after 2.5 us, and Q, G1 and GATE follow it;
+* TH stands at 1.5 V; SW at 3 V while GATE is high and at 0.11 V while it is low; OUT moves between
+* 1.196 V and 1.202 V, held by the rectifier at 1.2 V.
+* It finds the periodic operating point, then runs 100 us.
+*
+* ---------------------------------------------------------------- supply, clock and threshold
+* 3 V, a clock of 100 kHz between 0 V and 5 V that first rises after 2.5 us, and half the supply as
+* a threshold: the node TH between two resistors.
+V_IN 1 0 DC 3
+V_DRIVE 2 0 PUL V1=0 V2=5 FREQ=100000 DRATIO=0.5 DELAY=2.5e-6 OFF_UNTIL_DELAY=NO
+R_A 1 3 10000
+R_B 3 0 10000
+
+* ---------------------------------------------------------------- logic
+* Two comparators set and reset a flip-flop, so that Q follows the clock; an AND gate and an OR gate
+* pass it on as GATE.
+!D_UP 4 0 2 3 G_COMP IC=0
+!D_DN 5 0 3 2 G_COMP IC=1
+!D_FF 6 7 0 4 5 G_SRFF IC=0
+V_HI 8 0 DC 5
+V_LO 9 0 DC 0
+!D_G1 10 0 6 8 G_AND2 IC=0
+!D_G 11 0 10 9 G_OR2 IC=0
+
+* ---------------------------------------------------------------- switch, filter and clamp
+* GATE closes a switch from the supply to SW; 10 kOhm and 100 nF behind it; a rectifier clamps OUT
+* at 0.5 V + 0.7 V.
+S_1 1 12 11 0 SW_0P001_1E6 IC=OPEN
+R_LOW 12 0 1000
+R_1 12 13 10000
+C_1 13 0 1e-7 IC=1.2
+!R_D1 13 14 PWL_D1 IC=1
+V_CL 14 0 DC 0.5
+
+* ---------------------------------------------------------------- trigger of the periodic operating
+* point
+V_POP 15 0 DC 2.5
+!D_POP 16 0 2 15 G_COMP IC=0
+
+.MODEL G_COMP COMP RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=100u DELAY=0
+.MODEL G_SRFF SRFF RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS
+.MODEL G_AND2 AND2 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS
+.MODEL G_OR2 OR2 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS
+.MODEL SW_0P001_1E6 VCSW ROFF=1e6 RON=0.001 TH=2.5 HYSTWD=1 LOGIC=POS
+.MODEL PWL_D1 VPWLR NSEG=2 X0=-99.3 Y0=-1e-5 X1=0.7 Y1=0 X2=10000.7 Y2=1000
+
+.NODE_MAP IN 1
+.NODE_MAP DRIVE 2
+.NODE_MAP TH 3
+.NODE_MAP SET 4
+.NODE_MAP RST 5
+.NODE_MAP Q 6
+.NODE_MAP QN 7
+.NODE_MAP HI 8
+.NODE_MAP LO 9
+.NODE_MAP G1 10
+.NODE_MAP GATE 11
+.NODE_MAP SW 12
+.NODE_MAP OUT 13
+.NODE_MAP CL 14
+.NODE_MAP POPREF 15
+.NODE_MAP POPOUT 16
+
+.OPTIONS PSP_NPT=10001 POP_ITRMAX=200 POP_OUTPUT_CYCLES=5
+.PRINT ALL
+.POP TRIG_GATE=!D_POP TRIG_COND=0_TO_1 MAX_PERIOD=3e-5 CONVERGENCE=1p CYCLES_BEFORE_LAUNCH=10
++ TD_RUN_AFTER_POP_FAILS=0.002
+.TRAN 1e-4 0
+.END
