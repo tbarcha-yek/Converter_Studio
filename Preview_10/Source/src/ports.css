@@ -1,0 +1,14 @@
+.cs-context button.port-chip{cursor:pointer;flex:0 1 auto;max-width:46%;display:block;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-variant-numeric:tabular-nums;color:var(--blue);background:var(--bgblue);border:0;padding-inline:8px}
+.cs-context button.port-chip[data-state=linked]{background:var(--bggreen);color:var(--green)}
+.cs-context button.port-chip[data-state=warn],.port-link[data-state=warn]{color:var(--verm2)}
+.port-choice{max-width:min(500px,94vw);font-size:16px;color:var(--ink);background:var(--paper);border-radius:12px;border:1px solid var(--rule);padding:22px}
+.port-choice p{line-height:1.5;margin:12px 0}
+.port-choice .row{justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.sx-box .port-sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;margin:6px 0}
+.sx-box .port-link[data-state=linked]{color:var(--green);font-weight:600}
+.sx-box .port-sync .btn{padding:4px 10px;font-size:14px}
+.sx-tm .port-confirm{font-size:14px;line-height:1.35;margin:4px 0 9px}
+.sx-box .port-match,.port-choice button.main{background:var(--blue);color:var(--paper)}
+.sx-box .port-match[hidden],.sx-box .port-sync .btn[hidden],.sx-box .sx-actions button[hidden]{display:none!important}
+@media(max-width:850px){.cs-context button.port-chip{padding-inline:4px;font-size:12px;max-width:44%}}
+

@@ -1,0 +1,13 @@
+Started example 01 tolerance search
+{'looks': 809, 'steps': 38, 'status': 'complete', 'reason': None, 'quantities': [['pm', 74.72912344923157, 39.44965732200501], ['gm', 12.435065691524498, -0.623046875], ['zo', 0.03842361844961132, inf], ['slow', 18682.608438781655, 12915.038727256797], ['dip', 0.1026839055868427, 0.19084616364536444]]}
+Rebuilt sampled loop {'base': {'pt': {'Vg': 9, 'Io': 0.5}, 'values': {'C': 0.00022, 'Rc': 0.018, 'L': 1e-05, 'Ri': 0.15, 'Se': 50000, 'Fs': 200000, 'td': 5e-08, 'R1': 10000, 'R2': 40200, 'C1': 4.7e-09, 'C2': 1e-10, 'kr': 1}, 'stable': True, 'radius': 0.9729377646456872, 'mu': [0.9729377646456872, 0], 'ring': 0, 'fs': 200000}, 'limit': {'pt': {'Vg': 9, 'Io': 0.5}, 'values': {'C': 0.00014080000000000003, 'Rc': 0.036, 'L': 7.200000000000001e-06, 'Ri': 0.15758999999999998, 'Se': 40000, 'Fs': 180000, 'td': 2.5e-08, 'R1': 9957.5, 'R2': 40370.850000000006, 'C1': 5.033700000000001e-09, 'C2': 9.31e-11, 'kr': 1.68}, 'stable': False, 'radius': 1.04098377515261, 'mu': [-1.04098377515261, 0], 'ring': 90000, 'fs': 180000}, 'ends': {'C': -1, 'Rc': 1, 'L': -1, 'Ri': 1, 'Se': -1, 'Fs': -1, 'td': -1, 'R1': -1, 'R2': 1, 'C1': 1, 'C2': -1, 'kr': 1}, 'gm': -0.623046875, 'count': {'of': 16384, 'looked': 634, 'lost': 0}}
+PASS The negative sampled margin in example 01 is a reproduced model instability
+Tolerance warning Tolerance search · There are corners at which the loop is unstable. Minimum sampled GM −0.6 dB, minimum phase margin 39.4°.
+Worst case
+PASS Worst-case result follows project to Report, invalidated on physical edit
+6 columns ['passive_Hz', 'First_bank_V1_ohm', 'Filter_capacitor_V2_ohm', 'RC_damping_V2_ohm', 'design_load_ohm', 'design_V1_ohm', 'target_ohm', 'within_frequency_band', 'selected_passive_phase_deg', 'exact_Hz', 'exact_closed_ohm', 'exact_open_ohm']
+6 passive points 649 largest relative difference 1.31466793007462e-09
+8 columns ['passive_Hz', 'Bulk_V1_ohm', 'Ceramic_V1_ohm', 'design_load_ohm', 'target_ohm', 'within_frequency_band', 'selected_passive_phase_deg', 'exact_Hz', 'exact_closed_ohm', 'exact_open_ohm']
+8 passive points 638 largest relative difference 1.1470406846569858e-09
+Difference from an unshunted load combination (max relative, Hz) (0.034273712637810316, 1805507.375)
+PASS Complex passive combinations. Excludes closed-loop prediction and target adequacy.

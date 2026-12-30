@@ -1,0 +1,22 @@
+
+.sx-options{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));margin-top:.7rem}
+.sx-options .pick,.sx-bank .pick,.sx-tools .pick{max-width:100%;min-width:0;text-overflow:ellipsis}
+.sx-box > p{max-width:104ch}.sx-box p:empty{display:none}.sx-box .chipsel{min-width:0}.sx-bank{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;border-block:1px solid var(--rule2);padding:.85rem 0;margin:.8rem 0}
+.sx-bank .chipsel{min-width:min(250px,100%)}.sx-bank span.dim{flex:1}.sx-box details{margin-top:.8rem}
+dialog.sx-tm{width:min(930px,96vw);max-width:96vw;max-height:95dvh;overflow:auto;padding:1.1rem}dialog.sx-tm p{max-width:100%;margin:.5rem 0}
+.sx-tm input{max-width:100%}.sx-tm-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:.55rem 1rem;border-block:1px solid var(--rule);padding:.5rem 0}
+.sx-tm-read b{display:block;font-variant-numeric:tabular-nums;font-size:1.13em}.sx-deltas{font-size:.92rem;margin-top:.55rem}
+.sx-bode{margin:.7rem 0;overflow:auto}.sx-bode svg{min-width:550px}
+dialog.sx-modal{max-width:97vw;width:1540px;max-height:96vh;max-height:96dvh;overflow:auto;padding:1rem}
+.sx-tools{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-bottom:.7rem}
+.sx-tools select{flex:1;max-width:100%;min-width:min(200px,100%)}.sx-tools .dim{min-width:3rem;text-align:center}
+.sx-viewport{overflow:auto;height:65vh;height:65dvh;min-height:175px;min-width:0;background:#fff;border:1px solid var(--rule);border-radius:7px;overscroll-behavior:contain;display:grid;align-items:center}
+.sx-viewport svg{display:block;max-width:none!important;max-height:none;margin:auto}
+@media(max-width:650px){.sx-viewport{height:50vh}.sx-tools select{flex-basis:100%}.sx-tools .btn{padding:.22rem .48rem;min-height:34px}.sx-bank{display:grid;gap:.6rem}}
+.sx-options label[hidden]{display:none!important}
+.ren-nominal:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;background:rgba(26,145,144,.08);padding:10px 14px;border-left:3px solid #167b79;margin:.55rem 0 .8rem}
+.ren-nominal label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+.ren-nominal input{width:16px;height:16px;accent-color:#167b79}
+.ren-nominal .dim{flex:1 1 300px}
+#lab-compare-renesas:not([hidden]){color:white;background:#116b69;border-color:#116b69}
+#lab-compare-renesas[hidden],.ren-nominal[hidden]{display:none!important}

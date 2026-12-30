@@ -1,0 +1,4 @@
+PASS 06 variant, 3 analytical roots, 3.98° clearance, resolved CSV, sparse import, zoom, pinned trace, mobile width
+PASS 06 warning at 50, retained 500 points/decade, same main and comparison AC schematic, matching netlist
+PASS raw → signed → raw, sign conflict, mixed tags, tap, inversion, wrong columns, units and ordered kHz inputs
+PASS POP criteria round-trip and physical phase mapping. No browser errors or network requests.

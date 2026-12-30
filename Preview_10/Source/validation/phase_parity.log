@@ -1,0 +1,9 @@
+PASS 01_Buck_200kHz.cstudio 232 frequencies, same complex values, operating point and margins
+PASS 02_Buck_TwoPhase.cstudio 244 frequencies, same complex values, operating point and margins
+PASS 03_Forward_Direct.cstudio 232 frequencies, same complex values, operating point and margins
+PASS 04_Forward_CT_SR.cstudio 232 frequencies, same complex values, operating point and margins
+PASS 05_PushPull_CenterTap.cstudio 244 frequencies, same complex values, operating point and margins
+PASS 06_Buck_SecondLC.cstudio 266 frequencies, same complex values, operating point and margins
+PASS 07_ActiveClamp_SecondLC.cstudio 278 frequencies, same complex values, operating point and margins
+PASS 08_Buck_FourPhase_DCR.cstudio 232 frequencies, same complex values, operating point and margins
+PASS 15680 complex array entries including any out-of-band NaN placeholders

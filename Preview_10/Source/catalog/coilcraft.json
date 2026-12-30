@@ -1,0 +1,108 @@
+{
+  "series": [
+    {
+      "id": "AE613PMM",
+      "url": "https://cps.coilcraft.com/en-us/products/power/shielded-inductors/high-current-flat-wire/pmm/ae613pmm/",
+      "pdf": "https://cps.coilcraft.com/getmedia/7aed22f6-602b-4692-a37f-79c039e5cdd5/ae613pmm.pdf",
+      "ambientMin_C": -55,
+      "ambientMaxAtIrms_C": 125,
+      "maxPart_C": 155,
+      "voltageMax_V": null,
+      "test_kHz": 100,
+      "parts": [
+        {"id":"AE613PMM111MSZ","uH":0.11,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":130,"isat10_A":null,"isat20_A":128,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56},
+        {"id":"AE613PMM131MSZ","uH":0.13,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":110,"isat10_A":null,"isat20_A":110,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56},
+        {"id":"AE613PMM151MSZ","uH":0.15,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":108,"isat10_A":null,"isat20_A":95,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56},
+        {"id":"AE613PMM171MSZ","uH":0.17,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":75,"isat10_A":null,"isat20_A":87,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56},
+        {"id":"AE613PMM201MSZ","uH":0.2,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":68,"isat10_A":null,"isat20_A":72,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56},
+        {"id":"AE613PMM231MSZ","uH":0.23,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":59,"isat10_A":null,"isat20_A":64,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56},
+        {"id":"AE613PMM261MSZ","uH":0.26,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":50,"isat10_A":null,"isat20_A":57,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56},
+        {"id":"AE613PMM301MSZ","uH":0.3,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":46,"isat10_A":null,"isat20_A":49,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56},
+        {"id":"AE613PMM321MSZ","uH":0.32,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":42,"isat10_A":null,"isat20_A":44,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56},
+        {"id":"AE613PMM441MSZ","uH":0.44,"tolerancePct":20,"dcrTyp_mOhm":0.18,"dcrMax_mOhm":0.211,"srfMin_MHz":null,"srfTyp_MHz":null,"srfRef_MHz":35,"isat10_A":null,"isat20_A":32,"isat30_A":null,"irms20_A":null,"irms30_A":null,"irms40_A":null,"irmsRef_A":56}
+      ]
+    },
+    {
+      "id": "AE611PYA",
+      "url": "https://cps.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductors/pya/ae611pya/",
+      "pdf": "https://cps.coilcraft.com/getmedia/f29afac6-fc2a-4d4b-9227-4e9d6d4eca60/ae611pya.pdf",
+      "ambientMin_C": -55,
+      "ambientMaxAtIrms_C": 105,
+      "maxPart_C": 155,
+      "voltageMax_V": null,
+      "test_kHz": 100,
+      "parts": [
+        {"id":"AE611PYA221MSZ","uH":0.22,"tolerancePct":20,"dcrTyp_mOhm":0.45,"dcrMax_mOhm":0.5,"srfMin_MHz":92,"srfTyp_MHz":115,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":98.8,"irms20_A":30.8,"irms30_A":null,"irms40_A":41.6,"irmsRef_A":null},
+        {"id":"AE611PYA451MSZ","uH":0.45,"tolerancePct":20,"dcrTyp_mOhm":0.65,"dcrMax_mOhm":0.72,"srfMin_MHz":53,"srfTyp_MHz":66,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":70.5,"irms20_A":30,"irms30_A":null,"irms40_A":39.8,"irmsRef_A":null},
+        {"id":"AE611PYA681MSZ","uH":0.68,"tolerancePct":20,"dcrTyp_mOhm":0.87,"dcrMax_mOhm":0.96,"srfMin_MHz":42,"srfTyp_MHz":53,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":62,"irms20_A":28.5,"irms30_A":null,"irms40_A":37.5,"irmsRef_A":null},
+        {"id":"AE611PYA102MSZ","uH":1,"tolerancePct":20,"dcrTyp_mOhm":1,"dcrMax_mOhm":1.1,"srfMin_MHz":34,"srfTyp_MHz":42,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":55,"irms20_A":24,"irms30_A":null,"irms40_A":32.6,"irmsRef_A":null},
+        {"id":"AE611PYA152MSZ","uH":1.5,"tolerancePct":20,"dcrTyp_mOhm":1.6,"dcrMax_mOhm":1.76,"srfMin_MHz":26,"srfTyp_MHz":33,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":36.6,"irms20_A":23.3,"irms30_A":null,"irms40_A":30.4,"irmsRef_A":null},
+        {"id":"AE611PYA222MSZ","uH":2.2,"tolerancePct":20,"dcrTyp_mOhm":2.55,"dcrMax_mOhm":2.8,"srfMin_MHz":18,"srfTyp_MHz":22,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":34,"irms20_A":18.4,"irms30_A":null,"irms40_A":24,"irmsRef_A":null},
+        {"id":"AE611PYA332MSZ","uH":3.3,"tolerancePct":20,"dcrTyp_mOhm":3.7,"dcrMax_mOhm":4.1,"srfMin_MHz":17,"srfTyp_MHz":21,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":27.4,"irms20_A":13.7,"irms30_A":null,"irms40_A":18.8,"irmsRef_A":null},
+        {"id":"AE611PYA472MSZ","uH":4.7,"tolerancePct":20,"dcrTyp_mOhm":5.2,"dcrMax_mOhm":5.7,"srfMin_MHz":15,"srfTyp_MHz":19,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":25.4,"irms20_A":13.1,"irms30_A":null,"irms40_A":18,"irmsRef_A":null},
+        {"id":"AE611PYA562MSZ","uH":5.6,"tolerancePct":20,"dcrTyp_mOhm":6.3,"dcrMax_mOhm":6.93,"srfMin_MHz":13,"srfTyp_MHz":16,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":23.6,"irms20_A":11.8,"irms30_A":null,"irms40_A":15.9,"irmsRef_A":null},
+        {"id":"AE611PYA682MSZ","uH":6.8,"tolerancePct":20,"dcrTyp_mOhm":8.1,"dcrMax_mOhm":8.9,"srfMin_MHz":11,"srfTyp_MHz":14,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":21.8,"irms20_A":10.5,"irms30_A":null,"irms40_A":13.9,"irmsRef_A":null},
+        {"id":"AE611PYA822MSZ","uH":8.2,"tolerancePct":20,"dcrTyp_mOhm":11.7,"dcrMax_mOhm":12.9,"srfMin_MHz":9,"srfTyp_MHz":12,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":18.3,"irms20_A":9.7,"irms30_A":null,"irms40_A":12.8,"irmsRef_A":null},
+        {"id":"AE611PYA103MSZ","uH":10,"tolerancePct":20,"dcrTyp_mOhm":13.4,"dcrMax_mOhm":14.75,"srfMin_MHz":8,"srfTyp_MHz":11,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":17.5,"irms20_A":8.6,"irms30_A":null,"irms40_A":11.6,"irmsRef_A":null},
+        {"id":"AE611PYA153MSZ","uH":15,"tolerancePct":20,"dcrTyp_mOhm":16.9,"dcrMax_mOhm":18.6,"srfMin_MHz":7,"srfTyp_MHz":9,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":15.5,"irms20_A":7.4,"irms30_A":null,"irms40_A":10.4,"irmsRef_A":null}
+      ]
+    },
+    {
+      "id": "AE541PYA",
+      "url": "https://cps.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductors/pya/ae541pya/",
+      "pdf": "https://cps.coilcraft.com/getmedia/32cf8496-31fe-4cb8-bb57-4e4c7a33ee98/ae541pya.pdf",
+      "ambientMin_C": -55,
+      "ambientMaxAtIrms_C": 105,
+      "maxPart_C": 155,
+      "voltageMax_V": null,
+      "test_kHz": 100,
+      "parts": [
+        {"id":"AE541PYA161MSZ","uH":0.16,"tolerancePct":20,"dcrTyp_mOhm":0.75,"dcrMax_mOhm":0.83,"srfMin_MHz":166,"srfTyp_MHz":207,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":78,"irms20_A":22.9,"irms30_A":null,"irms40_A":27.1,"irmsRef_A":null},
+        {"id":"AE541PYA301MSZ","uH":0.3,"tolerancePct":20,"dcrTyp_mOhm":1.06,"dcrMax_mOhm":1.17,"srfMin_MHz":108,"srfTyp_MHz":135,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":55.6,"irms20_A":19.6,"irms30_A":null,"irms40_A":25.1,"irmsRef_A":null},
+        {"id":"AE541PYA551MSZ","uH":0.55,"tolerancePct":20,"dcrTyp_mOhm":1.42,"dcrMax_mOhm":1.56,"srfMin_MHz":71,"srfTyp_MHz":89,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":43,"irms20_A":17.6,"irms30_A":null,"irms40_A":21.8,"irmsRef_A":null},
+        {"id":"AE541PYA651MSZ","uH":0.65,"tolerancePct":20,"dcrTyp_mOhm":1.75,"dcrMax_mOhm":1.93,"srfMin_MHz":59,"srfTyp_MHz":74,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":40,"irms20_A":15.8,"irms30_A":null,"irms40_A":19.9,"irmsRef_A":null},
+        {"id":"AE541PYA801MSZ","uH":0.8,"tolerancePct":20,"dcrTyp_mOhm":2.08,"dcrMax_mOhm":2.29,"srfMin_MHz":54,"srfTyp_MHz":67,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":37.8,"irms20_A":15.6,"irms30_A":null,"irms40_A":19.4,"irmsRef_A":null},
+        {"id":"AE541PYA102MSZ","uH":1,"tolerancePct":20,"dcrTyp_mOhm":2.55,"dcrMax_mOhm":2.81,"srfMin_MHz":51,"srfTyp_MHz":64,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":34.8,"irms20_A":15,"irms30_A":null,"irms40_A":18.8,"irmsRef_A":null},
+        {"id":"AE541PYA122MSZ","uH":1.2,"tolerancePct":20,"dcrTyp_mOhm":3.1,"dcrMax_mOhm":3.41,"srfMin_MHz":34,"srfTyp_MHz":43,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":31.2,"irms20_A":12.2,"irms30_A":null,"irms40_A":16.2,"irmsRef_A":null},
+        {"id":"AE541PYA182MSZ","uH":1.8,"tolerancePct":20,"dcrTyp_mOhm":4.05,"dcrMax_mOhm":4.46,"srfMin_MHz":34,"srfTyp_MHz":43,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":25,"irms20_A":11.9,"irms30_A":null,"irms40_A":15.8,"irmsRef_A":null},
+        {"id":"AE541PYA222MSZ","uH":2.2,"tolerancePct":20,"dcrTyp_mOhm":5.73,"dcrMax_mOhm":6.33,"srfMin_MHz":28,"srfTyp_MHz":35,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":19.6,"irms20_A":9.9,"irms30_A":null,"irms40_A":13.4,"irmsRef_A":null},
+        {"id":"AE541PYA332MSZ","uH":3.3,"tolerancePct":20,"dcrTyp_mOhm":8.56,"dcrMax_mOhm":9.42,"srfMin_MHz":26,"srfTyp_MHz":32,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":19.4,"irms20_A":8.7,"irms30_A":null,"irms40_A":11.3,"irmsRef_A":null},
+        {"id":"AE541PYA472MSZ","uH":4.7,"tolerancePct":20,"dcrTyp_mOhm":12.96,"dcrMax_mOhm":14.26,"srfMin_MHz":21,"srfTyp_MHz":26,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":15.2,"irms20_A":7.9,"irms30_A":null,"irms40_A":10.2,"irmsRef_A":null},
+        {"id":"AE541PYA562MSZ","uH":5.6,"tolerancePct":20,"dcrTyp_mOhm":13.67,"dcrMax_mOhm":15.03,"srfMin_MHz":17,"srfTyp_MHz":21,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":13,"irms20_A":6.4,"irms30_A":null,"irms40_A":8.6,"irmsRef_A":null},
+        {"id":"AE541PYA682MSZ","uH":6.8,"tolerancePct":20,"dcrTyp_mOhm":17.84,"dcrMax_mOhm":19.62,"srfMin_MHz":16,"srfTyp_MHz":20,"srfRef_MHz":null,"isat10_A":null,"isat20_A":null,"isat30_A":12.8,"irms20_A":5.1,"irms30_A":null,"irms40_A":6.9,"irmsRef_A":null}
+      ]
+    },
+    {
+      "id": "AE526PGA",
+      "url": "https://cps.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductors/pga/ae526pga/",
+      "pdf": "https://cps.coilcraft.com/getmedia/767c0767-e86d-4329-94f9-671689e86911/ae526pga.pdf",
+      "ambientMin_C": -55,
+      "ambientMaxAtIrms_C": 105,
+      "maxPart_C": 155,
+      "voltageMax_V": 80,
+      "test_kHz": 1000,
+      "parts": [
+        {"id":"AE526PGA221MSZ","uH":0.22,"tolerancePct":20,"dcrTyp_mOhm":1.1,"dcrMax_mOhm":1.3,"srfMin_MHz":100,"srfTyp_MHz":125,"srfRef_MHz":null,"isat10_A":17.8,"isat20_A":28.5,"isat30_A":38,"irms20_A":16.5,"irms30_A":null,"irms40_A":21.8,"irmsRef_A":null},
+        {"id":"AE526PGA471MSZ","uH":0.47,"tolerancePct":20,"dcrTyp_mOhm":1.5,"dcrMax_mOhm":1.8,"srfMin_MHz":60,"srfTyp_MHz":75,"srfRef_MHz":null,"isat10_A":13.8,"isat20_A":22,"isat30_A":29.5,"irms20_A":15,"irms30_A":null,"irms40_A":19.5,"irmsRef_A":null},
+        {"id":"AE526PGA681MSZ","uH":0.68,"tolerancePct":20,"dcrTyp_mOhm":2,"dcrMax_mOhm":2.3,"srfMin_MHz":48,"srfTyp_MHz":60,"srfRef_MHz":null,"isat10_A":12.5,"isat20_A":19.6,"isat30_A":26.5,"irms20_A":13.1,"irms30_A":null,"irms40_A":17,"irmsRef_A":null},
+        {"id":"AE526PGA102MSZ","uH":1,"tolerancePct":20,"dcrTyp_mOhm":2.5,"dcrMax_mOhm":2.9,"srfMin_MHz":36,"srfTyp_MHz":46,"srfRef_MHz":null,"isat10_A":11,"isat20_A":17.2,"isat30_A":23,"irms20_A":12.3,"irms30_A":null,"irms40_A":16.5,"irmsRef_A":null},
+        {"id":"AE526PGA122MSZ","uH":1.2,"tolerancePct":20,"dcrTyp_mOhm":2.9,"dcrMax_mOhm":3.4,"srfMin_MHz":32,"srfTyp_MHz":41,"srfRef_MHz":null,"isat10_A":9.8,"isat20_A":15.1,"isat30_A":20.5,"irms20_A":12,"irms30_A":null,"irms40_A":16.1,"irmsRef_A":null},
+        {"id":"AE526PGA152MSZ","uH":1.5,"tolerancePct":20,"dcrTyp_mOhm":3.3,"dcrMax_mOhm":3.8,"srfMin_MHz":32,"srfTyp_MHz":41,"srfRef_MHz":null,"isat10_A":8.9,"isat20_A":13.8,"isat30_A":18.3,"irms20_A":11.5,"irms30_A":null,"irms40_A":15.2,"irmsRef_A":null},
+        {"id":"AE526PGA182MSZ","uH":1.8,"tolerancePct":20,"dcrTyp_mOhm":3.8,"dcrMax_mOhm":4.3,"srfMin_MHz":28,"srfTyp_MHz":35,"srfRef_MHz":null,"isat10_A":8.4,"isat20_A":12.8,"isat30_A":16.9,"irms20_A":11,"irms30_A":null,"irms40_A":14.8,"irmsRef_A":null},
+        {"id":"AE526PGA222MSZ","uH":2.2,"tolerancePct":20,"dcrTyp_mOhm":4.3,"dcrMax_mOhm":4.8,"srfMin_MHz":24,"srfTyp_MHz":30,"srfRef_MHz":null,"isat10_A":7.9,"isat20_A":12.1,"isat30_A":16,"irms20_A":9.4,"irms30_A":null,"irms40_A":12.9,"irmsRef_A":null},
+        {"id":"AE526PGA332MSZ","uH":3.3,"tolerancePct":20,"dcrTyp_mOhm":5.9,"dcrMax_mOhm":6.5,"srfMin_MHz":19,"srfTyp_MHz":24,"srfRef_MHz":null,"isat10_A":6.6,"isat20_A":10.1,"isat30_A":13.4,"irms20_A":9.1,"irms30_A":null,"irms40_A":12.5,"irmsRef_A":null},
+        {"id":"AE526PGA472MSZ","uH":4.7,"tolerancePct":20,"dcrTyp_mOhm":9.1,"dcrMax_mOhm":10.1,"srfMin_MHz":15,"srfTyp_MHz":19,"srfRef_MHz":null,"isat10_A":5.1,"isat20_A":7.8,"isat30_A":10.2,"irms20_A":7.4,"irms30_A":null,"irms40_A":10.1,"irmsRef_A":null},
+        {"id":"AE526PGA562MSZ","uH":5.6,"tolerancePct":20,"dcrTyp_mOhm":10.6,"dcrMax_mOhm":11.7,"srfMin_MHz":13,"srfTyp_MHz":17,"srfRef_MHz":null,"isat10_A":4.8,"isat20_A":7.3,"isat30_A":9.6,"irms20_A":6.8,"irms30_A":null,"irms40_A":9.5,"irmsRef_A":null},
+        {"id":"AE526PGA682MSZ","uH":6.8,"tolerancePct":20,"dcrTyp_mOhm":12.7,"dcrMax_mOhm":14,"srfMin_MHz":12,"srfTyp_MHz":16,"srfRef_MHz":null,"isat10_A":4.5,"isat20_A":6.8,"isat30_A":8.9,"irms20_A":6.4,"irms30_A":null,"irms40_A":8.6,"irmsRef_A":null},
+        {"id":"AE526PGA822MSZ","uH":8.2,"tolerancePct":20,"dcrTyp_mOhm":15.2,"dcrMax_mOhm":16.8,"srfMin_MHz":11,"srfTyp_MHz":14,"srfRef_MHz":null,"isat10_A":4.1,"isat20_A":6.2,"isat30_A":8.1,"irms20_A":5.6,"irms30_A":null,"irms40_A":7.6,"irmsRef_A":null},
+        {"id":"AE526PGA103MSZ","uH":10,"tolerancePct":20,"dcrTyp_mOhm":18.5,"dcrMax_mOhm":20.4,"srfMin_MHz":11,"srfTyp_MHz":14,"srfRef_MHz":null,"isat10_A":3.6,"isat20_A":5.5,"isat30_A":7.3,"irms20_A":5,"irms30_A":null,"irms40_A":6.8,"irmsRef_A":null},
+        {"id":"AE526PGA123MSZ","uH":12,"tolerancePct":20,"dcrTyp_mOhm":22,"dcrMax_mOhm":24.2,"srfMin_MHz":10,"srfTyp_MHz":13,"srfRef_MHz":null,"isat10_A":3.4,"isat20_A":5.1,"isat30_A":6.7,"irms20_A":4.6,"irms30_A":null,"irms40_A":6.2,"irmsRef_A":null},
+        {"id":"AE526PGA153MSZ","uH":15,"tolerancePct":20,"dcrTyp_mOhm":28.2,"dcrMax_mOhm":31.1,"srfMin_MHz":8,"srfTyp_MHz":11,"srfRef_MHz":null,"isat10_A":2.9,"isat20_A":4.4,"isat30_A":5.8,"irms20_A":4.1,"irms30_A":null,"irms40_A":5.6,"irmsRef_A":null},
+        {"id":"AE526PGA183MSZ","uH":18,"tolerancePct":20,"dcrTyp_mOhm":33.9,"dcrMax_mOhm":37.3,"srfMin_MHz":8,"srfTyp_MHz":10,"srfRef_MHz":null,"isat10_A":2.8,"isat20_A":4.2,"isat30_A":5.5,"irms20_A":3.5,"irms30_A":null,"irms40_A":4.8,"irmsRef_A":null},
+        {"id":"AE526PGA223MSZ","uH":22,"tolerancePct":20,"dcrTyp_mOhm":42.6,"dcrMax_mOhm":46.9,"srfMin_MHz":7,"srfTyp_MHz":9,"srfRef_MHz":null,"isat10_A":2.5,"isat20_A":3.9,"isat30_A":5.1,"irms20_A":3.2,"irms30_A":null,"irms40_A":4.4,"irmsRef_A":null},
+        {"id":"AE526PGA333MSZ","uH":33,"tolerancePct":20,"dcrTyp_mOhm":63.1,"dcrMax_mOhm":69.5,"srfMin_MHz":5,"srfTyp_MHz":7,"srfRef_MHz":null,"isat10_A":2,"isat20_A":3.1,"isat30_A":4,"irms20_A":2.7,"irms30_A":null,"irms40_A":3.7,"irmsRef_A":null},
+        {"id":"AE526PGA473MSZ","uH":47,"tolerancePct":20,"dcrTyp_mOhm":97,"dcrMax_mOhm":107,"srfMin_MHz":4,"srfTyp_MHz":6,"srfRef_MHz":null,"isat10_A":1.6,"isat20_A":2.5,"isat30_A":3.2,"irms20_A":2,"irms30_A":null,"irms40_A":2.8,"irmsRef_A":null}
+      ]
+    }
+  ]
+}

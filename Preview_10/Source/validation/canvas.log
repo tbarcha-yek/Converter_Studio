@@ -1,0 +1,41 @@
+Chromium 143.0.7499.0 offline
+Example 1 Single-phase buck 1366x768 16 locations PASS
+Example 1 Single-phase buck 320x568 16 locations PASS
+Example 2 Two-phase buck 1366x768 21 locations PASS
+Example 2 Two-phase buck 320x568 21 locations PASS
+Example 3 Two-switch forward 1366x768 17 locations PASS
+Example 3 Two-switch forward 320x568 17 locations PASS
+Example 4 Two-switch forward with CT 1366x768 18 locations PASS
+Example 4 Two-switch forward with CT 320x568 18 locations PASS
+Example 5 Center-tapped push-pull 1366x768 17 locations PASS
+Example 5 Center-tapped push-pull 320x568 17 locations PASS
+Example 6 Buck with second LC 1366x768 22 locations PASS
+Example 6 Buck with second LC 320x568 22 locations PASS
+Example 7 Active-clamp forward 1366x768 26 locations PASS
+Example 7 Active-clamp forward 320x568 26 locations PASS
+Example 8 Four-phase buck · 0.8 V 1366x768 22 locations PASS
+Example 8 Four-phase buck · 0.8 V 320x568 22 locations PASS
+Component locations by viewport [159, 159]
+Reference buck labels at 1536x864 all=47 power=24 feedback=34 sense=13 injections=27
+Reference two labels at 1536x864 all=64 power=35 feedback=51 sense=13 injections=36
+Reference rail labels at 1536x864 all=48 power=26 feedback=34 sense=13 injections=27
+Reference forward labels at 1536x864 all=50 power=25 feedback=34 sense=12 injections=27
+Reference clamp labels at 1536x864 all=56 power=29 feedback=36 sense=12 injections=27
+Reference pushpull labels at 1536x864 all=50 power=23 feedback=36 sense=12 injections=27
+Reference doubler labels at 1536x864 all=54 power=27 feedback=36 sense=12 injections=27
+Reference psfb labels at 1536x864 all=60 power=29 feedback=40 sense=12 injections=27
+Reference sr labels at 1536x864 all=57 power=28 feedback=38 sense=12 injections=27
+Reference boost labels at 1536x864 all=43 power=18 feedback=34 sense=12 injections=27
+Reference buckboost labels at 1536x864 all=43 power=18 feedback=34 sense=12 injections=27
+Reference flya labels at 1536x864 all=46 power=21 feedback=34 sense=12 injections=27
+Reference flytwo labels at 1536x864 all=63 power=32 feedback=51 sense=12 injections=36
+Reference flyb labels at 1536x864 all=46 power=21 feedback=34 sense=12 injections=27
+Reference flyc labels at 1536x864 all=45 power=20 feedback=34 sense=12 injections=27
+Reference flybuck labels at 1536x864 all=51 power=24 feedback=36 sense=12 injections=27
+Reference opto labels at 1536x864 all=52 power=25 feedback=36 sense=12 injections=23
+Reference optob labels at 1536x864 all=48 power=21 feedback=36 sense=12 injections=23
+Reference walk labels at 1536x864 all=57 power=28 feedback=38 sense=16 injections=27
+Reference real labels at 1536x864 all=58 power=28 feedback=39 sense=16 injections=27
+Reference drawings 100
+Failures []
+PASS

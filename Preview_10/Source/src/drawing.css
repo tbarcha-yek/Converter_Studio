@@ -1,0 +1,54 @@
+/* Circuit toolbar and a legible, keyboard accessible schematic at any panel width. */
+@media screen {
+ .cxBoard .cxPane {position:relative;cursor:default;touch-action:pan-y pinch-zoom}
+ .cxBoard .cxPane.cxMagnified {cursor:grab;touch-action:pinch-zoom}
+ .cxBoard .cxPane.cxMagnified:active {cursor:grabbing}
+ .cxBoard .cxPeek {position:absolute;max-width:calc(100% - 12px);padding:5px 9px;line-height:1.3;font:600 14px/1.3 var(--body);background:var(--ink);color:var(--paper);box-shadow:0 2px 7px #00152c30;border-radius:5px;pointer-events:none;overflow-wrap:anywhere}
+ .cxBoard .cxDrawing .cxPart:focus-visible .cxHalo {stroke:var(--blue);stroke-width:2.25px;stroke-dasharray:6 2;vector-effect:non-scaling-stroke;fill:color-mix(in srgb,var(--blue) 9%,transparent)}
+ .cxBoard .cxDrawing.cxFine :is(.cxS,.cxW,.cxChip,.cxRing,.cxRamp) {vector-effect:non-scaling-stroke;stroke-width:1.04px}
+ .cxBoard .cxDrawing.cxFine .cxW {stroke-width:.86px}
+ .cxBoard .cxDrawing :is(.cxRef,.cxVal,.cxNet,.cxPin) {paint-order:stroke fill;stroke:var(--paper);stroke-width:.85px;stroke-linejoin:round}
+ .cxBoard .cxDrawing .cxPin {stroke:none}
+ .cxBoard .cxToolbar .cxModes {flex:none;margin-right:0;gap:1px}
+ .cxBoard .cxSpacer {flex:1}
+ .cxBoard .cxView,.cxBoard .cxPhases {appearance:auto;border:1px solid var(--rule);border-radius:6px;font:600 13px var(--body);line-height:1.1;background:var(--field,var(--paper));color:var(--ink);padding:2px 5px;min-width:0;height:29px}
+ .cxBoard .cxToolbar .cxView,.cxBoard .cxToolbar .cxPhases[hidden]{display:none}
+ .cxBoard .cxToolbar.cxMultiple .cxTitle {display:none}
+ .cxBoard .cxToolbar .cxCtl {flex:none}
+ .cxBoard .cxToolbar .cxCtl:disabled {color:var(--soft);opacity:.4;cursor:default;background:transparent}
+ .cxBoard .cxToolbar .cxCtl.cxRead {display:flex;align-items:center;padding:3px 7px;gap:5px;font:600 13px var(--body);color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 24%,var(--paper));background:var(--bgblue);height:29px;white-space:nowrap}
+ .cxBoard .cxToolbar .cxCtl.cxRead:hover:not(:disabled){border-color:var(--blue)}
+ .cxBoard .cxRead>span:first-child {display:grid}
+ .cxBoard .cxToolbar .cxCtl.cxLevel {display:grid;min-width:38px;padding:3px;font:600 13px var(--body);font-variant-numeric:tabular-nums;color:var(--ink);background:transparent}
+ .cxBoard .cxToolbar .cxCtl.cxLevel:hover{color:var(--blue);background:var(--bgblue)}
+ .cxBoard .cxToolbar .cxCtl.cxZoom {width:28px;padding:0;min-height:28px}
+ .cxBoard .cxZoom>span {display:grid}
+ @container (min-width:808px){
+  .cxBoard .cxToolbar .cxCtl.cxLevel[data-percent]:not([data-percent=""]) {display:flex;align-items:center;gap:4px;color:var(--blue)}
+  .cxBoard .cxToolbar .cxCtl.cxLevel::after{content:attr(data-percent);font-size:12px;color:var(--soft)}
+ }
+ @container (max-width:865px){
+  .cxBoard .cxToolbar .cxTitle {display:none}
+  .cxBoard .cxToolbar .cxModes .cxCtl {padding-inline:7px}
+  .lab-grid .cxBoard .cxToolbar,.cxBoard .cxToolbar{padding-inline:9px;gap:3px}
+ }
+ @container (max-width:775px){
+  .cxBoard .cxToolbar .cxModes .cxCtl {padding-inline:5px}
+  .cxBoard .cxToolbar.cxMultiple .cxReadText {display:none}
+ }
+ @container (max-width:710px){
+  .cxBoard .cxToolbar .cxModes,.cxBoard .cxToolbar .cxPhases {display:none}
+  .cxBoard .cxToolbar .cxView {display:block;max-width:157px;flex:1 1 136px}
+  .cxBoard .cxToolbar .cxCtl.cxInfo {display:grid}
+ }
+ @container (max-width:458px){
+  .cxBoard .cxToolbar .cxReadText {display:none}
+  .lab-grid .cxBoard .cxToolbar,.cxBoard .cxToolbar {padding-inline:5px;gap:2px}
+  .cxBoard .cxToolbar .cxCtl.cxRead {width:29px;padding-inline:5px}
+  .cxBoard .cxToolbar .cxView {padding-inline:3px}
+ }
+ @container (max-width:339px){
+  .cxBoard .cxToolbar .cxCtl.cxInfo {display:none}
+  .cxBoard .cxToolbar .cxCtl.cxZoom {width:25px}
+ }
+}

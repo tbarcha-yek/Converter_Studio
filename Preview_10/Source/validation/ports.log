@@ -1,0 +1,10 @@
+Offline Chromium 143.0.7499.0
+PASS Locked command and explicit circuit change, keyboard, no source in startup, five corrupt-pair guards
+PASS 06A_Command 179816 bytes Tm · crossover / PM 2.7272 kHz / 83.87° Bode gain margin · Tm No phase crossing in range Voltage loop Tv · crossover / PM 2.7298 kHz / 84.33° Sampled GM · dashboard 11.5687 dB at 25 kHz
+PASS Refused a command prediction in the divider comparison
+PASS Refused a differently labeled instrument header
+PASS 06B_Divider 179975 bytes Divider · crossover / PM 2.7791 kHz / 83.20° Bode gain margin · Divider No phase crossing in range Voltage loop Tv · crossover / PM 2.7298 kHz / 84.33° Sampled GM · dashboard 11.5687 dB at 25 kHz
+PASS Both signed and raw, physical readback, main and comparison file identity, unchanged design, save/reload
+PASS Export selector drives both graph and schematic
+PASS Split feedback and droop for generic, as-built, FET capacitance and accessible Renesas terminals
+PASS Offline. Simulation accuracy requires an external SIMPLIS run.

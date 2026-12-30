@@ -1,0 +1,5 @@
+{
+  "compilerOptions": {"target":"ES2021","module":"none","lib":["ES2021","DOM"],"strict":true,
+     "noUncheckedIndexedAccess":true,"noEmitOnError":true,"outFile":"src/project.js"},
+  "include":["web/*.ts"]
+}

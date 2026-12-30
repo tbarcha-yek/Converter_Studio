@@ -1,0 +1,16 @@
+D_Shunt 80430662 ['ISL73847', 'ISL73041'] ['-COMP/FBT', '-OUT/FBT', 'OUT/COMP'] Divider · crossover / PM
+59.676 kHz / 63.75°
+Bode gain margin · Divider
+16.2329 dB at 245.129 kHz
+Voltage loop Tv · crossover / PM
+59.687 kHz / 63.77°
+Sampled GM · dashboard
+16.3080 dB at 245.477 kHz
+E_Winding 9C206EDF ['ISL73847', 'ISL73041'] ['-COMP/FBT', '-OUT/FBT', 'OUT/COMP'] Divider · crossover / PM
+94.441 kHz / 44.32°
+Bode gain margin · Divider
+12.8851 dB at 242.819 kHz
+Voltage loop Tv · crossover / PM
+94.501 kHz / 44.34°
+Sampled GM · dashboard
+12.9573 dB at 243.213 kHz

@@ -1,0 +1,22 @@
+PASS 01 as saved Tv raw limit 90 deg, fc 18839.310 Hz, PM 78.897 deg, Bode GM 14.2774 dB
+PASS 01 as saved Tm raw limit 90 deg, fc 18783.974 Hz, PM 78.187 deg, Bode GM 13.9395 dB
+PASS 01 as saved Tdivider raw limit 90 deg, fc 18783.974 Hz, PM 78.187 deg, Bode GM 13.9395 dB
+PASS 01 as saved sampled GM 12.5700 dB, unchanged bias and stability
+PASS 08 as saved Tv raw limit 90 deg, fc 59526.097 Hz, PM 63.079 deg, Bode GM 16.4620 dB
+PASS 08 as saved Tm raw limit 90 deg, fc 59514.526 Hz, PM 63.062 deg, Bode GM 16.4753 dB
+PASS 08 as saved Tdivider raw limit 90 deg, fc 59514.526 Hz, PM 63.062 deg, Bode GM 16.4753 dB
+PASS 08 as saved sampled GM 16.5511 dB, unchanged bias and stability
+PASS 08 with droop Tv raw limit 90 deg, fc 60045.499 Hz, PM 61.992 deg, Bode GM 16.4382 dB
+PASS 08 with droop Tm raw limit 90 deg, fc 60033.931 Hz, PM 61.976 deg, Bode GM 16.4513 dB
+PASS 08 with droop Tdivider raw limit 180 deg, fc 60406.013 Hz, PM 62.912 deg, Bode GM 16.5107 dB
+PASS 08 with droop sampled GM 16.5260 dB, unchanged bias and stability
+PASS 03 ideal unloaded forward divider equals command, no phase crossing in limited sweep
+PASS 03 load op normalized residual 1.1332100193407828e-15
+PASS 07 first op normalized residual 1.812662356503272e-15
+PASS 07 load op normalized residual 5.594315114139762e-16
+PASS 07 split op normalized residual 2.0653207113736234e-15
+PASS 07 split gm normalized residual 8.136068367940314e-15
+PASS 07 no unsupported divider trace
+PASS 01 no unsupported divider trace
+PASS 20 library recipes, 104 linked schematic readbacks with both phase signs
+PASS Standalone engine regressions. No SIMPLIS solver run.

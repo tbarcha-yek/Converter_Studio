@@ -1,0 +1,21 @@
+parameter,unit,observed,studio,delta,status
+revision,id,rB40D7FA8,,,
+circuit,id,reference,,,
+injection,id,A_VCA_VC_signed,,,
+settings,id,half_discrete_native_equiv,,,
+reference,id,,nominal,,
+tolerance,%,,2,,
+pop,state,,Converged,,unknown
+load,state,,Resistor,,unknown
+mode,state,,CCM,,unknown
+vin,V,,9,,unknown
+vout,V,,5,,unknown
+iout,A,,5,,unknown
+fs,kHz,,200,,unknown
+duty,%,,56.532743,,unknown
+vc,V,,0.96943853,,unknown
+i1,A,,5,,unknown
+pp1,A pp,,1.1060368,,unknown
+ri,mV/A,,150,,unknown
+se,mV/us,,50,,unknown
+td,ns,,50,,unknown

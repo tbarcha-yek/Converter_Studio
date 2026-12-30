@@ -1,0 +1,9 @@
+PASS Series, part/µH search, applied copper, invalid states, four widths and manual detach
+PASS A_Buck AE611PYA103MSZ quantity 1 PSA, BOM, report, schematic
+PASS B_Hot AE611PYA103MSZ quantity 1 PSA, BOM, report, schematic
+PASS C_LowDCR AE613PMM301MSZ quantity 4 PSA, BOM, report, schematic
+PASS D_Shunt AE541PYA301MSZ quantity 4 PSA, BOM, report, schematic
+PASS E_Winding AE541PYA301MSZ quantity 4 PSA, BOM, report, schematic
+PASS F_SecondLC AE526PGA102MSZ quantity 1 PSA, BOM, report, schematic
+PASS G_HigherL AE613PMM441MSZ quantity 4 PSA, BOM, report, schematic
+PASS Main and second-stage controls, offline, no page or console errors

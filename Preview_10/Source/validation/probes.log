@@ -1,0 +1,3 @@
+PASS 285 cases, 12 topologies, 2482 periodic intervals, 6460 probe IDs, 1687174 channel samples, 519865 numerical checks.
+PASS unchanged legacy signals, operating points, current directions, switched-node timing, paired phase order, charge and branch balance, DCR and shunt drops, signed outputs, control trips and isolation metadata.
+Studio analytical signals only. No external simulator run.

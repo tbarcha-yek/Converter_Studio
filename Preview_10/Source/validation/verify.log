@@ -1,0 +1,13 @@
+Checking 2 phase / inductor / own / 500000 / AC
+Checking 2 phase / inductor / own / 500000 / startup
+Checking 2 phase / winding / ISL74420SLH / 500000 / AC
+Checking 2 phase / winding / ISL74420SLH / 500000 / startup
+Checking 4 phase / inductor / ISL74420SLH / 1000000 / AC
+Checking 4 phase / inductor / ISL74420SLH / 1000000 / startup
+Checking 6 phase / winding / ISL74420SLH / 500000 / AC
+Checking 6 phase / winding / ISL74420SLH / 500000 / startup
+Checking 4 phase / winding / ISL74420SLH / 650000 / AC
+Checking 4 phase / winding / ISL74420SLH / 650000 / startup
+Checking 2 phase / inductor / other / 500000 / AC
+Checking 2 phase / inductor / other / 500000 / startup
+PASS 12 Renesas netlist and schematic pairs. No simulator was run.

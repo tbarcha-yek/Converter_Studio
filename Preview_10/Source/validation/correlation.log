@@ -1,0 +1,9 @@
+Offline Chromium 143.0.7499.0 · synthetic observations only
+PASS Four-phase nominal, mean VC + controller pedestal, duty, phase current and ripple
+PASS Typed and CSV observations, relative tolerance, invalid duty, unbalanced phases, load type, failed POP
+PASS Wrong circuit, tap, revision and units, malformed numbers and unfilled templates rejected atomically
+PASS Nonuniform time integration, repeated timestamps at edges, missing channel clearing, sample headers and monotonicity
+PASS Four-case divider sensitivity. Reference, gain, ramp and both match prior analytical checks
+PASS No mobile overflow, scoped session retention, alternating clock factor of two
+PASS 20 10 2 recipes, topology keys, DCM cases
+PASS Offline. No native SIMPLIS run.

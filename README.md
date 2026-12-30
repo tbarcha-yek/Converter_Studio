@@ -1,3 +1,15 @@
+# Converter Studio · Preview 10
+
+[Standalone HTML](Converter_Studio_Preview_10.html) · [SIMPLIS cases](Coilcraft_SIMPLIS.zip) · [Run guide](Preview_10/Examples/Coilcraft_SIMPLIS/README.md) · [Full kit](Converter_Studio_Preview_10_Kit.zip) · [Source](Preview_10/Source/) · [Coilcraft data](Preview_10/Source/catalog/README.md)
+
+Use **Download raw file** on the HTML page and open the saved file in a desktop browser. No installation or connection is required. Select **Design → Real parts → Power inductors** or choose L directly on the schematic. The selector includes AE613PMM, AE611PYA, AE541PYA and AE526PGA for the primary power inductor and optional output filter. See [Preview 10](Preview_10/README.md) for model assumptions and the complete package.
+
+The [seven reference designs](Preview_10/Examples/Coilcraft_SIMPLIS/Runs/) provide AC and load-release comparisons. The [two additional Renesas-model AC cases](Preview_10/Examples/Coilcraft_SIMPLIS/Vendor_AC/) include separate signed divider-B predictions. Studio checked the generated files offline. SIMPLIS measurements are still required.
+
+The following instructions cover the earlier desktop project retained on this branch.
+
+---
+
 # Converter Studio 0.4.3
 
 Build a peak current-mode converter, edit its schematic and press **F5** to solve for the duty or phase shift needed at the requested output voltage. Use **Voltage loop** to design a compensator and check stability. Open **Control diagram** to inspect the selected feedback paths. The application runs locally and uses the supplied Python models from *Peak Current-Mode Control Pocketbook*. All project files, results and verification data stay on your computer.

@@ -1,0 +1,138 @@
+{
+  "01_Buck_Pocketbook": {
+    "net": "169370b151abe47d8d6da9f9c6dab4b0483d8585efa438168bcbb63c5b0c0171",
+    "sxsch": "86d6ef5cc1c8f6261e2b8e3536ed23ec7f9af8abd21b22010bb022d7904536f6"
+  },
+  "02_Buck_two_filters": {
+    "net": "ffaaa9cd041e858e13abda7e6dadcf9151a34e60d486e9cf679a7377b7980047",
+    "sxsch": "afb25567fe72ddc5b865ff7f24b977ad047f33cba237b04307beab91801186cb"
+  },
+  "03_Buck_four_phase": {
+    "net": "6d0109d97277a03b7b7d88fb231051eda9e06bde7f3e5cb8fc0a8b9444a05906",
+    "sxsch": "cbd6e5cf88476b2227fb588fa29e1fb3a351ec305b3e4d2477e95d3b251adce5"
+  },
+  "04_Forward_two_switch": {
+    "net": "4ad0cb6d255bd014f2e8fec0ff86d1f3169833c11182aee9d05aad1aa33c8250",
+    "sxsch": "5c53fae95c6c95996fa9f7bec778bc9665a61aa184f97b6a975bb5611fdca0ff"
+  },
+  "05_Active_clamp_forward": {
+    "net": "54423a271a83e4a83c3d4313a251966cf82f7c558e292887e7c230a4f689ebe7",
+    "sxsch": "a323ec2ca081f06753b565e756a0a2113e937055c6a454cb95fa9538c9479859"
+  },
+  "06_Push_pull_center_tap": {
+    "net": "e9b6d5dd20d9d28d8018795948050c494026492fd654b1ab05974f4eb5db2c7f",
+    "sxsch": "491a5b7cd96403c1290e0723829ad25035a621b782af4958e3bff2a442b3c1a5"
+  },
+  "07_Push_pull_current_doubler": {
+    "net": "401dd870fc131875cb6e92ff932fc6479b57cae251eaf51bd9cf6f125e6dc0bf",
+    "sxsch": "141dbe98c8c8a088184f7af152f961b21131124aeb4d8bee7a8d5ec43b092f19"
+  },
+  "08_PSFB": {
+    "net": "819af37ec36a4c226c7ce4a684ad809fc522f448d3e222f64a08f73f35e83da9",
+    "sxsch": "043e3aafd18c1dd93161916a4e35f3eb3e58f8b7f5acd9a13a7869fc0161ec31"
+  },
+  "09_Forward_GaN_rectifiers": {
+    "net": "afdf3c0ebe8888f26d522f8d1feb3e3108c34643324d719c74805fb5b4724c0a",
+    "sxsch": "3392782a806571662382c7650b85a0c9cd49f386f0b8fe3e8f1f20dc5ae81c93"
+  },
+  "10_Boost": {
+    "net": "3c94f93de491c29f17551e747e6549b46a837ee23ec5f13a74f66d0306f9eef4",
+    "sxsch": "c28cf2f7eadb530d7daeb84d7534ade5c8ae4515d7bc2c32fc032cbfdcadc65a"
+  },
+  "11_Inverting_buck_boost": {
+    "net": "ce2fae0823b84363a0a15009989b8880b0f2c698dcf3ebc6ba0e96902ecc26bb",
+    "sxsch": "3d25ab7922e165e30387a44db522a69b52554aca0a9a5059a9417029680137c0"
+  },
+  "12_Flyback_CCM": {
+    "net": "7fb798b55288e6ee7bf85f9ddb0a435c505bc6173f28c2cc577da632305da96d",
+    "sxsch": "cbfe31877d0ed73d08501f97482c6f8b40ccf183cd5e1622806555677bfff79b"
+  },
+  "13_Flyback_two_filters": {
+    "net": "a29e74179798604c918f1774bf44b568639cc78f54e841b2b33559e5a8e0cd90",
+    "sxsch": "4c16a4540575db22ff5919ae15a006b6a19a2739ca1aecc02d6a70522230f39a"
+  },
+  "14_Flyback_DCM": {
+    "net": "ca731fe206d015926b704544b14c16c0575d62083936ce148942d1b966085428",
+    "sxsch": "55fc36e0f2c90d3c8bc79df8e1dd98655fb422166d73674f27ea2f1d6d48052d"
+  },
+  "15_Flyback_two_switch": {
+    "net": "e5518c800f5e06bb714709f4e764b076f226302c8409d76a403e4ef56f05730d",
+    "sxsch": "f9f6a5c29bec1d9375d440305ed6949f979f216e727064403640125d885ec849"
+  },
+  "16_Flybuck": {
+    "net": "5e86f27c3188171ee06861f941876a2302947a411951a133e97b43228e60444d",
+    "sxsch": "896a2e794e3af0e310d06eb3fc671ded2816de8e9fbc17d24eb6bc8d69c73637"
+  },
+  "17_Forward_opto": {
+    "net": "9946091a36fcac2090e10cf18a3a2afb7a4127fe126f13a3fcf422beee69364e",
+    "sxsch": "20a189b7e146f7f8000e1f23d8e7bf095cf3ab22b47205d88f8ae8d24000641c"
+  },
+  "18_Flyback_opto": {
+    "net": "1047e44720db05eeb02c6443e4917170e7fdfa226a3f5b99a00e4efca87bc3d3",
+    "sxsch": "4f689f5a4d40d44d10bb177acb90fa7338828a6960973022ed95149d6db6f80a"
+  },
+  "19_Forward_current_transformer": {
+    "net": "b33a30aeef1206cc4bcea73c2dd7d51927c5232584d6829bcd44ca6b515a145a",
+    "sxsch": "fef62dc5dcf57a749b4e9133678dd2ee96cb856411f787a860421c85dd10916a"
+  },
+  "20_Forward_real_parts": {
+    "net": "edb29cc66bfd797a70651a277a88f007824484227aa845603c67f55a9a3f18cd",
+    "sxsch": "79f5a8fb0ffa8141b9217fcc97584e054d5a4e0363fac6699528972727b30dc6"
+  },
+  "21_Forward_single_switch": {
+    "net": "6f26e0087d45528128d7b6c628409251ae3256db1e4cb24b9a356ea84782de9c",
+    "sxsch": "218f1cb6c7e44410c506cbe30572d6197976c0214c9ddfaf4a5a261c0ee868d1"
+  },
+  "22_Full_bridge": {
+    "net": "ce8f9842b7f7652921c507ddf9cb94a8f841c2f6b931ea4fb7030ff04f3f32d2",
+    "sxsch": "0256ae5644f9153d6422a7b85c8f2f522ca83457ad264e65c4762a92fe10f032"
+  },
+  "23_Buck_two_capacitor_banks": {
+    "net": "189449b0975179a7af2a89b68371097f5f1ea2ee0b0f4e4ecade69a95bebeb35",
+    "sxsch": "ee4a9c462575bd29ece9a2aeb70e34d405cc1f357e7a47dbaa9b2c45d70e524d"
+  },
+  "24_Buck_command_injection": {
+    "net": "a4dd800532eb384f7c5756c38f9437827fbc6c6c6a60bb40125aaa10650d2c7c",
+    "sxsch": "ace9c6940fe8d3543a0e2fffeceee3780b1dc67be419e2cd1d39fe168605039b"
+  },
+  "25_Buck_Renesas_as_built": {
+    "net": "e33074847ac52bf8bc6ea78f908e3629dcacabf034beae15d7de25ff13960daa",
+    "sxsch": "7debc063c053edaac1ed96fe48e4008a45168dfff0d974bc201ed73a9d03d878"
+  },
+  "26_Buck_Renesas_external_models": {
+    "net": "b1b10230c9e84c856a5c2a130aaa8ceee01fad2f7df33223be1aedba3a9d8ffd",
+    "sxsch": "e87dd3cb3aaee2d19e6d11b22e82525a99117628c2e7653427c52318e1f24610"
+  },
+  "27_Buck_10V_stage_comparison": {
+    "net": "0dde7881fc27219c6109336c29dd62c539a7e807264ac80ef296bd01318422ab",
+    "sxsch": "20bd8eef2d96175e4043d8815b05654cec58104beb1b6af9ce649719e7d7a240"
+  },
+  "28_Buck_OTA": {
+    "net": "4b3c052f8f3c95e63792301ea45d7b3e4517b5fa6b035f5412acae2995463b7c",
+    "sxsch": "41309b40eed690d27ede8e30382890fafaed021d58e83c3cd47b5c5a29772b8a"
+  },
+  "29_Forward_equivalent_reset": {
+    "net": "9ec9766d99262b0f26b8de644d766b1b5b9d13dd7cc363c776ac26ef040db4a9",
+    "sxsch": "9e01eed758843035e593f2e729915bbea50f0e2794662424ed1e2051d0bedeea"
+  },
+  "30_Buck_Tm": {
+    "net": "9241da058a2765e8f4728844b8330bf39aa91d35d9b8d674bda2dd1d59ecf987",
+    "sxsch": "97bf9ea349400eddec0479f3679a6514c3f1c6592dddb79ae44b086d02d7f1a5"
+  },
+  "31_Forward_Tm": {
+    "net": "20e28ffbc54c13b47358f99238b8a3e1b791f733cc66965f87e7dc2e98f5fc5d",
+    "sxsch": "a0d0bb1040c0413b0d8fc63d3404bc68b4738bfa546446253e4f58871919e305"
+  },
+  "32_Forward_CT_Tm": {
+    "net": "f8314bf7d7e28cb742dd2e0d5e54b38b05c6b54aee8c857e1b1dda6988d31613",
+    "sxsch": "56a1d6c4fd20ef3ef213add1d4237d818f025651508b2f11e1d736d369fb335d"
+  },
+  "33_Buck_default": {
+    "net": "8a33387e5703382ad3366f6aeb1152662d4d26f6539f08757f3626d452f78109",
+    "sxsch": "95c9d93efc56786597a5582a3256d5cbb92f304f1c68be67f949af7fd90525a6"
+  },
+  "34_Forward_default": {
+    "net": "e8a735174ae1f81b6a149e673b5ea8f3cb057805d7c9d0fb8dce6ce47c392865",
+    "sxsch": "82315db90ebcd758b5e51bb943fd5f4279fc04a9351f5b3a17cf91e174f53d4b"
+  }
+}

@@ -1,0 +1,75 @@
+/* One on-circuit selector drives the Studio and SIMPLIS cuts. A dormant
+   measurement is a through wire in the enlarged schematic. */
+.cxBoard .cxDrawing g.cxProbe{
+ --pi-fill:var(--paper);
+ --pi-accent:var(--blue);
+ --pi-letter:var(--blue);
+ cursor:pointer;outline:none;stroke-linecap:round;stroke-linejoin:round;
+}
+.cxBoard .cxDrawing g.cxProbe.piLocked{
+ --pi-fill:var(--page);
+ --pi-letter:var(--soft);
+ --pi-accent:var(--soft);
+}
+.cxBoard .cxDrawing g.cxProbe.piHere{
+ --pi-fill:var(--bgblue);
+ --pi-accent:var(--blue);
+ --pi-letter:var(--blue);
+}
+.cxBoard .cxDrawing g.cxProbe.piMatched{
+ --pi-fill:#006e66;
+ --pi-letter:white;
+ --pi-accent:#006e66;
+}
+.cxBoard .cxDrawing g.cxProbe .piDot,.cxBoard .cxDrawing g.cxProbe .piTag{
+ fill:var(--pi-fill);
+ stroke:var(--pi-accent);
+ stroke-width:2.3;
+}
+.cxBoard .cxDrawing g.cxProbe.piLocked :is(.piDot,.piTag,.piPort){stroke-dasharray:5 4}
+.cxBoard .cxDrawing g.cxProbe .piHalo{fill:transparent}
+.cxBoard .cxDrawing g.cxProbe.piMatched .piHalo{fill:color-mix(in srgb,var(--green) 21%,transparent)}
+.cxBoard .cxDrawing g.cxProbe .piPort{
+ fill:var(--paper);stroke:var(--pi-accent);stroke-width:2.3;
+}
+.cxBoard .cxDrawing g.cxProbe .piShort{stroke:var(--cxWire);stroke-width:1.82}
+.cxBoard .cxDrawing g.cxProbe .piGuide{fill:none;stroke:var(--pi-accent);stroke-width:1.6;stroke-dasharray:2 5}
+.cxBoard .cxDrawing g.cxProbe .piSignal{visibility:hidden}
+.cxBoard .cxDrawing g.cxProbe.piHere .piSignal{visibility:visible}
+.cxBoard .cxDrawing g.cxProbe.piHere .piShort{opacity:0}
+.cxBoard .cxDrawing g.cxProbe .piSignal path{stroke:var(--pi-accent);stroke-width:2.8;fill:none}
+.cxBoard .cxDrawing g.cxProbe text.cxProbe{fill:var(--pi-letter);font-size:21px;font-weight:760}
+.cxBoard .cxDrawing g.cxProbe text.cxProbeName{fill:var(--pi-letter);font-size:17px;font-weight:600}
+.cxBoard .cxDrawing g.cxProbe text.cxPolarity{fill:var(--blue);font-size:17px;font-weight:680}
+.cxBoard .cxDrawing text.piStatus{fill:var(--ink);font-size:16px;font-weight:630}
+.cxBoard .cxDrawing g.cxProbe:is(:hover,:focus-visible) :is(.piTag,.piDot,.piPort){stroke:var(--ink);stroke-width:3.4}
+.cxBoard .cxDrawing g.cxProbe:is(:hover,:focus-visible) .piHalo{fill:color-mix(in srgb,var(--blue) 22%,transparent)}
+.cxBoard .cxDrawing g.cxProbe:focus-visible .piTag,.cxBoard .cxDrawing g.cxProbe:focus-visible .piDot{outline-offset:4px;outline:2px solid var(--blue)}
+.cxBoard .cxDrawing .cxProbe text{pointer-events:none}
+@media screen{
+ @container (max-width:1000px){.cxBoard .cxToolbar .cxTitle{display:none}}
+ @container (max-width:920px){
+   .cxBoard .cxToolbar .cxModes .cxCtl{padding-inline:5px}
+   .cxBoard .cxToolbar.cxMultiple .cxReadText{display:none}
+ }
+ @container (max-width:812px){
+   .cxBoard .cxToolbar .cxReadText,.cxBoard .cxToolbar.cxMultiple .cxModes,.cxBoard .cxToolbar.cxMultiple .cxPhases{display:none}
+   .cxBoard .cxToolbar.cxMultiple .cxView{display:block;max-width:157px;flex:1 1 136px}
+ }
+ @container (max-width:740px){
+   .cxBoard .cxToolbar .cxModes,.cxBoard .cxToolbar .cxPhases{display:none}
+   .cxBoard .cxToolbar .cxView{display:block;max-width:157px;flex:1 1 136px}
+ }
+}
+
+.cxBoard .cxDrawing g.cxProbe .piHit{fill:transparent;pointer-events:all}
+.cxBoard .cxDrawing g.cxProbe text.cxSource{fill:var(--blue);font-size:15px;font-weight:700}
+@media screen{
+ @container (max-width:550px){
+   .cxBoard .cxDrawing .piCaption{transform-box:fill-box;transform-origin:center;transform:scale(1.22)}
+   .cxBoard .cxDrawing .piMap .cxNet{font-size:18px}
+   .cxBoard .cxDrawing .piMap text.piStatus{font-size:20px}
+   .cxBoard .cxDrawing .piMap text.cxSource{font-size:18px}
+ }
+}
+

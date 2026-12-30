@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Converter Studio · Circuit workspace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@@math.css@@</style>
+<style id="base-styles">@@base.css@@</style>
+<style>@@simplis.css@@</style>
+<style>@@schematic.css@@</style>
+<style>@@workspace.css@@</style>
+<style>@@lab.css@@</style>
+<style>@@workspace4.css@@</style>
+<style>@@drawing.css@@</style>
+<style>@@export.css@@</style>
+<style>@@ports.css@@</style>
+<style>@@markers.css@@</style>
+<style id="osc-styles">@@oscillator.css@@</style>
+<style>@@correlation.css@@</style>
+<style>@@wires.css@@</style>
+<style id="preview8-styles">@@preview8.css@@</style>
+<style>@@stress.css@@</style>
+<style>@@coils.css@@</style>
+</head>
+<body class="guided">
+<div id="app" class="start">
+  <header id="bar"></header>
+  <nav id="steps" aria-label="Steps of the design" hidden></nav>
+  <section id="vitals" aria-label="What the loop looks like now" hidden></section>
+  <main id="main"><p>Converter Studio needs JavaScript.</p></main>
+</div>
+<div id="toast" role="status"></div>
+<script>@@00-katex.js@@</script>
+<script>@@01-num.js@@</script>
+<script>@@02-exact.js@@</script>
+<script>@@03-sense.js@@</script>
+<script>@@04-buck.js@@</script>
+<script>@@05-forward.js@@</script>
+<script>@@06-boost.js@@</script>
+<script>@@07-worst.js@@</script>
+<script>@@08-sim.js@@</script>
+<script>@@09-format.js@@</script>
+<script>@@10-design.js@@</script>
+<script>@@11-tasks.js@@</script>
+<script>@@11b-stress.js@@</script>
+<script>@@12-steps.js@@</script>
+<script>@@13-blocks.js@@</script>
+<script>@@14-loops.js@@</script>
+<script>@@15-looptext.js@@</script>
+<script>@@16-library.js@@</script>
+<script>@@17-bank.js@@</script>
+<script>@@18-real.js@@</script>
+<script>@@renclock.js@@</script>
+<script>@@models.js@@</script>
+<script>@@19-simplis.js@@</script>
+<script>@@20-sxsch.js@@</script>
+<script>@@21-refs.js@@</script>
+<script type="application/json" id="c10-catalog">@@coils.json@@</script>
+<script>@@project.js@@</script>
+<script>@@22-base.js@@</script>
+<script>@@23-plot.js@@</script>
+<script>@@24-schematic.js@@</script>
+<script>@@25-sensing.js@@</script>
+<script>@@26-control.js@@</script>
+<script>@@27-control_svg.js@@</script>
+<script>@@28-diagram.js@@</script>
+<script>@@29-loopmap.js@@</script>
+<script>@@30-parts.js@@</script>
+<script>@@31-chips.js@@</script>
+<script>@@32-pages.js@@</script>
+<script>@@33-more.js@@</script>
+<script>@@34-report.js@@</script>
+<script>@@35-selftest.js@@</script>
+<script>@@36-canvas.js@@</script>
+<script>@@37-impedance.js@@</script>
+<script>@@38-learn.js@@</script>
+<script>@@39-workspace.js@@</script>
+<script>@@40-dock.js@@</script>
+<script>@@41-inspector.js@@</script>
+<script type="application/json" id="studio-examples">@@examples.json@@</script>
+<script>Studio.install(self.UI, self.PCM);</script>
+<script>@@45-ports.js@@</script>
+<script>@@44-injections.js@@</script>
+<script>@@46-oscillator.js@@</script>
+<script>@@47-correlation.js@@</script>
+<script>@@48-wires.js@@</script>
+<script>@@49-wca.js@@</script>
+<script>@@50-stress.js@@</script>
+<script>@@51-coils.js@@</script>
+<script>@@43-studio.js@@</script>
+<script>@@42-main.js@@</script>
+</body>
+</html>

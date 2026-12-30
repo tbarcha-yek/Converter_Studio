@@ -1,0 +1,36 @@
+Chromium 143.0.7499.0 offline
+Reference buck PASS [4988.869910866525, 78.38558441565371, 12.190854434492117] [4990, 78.4, 12.19] 
+Reference two PASS [2729.84202575462, 84.3257815407995, 11.568719469087537] [2730, 84.3, 11.57] 
+Reference rail PASS [60019.06944790736, 74.8841943493508, 12.421235086525716] [60020, 74.9, 12.42] 
+Reference forward PASS [15072.953405993354, 80.97019452011847, 14.2037338803443] [15070, 81, 14.22] 
+Reference clamp PASS [14102.781784463798, 78.22112273975192, 15.009943886488042] [14100, 78.2, 15.01] 
+Reference pushpull PASS [15069.219019017764, 78.17048558665873, 13.44948876663664] [15070, 78.2, 13.45] 
+Reference doubler PASS [9989.76783221554, 75.3283503336161, 14.62522181070259] [9990, 75.3, 14.63] 
+Reference psfb PASS [14737.786325243123, 78.35207602836087, 13.769044037016885] [14740, 78.4, 13.77] 
+Reference sr PASS [15005.36069810687, 81.07603464843885, 13.864506482996834] [15010, 81.1, 13.86] 
+Reference boost PASS [4003.2419141610367, 63.65475346388642, 12.26265245077957] [4000, 63.7, 12.26] 
+Reference buckboost PASS [4406.9810993173805, 62.95161953802311, 11.904597914790177] [4410, 63, 11.9] 
+Reference flya PASS [4935.096392453463, 63.529757667280634, 12.4576778515403] [4940, 63.5, 12.46] 
+Reference flytwo PASS [2768.654568494638, 75.8143014800787, 18.497388413467032] [2770, 75.8, 18.5] 
+Reference flyb PASS [9856.23913348327, 81.25120413665971, 13.148108180095118] [9860, 81.3, 13.15] 
+Reference flyc PASS [6727.120358897018, 63.32458989459934, 12.008769870562691] [6730, 63.3, 12.01] 
+Reference flybuck PASS [10017.806444249665, 97.03519676678793, 14.222717239797335] [10020, 97, 14.22] 
+Reference opto PASS [9323.20594011313, 78.32463585844275, 21.27762892660424] [9320, 78.3, 21.3] 
+Reference optob PASS [6810.735954377699, 64.33085418063231, 27.13610083521857] [6810, 64.3, 27.14] 
+Reference walk PASS [9916.667054326843, 84.61527859251665, 17.03227637906011] [9920, 84.6, 17.03] 
+Reference real PASS [9730.477399903955, 83.24725084572219, 18.78712468110733] [9730, 83.2, 18.79] 
+buck 15 panels. Saved and reopened 6F3127C5 [None, None, True] failures 0
+forward2 15 panels. Saved and reopened BFE69292 [None, None, True] failures 0
+forward1 15 panels. Saved and reopened 9DFB37CA [None, None, True] failures 0
+clamp 15 panels. Saved and reopened 01171017 [None, None, True] failures 0
+pushpull 15 panels. Saved and reopened 0F3C6566 [None, None, True] failures 0
+bridge 15 panels. Saved and reopened BCA4A4C2 [None, None, True] failures 0
+psfb 15 panels. Saved and reopened FD2ACFA5 [None, None, True] failures 0
+boost 15 panels. Saved and reopened FEE13541 [None, None, True] failures 0
+buckboost 15 panels. Saved and reopened FCE14F83 [None, None, True] failures 0
+flyback 15 panels. Saved and reopened 2CFC0D96 [None, None, True] failures 0
+flyback2 15 panels. Saved and reopened EA250F99 [None, None, True] failures 0
+flybuck 15 panels. Saved and reopened 3151DA8E [None, None, True] failures 0
+Width warnings []
+Failures []
+PASS

@@ -1,0 +1,12 @@
+1 9 9 0.003038
+2 44 64 2.201362
+3 13 15 8.240117
+4 18 20 2.867055
+5 15 15 7.379677
+6 15 15 0.079837
+7 22 22 7.666589
+8 51 132 6.438335
+PASS BOM coverage, phase shunt, DCR, capacitor sharing, CT burden, damping and selected-bias sum
+PASS linear derating, invalid inputs, over-limit links, undo, redo, save, reload, report summary
+PASS added heat, changed bias, desktop and small screens, unstable operating point exclusion
+PASS No network requests, page or console errors.

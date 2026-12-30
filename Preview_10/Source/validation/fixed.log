@@ -1,0 +1,5 @@
+PASS count changes, per-part changes, disabled and re-enabled ceramics, compensation and two netlists
+PASS legacy project and baseline recovery, explicit equivalent ESL preserved
+PASS nominal and one- and two-parameter ceramic tolerance corners
+PASS automatic and manual slope requests, hardware ramp and low ramp corner
+PASS 8 built-in designs keep their fitted values after hold and reload

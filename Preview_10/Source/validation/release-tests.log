@@ -1,0 +1,50 @@
+Browser 143.0.7499.0
+Initial 4361895F
+Layout presets 1920 1080 PASS
+Layout presets 1536 864 PASS
+Layout presets 1366 768 PASS
+Layout presets 1280 720 PASS
+Layout presets 1100 700 PASS
+Layout presets 1024 768 PASS
+Layout presets 920 720 PASS
+Layout presets 768 920 PASS
+Layout presets 390 844 PASS
+Layout presets 360 760 PASS
+Drag, keyboard resize and reset PASS
+Expand and restore all four panes PASS
+Edited capacitor [2, 53268.78826288991, 26746.537874365273, 80.7967827521475]
+Panel changes PASS
+Panel learn PASS
+Panel control PASS
+Panel wave PASS
+Panel parts PASS
+Panel z PASS
+Panel step PASS
+Tm, linked cursor, comparison and equation pin PASS
+Context and notebook PASS
+Tool workbench PASS
+Tool need PASS
+Tool real PASS
+Tool stage PASS
+Tool current PASS
+Tool diagram PASS
+Tool plant PASS
+Tool voltage PASS
+Tool impedance PASS
+Tool map PASS
+Tool step PASS
+Tool filter PASS
+Tool worst PASS
+Tool stress PASS
+Tool report PASS
+Save, reload PASS
+01_Buck_200kHz.cstudio 6F3127C5 PASS
+SIMPLIS matched download 162245
+02_Buck_TwoPhase.cstudio B85C6A8F PASS
+03_Forward_Direct.cstudio BFE69292 PASS
+04_Forward_CT_SR.cstudio A83278FE PASS
+05_PushPull_CenterTap.cstudio C0B803AC PASS
+06_Buck_SecondLC.cstudio 5E8599E7 PASS
+07_ActiveClamp_SecondLC.cstudio DFB502EC PASS
+08_Buck_FourPhase_DCR.cstudio CB91F58A PASS
+PASS. No external requests, script or console errors.

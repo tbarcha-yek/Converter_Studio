@@ -1,0 +1,12 @@
+PASS AE613PMM 10 MPNs, both slots, typ/max DCR, fitted and model values, temperature bounds
+PASS AE611PYA 13 MPNs, both slots, typ/max DCR, fitted and model values, temperature bounds
+PASS AE541PYA 13 MPNs, both slots, typ/max DCR, fitted and model values, temperature bounds
+PASS AE526PGA 20 MPNs, both slots, typ/max DCR, fitted and model values, temperature bounds
+PASS independent L and Lf, copper at +75 and -25 degC, undo/redo, browser recovery, downloaded project reload
+PASS numeric overrides, second filter disabled, explicit detach keeps L/DCR
+PASS held and released values, inline shunt, switching to and from winding sensing, L/DCR time constant
+PASS ISL73847SEH 2 phases, AE611PYA682MSZ per-phase DCR plus shunt, valid saved fit
+PASS ISL73847SEH 4 phases, AE613PMM321MSZ per-phase DCR plus shunt, valid saved fit
+PASS invalid API arguments and 40 bad design/baseline imports rejected, numeric legacy fallback, history preserved
+PASS topology coverage, no transformer primary substitutions, secondary LC allowed where supported
+PASS standalone file, no network requests, page errors or console errors
