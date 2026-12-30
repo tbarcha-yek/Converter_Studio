@@ -1,7 +1,7 @@
 parameter,unit,observed,studio,delta,status
 revision,id,r80430662,,,
 circuit,id,reference,,,
-injection,id,A_VCA_VC_signed,,,
+injection,id,A_VCA_VC_raw,,,
 settings,id,half_discrete_native_equiv,,,
 reference,id,,nominal,,
 tolerance,%,,2,,

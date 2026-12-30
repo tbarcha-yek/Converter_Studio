@@ -152,7 +152,7 @@
     "level": "reference",
     "sim": {
       "plane": "command",
-      "phase": "studio",
+      "phase": "raw",
       "cap": "discrete",
       "sweep": "half",
       "reset": "pair",

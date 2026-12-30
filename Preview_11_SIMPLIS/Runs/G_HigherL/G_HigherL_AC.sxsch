@@ -3,7 +3,7 @@ SIMetrixFile type=schematic format=1.0 revision=8
 .Schematic
 .SymbolLibrary
 .Symbol
-Attributes format=1.0 revision=8 name="Bode_Probe2" description="AC gain and phase with measurements" catalog="Converter Studio"
+Attributes format=1.0 revision=8 name="Bode_Probe2" description="Probe - Bode plot (combined gain and phase) w/ Measurements" catalog="Converter Studio"
 Segment x1=0 y1=0 x2=120 y2=0 
 Segment x1=840 y1=0 x2=960 y2=0 
 Segment x1=120 y1=-120 x2=150 y2=-150 
@@ -1025,7 +1025,7 @@ Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rota
 .Instance
 Attributes type=symbol name="cs_ac_inj" selected=0 protected=0 x=18960 y=1440 orient=N0 
 Property name="MODEL" value="V" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="NOTE" value="BODE PLOTS / STUDIO" autopos=0 x=-960 y=-1320 align=LeftBase linear=1 font=Default order=-1
+Property name="NOTE" value="BODE PLOTS / RAW RETURN" autopos=0 x=-960 y=-1320 align=LeftBase linear=1 font=Default order=-1
 Property name="REF" value="V_INJ" autopos=0 x=100 y=-163 align=LeftBase linear=1 font=Default order=-1
 Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
@@ -1090,7 +1090,7 @@ Property name="VALUE" value="OUT" autopos=1 normal=Right rotated=Bottom linear=1
 Attributes type=symbol name="Bode_Probe2" selected=0 protected=0 x=18720 y=2040 orient=N0 
 Property name="CURVE_LOCATION" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="GAIN_AXIS_LABEL" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="GAIN_COLOR" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="GAIN_COLOR" value="-1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="GAIN_GRID" value="20" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="GAIN_LABEL" value="Loop gain" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="GAIN_LIMIT_MAX" value="80" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
@@ -1099,17 +1099,18 @@ Property name="GAIN_USE_AUTO_GRID" value="1" autopos=1 normal=Left rotated=Left 
 Property name="GAIN_USE_AUTO_LIMITS" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="GAIN_VERTICAL" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="GRAPH_NAME" value="Loop gain" autopos=0 x=210 y=-190 align=LeftBase linear=1 font=Default order=-1
-Property name="MEASURE_SPEC_GAIN" value="Gain\\sCrossover\\sFrequency\\s(dB\\sPlot)|0|0|0|0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="PERSISTENCE" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="MEASURE_SPEC_GAIN" value="Gain\\sCrossover\\sFrequency\\s(dB\\sPlot)|0|0|0|0!Gain\\sMargin\\s(dB\\sPlot)|0|0|0|0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="MEASURE_SPEC_PHASE" value="Phase\\sMargin\\s(Phase\\sPlot)|0|0|0|0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PERSISTENCE" value="-1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PHASE_AXIS_LABEL" value="" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="PHASE_COLOR" value="255" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PHASE_COLOR" value="-1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PHASE_GRID" value="45" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="PHASE_LABEL" value="Loop phase" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PHASE_LABEL" value="Phase" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PHASE_LIMIT_MAX" value="180" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PHASE_LIMIT_MIN" value="-180" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PHASE_USE_AUTO_GRID" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PHASE_USE_AUTO_LIMITS" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="PHASE_VERTICAL" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PHASE_VERTICAL" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PLOT_GAIN" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PLOT_PHASE" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PROBE_DISABLED" value="false" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
@@ -1117,9 +1118,9 @@ Property name="REF" value="PROBE_LOOP" autopos=1 normal=Left rotated=Left visibl
 Property name="SEPARATE_CURVES" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="TEXT" value="-VCA/VC" autopos=0 x=270 y=163 align=LeftBase linear=1 font=Default order=-1
+Property name="TEXT" value="VCA/VC" autopos=0 x=300 y=163 align=LeftBase linear=1 font=Default order=-1
 Property name="USE_GRAPH_NAME_AS_TITLE" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="VERTICAL_ORDER" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="VERTICAL_ORDER" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 .EndInstance
 .Instance
 Attributes type=symbol name="Bode_Probe2" selected=0 protected=0 x=18720 y=2760 orient=N0 
@@ -1143,7 +1144,7 @@ Property name="PHASE_LIMIT_MAX" value="180" autopos=1 normal=Left rotated=Left v
 Property name="PHASE_LIMIT_MIN" value="-180" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PHASE_USE_AUTO_GRID" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PHASE_USE_AUTO_LIMITS" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="PHASE_VERTICAL" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
+Property name="PHASE_VERTICAL" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PLOT_GAIN" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PLOT_PHASE" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="PROBE_DISABLED" value="false" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
@@ -1151,7 +1152,7 @@ Property name="REF" value="PROBE_COMP" autopos=1 normal=Left rotated=Left visibl
 Property name="SEPARATE_CURVES" value="0" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="StyleNormal" value="DefaultInstance" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
-Property name="TEXT" value="-VCA/OUT" autopos=0 x=240 y=163 align=LeftBase linear=1 font=Default order=-1
+Property name="TEXT" value="VCA/OUT" autopos=0 x=270 y=163 align=LeftBase linear=1 font=Default order=-1
 Property name="USE_GRAPH_NAME_AS_TITLE" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 Property name="VERTICAL_ORDER" value="1" autopos=1 normal=Left rotated=Left visible=0 font=Default order=-1
 .EndInstance
@@ -6216,7 +6217,7 @@ Attributes x1=44160 y1=16440 x2=44400 y2=16440
 Property name="StyleNormal" value="DefaultWire" autopos=1 normal=Bottom rotated=Bottom visible=0 font=User4 order=-1
 Property name="StyleSelected" value="DefaultSelected" autopos=1 normal=Bottom rotated=Bottom visible=0 font=User4 order=-1
 .EndWire
-Text value=".simulator SIMPLIS\n.ac DEC 200 100 250000\n.print\n+ ALL\n.options\n+ PSP_NPT=10001\n+ POP_ITRMAX=200\n+ POP_OUTPUT_CYCLES=5\n+ SNAPSHOT_INTVL=0\n+ SNAPSHOT_NPT=11\n+ NEW_ANALYSIS\n+ MIN_AVG_TOPOLOGY_DUR=1a\n+ AVG_TOPOLOGY_DUR_MEASUREMENT_WINDOW=128\n.pop\n+ TRIG_GATE=!D_POP\n+ TRIG_COND=0_TO_1\n+ MAX_PERIOD=0.000003000000000\n+ CONVERGENCE=1p\n+ CYCLES_BEFORE_LAUNCH=10\n+ TD_RUN_AFTER_POP_FAILS=0.004\n.tran 4e-5 0\n\n.simulator DEFAULT\n* Converter Studio: the models that the parts of this sheet name\n.MODEL SW_1EM5 VCSW ROFF=1e7 RON=1e-5 TH=2.5 HYSTWD=1 LOGIC=POS\n.MODEL G_PWM COMP RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=2u DELAY=0\n.MODEL G_AND2 AND2 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS\n.MODEL G_OR2 OR2 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS\n.MODEL G_SRFF SRFF RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS\n.MODEL SW_0P1_1E9 VCSW ROFF=1e9 RON=0.1 TH=2.5 HYSTWD=1 LOGIC=POS\n.MODEL G_COMP COMP RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=100u DELAY=0\n.MODEL G_AND3 AND3 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS\n* AC response at the V_INJ test plane. Ratios below use small-signal node voltages.\n* Studio phase convention. The loop is minus the return. Its critical point is -1.\n* At unity gain add 180 degrees to the loop phase on the branch near -180 degrees.\n* Power stage   OUT/VC\n* Loop gain   -VCA/VC\n* Compensator   -VCA/OUT\n* VC drives the modulator. VCA is the return after compensation and any command scaling or delay.\n*\n* F_CS current amplifiers include the 0 V branch sensor. Each gain is in A/A.\n* R_RI or the shunt network converts the summed current into voltage.\n* F_CS_0_IL0 drives CS_0 at 1 A/A. Equivalent netlist reader V_S_IL0.\n* F_CS_1_IL1 drives CS_1 at 1 A/A. Equivalent netlist reader V_S_IL1.\n* F_CS_2_IL2 drives CS_2 at 1 A/A. Equivalent netlist reader V_S_IL2.\n* F_CS_3_IL3 drives CS_3 at 1 A/A. Equivalent netlist reader V_S_IL3.\n* Converter Studio Real Parts: G_HigherL, as a circuit for SIMPLIS\n* Buck converter, 4 phases, 6 V in, 0.801 V and 60 A out, 500 kHz.\n* Coilcraft L = 4 x AE613PMM441MSZ, each 4.4e-7 H, DCR 1.8e-4 Ohm (typ at 25 C, winding 25 C).\n* Linear inductance and winding DCR only. Bias dependence, saturation, AC copper and core loss are excluded.\n* Studio switching model. See notes below for any circuit substitutions.\n*\n* To run it: menu Simulator > Run Schematic (F9). It finds the periodic operating point (POP),\n* then the AC sweep and a transient run.\n* Studio supplies the initial voltages and currents for discrete capacitors and inductors.\n* Read the signal names from their flags. Signals include OUT output, VC control voltage, Q_0 the flip-flop of\n* the first comparator, G_... the gates. Current sensing uses\n* zero-volt readers, either separate or inside four-terminal amplifiers. Studio loop gain is minus the voltage\n* of VCA over that of VC.\n* Use POP to establish the operating point before interpreting the AC results.\n* Paired AC test. POP search is limited to 1.5 switching periods. No load step. Use the separate release\n* drawing for the transient.\n* The exported wiring can be checked in Studio. Validate the operating point, waveforms and AC traces in\n* SIMPLIS.\n* Physical phase 1 maps to X0 and L_IL0.\n* Physical phase 2 maps to X2 and L_IL2.\n* Physical phase 3 maps to X1 and L_IL1.\n* Physical phase 4 maps to X3 and L_IL3.\n* Power path per inductor = winding 1.8e-4 Ohm + shunt 0.002 Ohm. The sense copy adds no second drop.\n*\n* Note: Analytical comparison. Buffered sense pickoff, command injection, Tm = -V(VCA)/V(VC). Verify POP, DC\n* bias and waveform timing first. The dashboard crossover normally uses Tv.\n*\n"
+Text value=".simulator SIMPLIS\n.print\n+ ALL\n.options\n+ PSP_NPT=10001\n+ POP_ITRMAX=100\n+ POP_OUTPUT_CYCLES=5\n+ SNAPSHOT_INTVL=0\n+ SNAPSHOT_NPT=11\n+ NEW_ANALYSIS\n+ MIN_AVG_TOPOLOGY_DUR=1a\n+ AVG_TOPOLOGY_DUR_MEASUREMENT_WINDOW=128\n.pop TRIG_GATE=!D_POP TRIG_COND=0_TO_1 MAX_PERIOD=3e-6\n+ CONVERGENCE=1p CYCLES_BEFORE_LAUNCH=10 TD_RUN_AFTER_POP_FAILS=0.004\n.ac DEC 200 100 250000\n.tran 4e-5 0\n\n.simulator DEFAULT\n* Converter Studio: the models that the parts of this sheet name\n.MODEL SW_1EM5 VCSW ROFF=1e7 RON=1e-5 TH=2.5 HYSTWD=1 LOGIC=POS\n.MODEL G_PWM COMP RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=2u DELAY=0\n.MODEL G_AND2 AND2 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS\n.MODEL G_OR2 OR2 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS\n.MODEL G_SRFF SRFF RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS\n.MODEL SW_0P1_1E9 VCSW ROFF=1e9 RON=0.1 TH=2.5 HYSTWD=1 LOGIC=POS\n.MODEL G_COMP COMP RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=100u DELAY=0\n.MODEL G_AND3 AND3 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS\n* AC response at the V_INJ test plane. Ratios below use small-signal node voltages.\n* Basso phase convention. Loop gain here is the raw return. Its critical point is +1.\n* Negate both loop and compensator for comparison with Studio. Magnitudes are unchanged.\n* Power stage   OUT/VC\n* Loop gain   VCA/VC\n* Compensator   VCA/OUT\n* VC drives the modulator. VCA is the return after compensation and any command scaling or delay.\n*\n* F_CS current amplifiers include the 0 V branch sensor. Each gain is in A/A.\n* R_RI or the shunt network converts the summed current into voltage.\n* F_CS_0_IL0 drives CS_0 at 1 A/A. Equivalent netlist reader V_S_IL0.\n* F_CS_1_IL1 drives CS_1 at 1 A/A. Equivalent netlist reader V_S_IL1.\n* F_CS_2_IL2 drives CS_2 at 1 A/A. Equivalent netlist reader V_S_IL2.\n* F_CS_3_IL3 drives CS_3 at 1 A/A. Equivalent netlist reader V_S_IL3.\n* Converter Studio Real Parts: G_HigherL, as a circuit for SIMPLIS\n* Buck converter, 4 phases, 6 V in, 0.801 V and 60 A out, 500 kHz.\n* Coilcraft L = 4 x AE613PMM441MSZ, each 4.4e-7 H, DCR 1.8e-4 Ohm (typ at 25 C, winding 25 C).\n* Linear inductance and winding DCR only. Bias dependence, saturation, AC copper and core loss are excluded.\n* Studio switching model. See notes below for any circuit substitutions.\n*\n* To run it: menu Simulator > Run Schematic (F9). It finds the periodic operating point (POP),\n* then the AC sweep and a transient run.\n* Studio supplies the initial voltages and currents for discrete capacitors and inductors.\n* Read the signal names from their flags. Signals include OUT output, VC control voltage, Q_0 the flip-flop of\n* the first comparator, G_... the gates. Current sensing uses\n* zero-volt readers, either separate or inside four-terminal amplifiers. Studio loop gain is minus the voltage\n* of VCA over that of VC.\n* Use POP to establish the operating point before interpreting the AC results.\n* Paired AC test. POP search is limited to 1.5 switching periods. No load step. Use the separate release\n* drawing for the transient.\n* The exported wiring can be checked in Studio. Validate the operating point, waveforms and AC traces in\n* SIMPLIS.\n* Physical phase 1 maps to X0 and L_IL0.\n* Physical phase 2 maps to X2 and L_IL2.\n* Physical phase 3 maps to X1 and L_IL1.\n* Physical phase 4 maps to X3 and L_IL3.\n* Power path per inductor = winding 1.8e-4 Ohm + shunt 0.002 Ohm. The sense copy adds no second drop.\n*\n* Note: Analytical comparison. Buffered sense pickoff, command injection, Tm = -V(VCA)/V(VC). Verify POP, DC\n* bias and waveform timing first. The dashboard crossover normally uses Tv.\n*\n"
 SimulatorMode value="Simplis"
 View x=-120 y=0 zoom=9 snapgrid=120
 .EndSchematic

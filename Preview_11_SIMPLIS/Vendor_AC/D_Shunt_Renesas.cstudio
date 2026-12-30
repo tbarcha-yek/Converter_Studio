@@ -145,7 +145,7 @@
     "level": "chips",
     "sim": {
       "plane": "divider",
-      "phase": "studio",
+      "phase": "raw",
       "cap": "discrete",
       "sweep": "half",
       "reset": "pair",

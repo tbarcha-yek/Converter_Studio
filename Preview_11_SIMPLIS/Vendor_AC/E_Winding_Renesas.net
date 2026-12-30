@@ -235,7 +235,7 @@ C_COMP 95 0 1.5e-8 IC=1.350793771
 C_POLE 46 0 2.2e-9 IC=1.35083504
 * The loop is cut here for the frequency response, by a source between OUT and FBT, the upper end of
 * R_top: signed loop gain = -V(OUT)/V(FBT).
-* Selected port B  V_INJ +FBT -OUT  Probe -OUT/FBT  signed T
+* Selected port B  V_INJ +FBT -OUT  Probe OUT/FBT  raw return
 * For the signed analytical ratio use -V(OUT)/V(FBT).
 V_INJ 94 5 AC 1 0
 
@@ -367,7 +367,7 @@ R_RC_FLT_U6 35 105 2
 .NODE_MAP POPREF 97
 .NODE_MAP POPOUT 98
 
-.OPTIONS PSP_NPT=10001 POP_ITRMAX=200 POP_OUTPUT_CYCLES=5
+.OPTIONS PSP_NPT=10001 POP_ITRMAX=100 POP_OUTPUT_CYCLES=5
 .PRINT ALL
 .POP TRIG_GATE=!D_POP TRIG_COND=0_TO_1 MAX_PERIOD=6e-6 CONVERGENCE=1p CYCLES_BEFORE_LAUNCH=10
 + TD_RUN_AFTER_POP_FAILS=0.004
