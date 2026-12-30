@@ -1,5 +1,0 @@
-PASS buck maximum trace errors in SI units {'wave': [0, 0, 0, 0], 'waveAC': 1.1102230246251565e-16, 'stage': [0, 0, 0, 0], 'stageAC': 1.1102230246251565e-16}
-PASS buckboost maximum trace errors in SI units {'waveAC': 7.105427357601002e-15, 'stageAC': 7.105427357601002e-15}
-PASS pushpull common shunt selectable in sense and power diagrams
-PASS bridge common shunt selectable in sense and power diagrams
-PASS 15 mΩ winding shared by power and sense editors, preserved through a change to an inline shunt and back

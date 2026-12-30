@@ -1,9 +1,0 @@
-PASS Ceramic bank target, plus control, electrical totals and undo
-Automatic changes 2 differences from baseline · Auto adjusted Rfs, R2, C2
-PASS Search, invalid-entry guard, auto adjustments and same-point comparison
-PASS Hold, bank ESR/ESL, save/reopen/reload with selected panel, invalid JSON and release
-PASS Checks, margin explanation and cross-tool search
-PASS All AC comparison downloads match main circuit byte for byte, startup has no AC ['chips', 'startup', 'model', 'reference', 'built', 'caps']
-PASS V2 trace retention, 3 tap points × 2 sign conventions
-PASS Report fix/release
-PASS No remote requests or JS errors. No SIMPLIS run.

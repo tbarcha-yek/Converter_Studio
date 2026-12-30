@@ -1,0 +1,23 @@
+parameter,unit,observed,studio,delta,status
+revision,id,rE63619EF,,,
+circuit,id,reference,,,
+injection,id,A_VCA_VC_signed,,,
+settings,id,half_discrete_native_equiv,,,
+reference,id,,nominal,,
+tolerance,%,,2,,
+pop,state,,Converged,,unknown
+load,state,,Resistor,,unknown
+mode,state,,CCM,,unknown
+vin,V,,12,,unknown
+vout,V,,4.9985765,,unknown
+iout,A,,5,,unknown
+fs,kHz,,495.32702,,unknown
+duty,%,,42.154804,,unknown
+vc,V,,0.52450479,,unknown
+i1,A,,2.5,,unknown
+pp1,A pp,,0.86875057,,unknown
+i2,A,,2.5,,unknown
+pp2,A pp,,0.86875057,,unknown
+ri,mV/A,,160,,unknown
+se,mV/us,,81.507789,,unknown
+td,ns,,49,,unknown

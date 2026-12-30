@@ -1,5 +1,0 @@
-PASS opening, rejected file, bias, Undo, Redo and slider history
-PASS saved scope, stale pane preference, quick return and Focus visibility
-PASS six visible trace identifiers, full selected name, cursors and statistics at 18 layout/size combinations
-PASS 15 keyboard targets visible zoomed
-PASS 15 keyboard targets visible fit

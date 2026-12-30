@@ -1,14 +1,3 @@
-* text=auto
-*.py text eol=lf
-*.md text eol=lf
-*.bat -text
-*.csv -text
-*.ico binary
-*.png binary
-# Preserve exact schematic, model and standalone build bytes on Windows.
-*.sxsch -text
-*.net -text
-*.lb -text
-*.cstudio -text
-/Converter_Studio_Preview_10.html -text
-/Preview_10/** -text
+/Converter_Studio_Preview_11.html -text
+/Preview_11_SIMPLIS.zip binary
+/Preview_11_SIMPLIS/** -text

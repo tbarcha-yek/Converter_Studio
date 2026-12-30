@@ -1,8 +1,0 @@
-9 V, 5 A: crossover 53.58 kHz, phase margin 75.0 deg, gain margin 12.25 dB, Vc 0.535 V
-9 V, 0.5 A: crossover 53.83 kHz, phase margin 74.1 deg, gain margin 12.26 dB, Vc 0.174 V
-13 V, 5 A: crossover 53.09 kHz, phase margin 73.2 deg, gain margin 14.65 dB, Vc 0.521 V
-13 V, 0.5 A: crossover 53.34 kHz, phase margin 72.2 deg, gain margin 14.71 dB, Vc 0.160 V
-5.7 V, 60 A: crossover 60.85 kHz, phase margin 60.2 deg, gain margin 14.49 dB, Vc 0.274 V
-5.7 V, 6 A: crossover 65.84 kHz, phase margin 54.8 deg, gain margin 13.47 dB, Vc 0.056 V
-6.3 V, 60 A: crossover 60.95 kHz, phase margin 60.4 deg, gain margin 14.41 dB, Vc 0.271 V
-6.3 V, 6 A: crossover 65.98 kHz, phase margin 55.0 deg, gain margin 13.39 dB, Vc 0.053 V
