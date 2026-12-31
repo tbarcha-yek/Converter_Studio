@@ -1,0 +1,30 @@
+Preview 13.0 Studio predictions,A_FB_22V,B_PSFB_22V,C_FB_350V,D_PSFB_350V
+Revision ID,9A714E2E,0FA77F06,CABD98EC,9D49E952
+DC input (V),22,22,350,350
+Mean OUT (V),5.0000006,5.0000008,5.0000006,5.0000007
+Mean load current (A),10.000001,10.000002,10.000001,10.000001
+Mean L_IL current (A),9.9999979,9.9999977,9.9999988,9.9999986
+L_IL ripple peak to peak (A),1.2573218,1.2282242,1.4533802,1.4161778
+Mean VC (V),0.98486901,1.0006983,1.0323725,1.0485977
+CK pulse clock (kHz),200,200,200,200
+Single switch repetition (kHz),100,100,100,100
+PSFB dead time (ns),0,30,0,30
+Studio transfer duty (%),69.812452,77.170523,65.032144,72.837092
+Duty timing interval (ns),3490.623,3858.526,3251.607,3641.855
+G_QA and G_QD simultaneous high (ns),3490.623,3828.526,3251.607,3611.855
+Sense gain (mV/A),200,200,3200,3200
+Added ramp (mV/us),46,46,46,46
+Trip to switch off (ns),50,50,50,50
+B divider crossover (kHz),15.045955,14.720727,14.130373,13.783348
+B divider phase margin (deg),77.92265,78.10411,79.3402,79.39313
+B divider Bode gain margin (dB),13.50849,13.916957,13.815654,14.399999
+B divider phase crossing (kHz),73.264778,73.431214,74.716236,74.969136
+Input at terminals (W),57.323589,57.804959,56.6071561,56.8238809
+Output at terminals (W),50.0000299,50.0000315,50.0000348,50.0000366
+R_NUM_A through R_NUM_D total (mW),0.0481466,0.0481698,12.2485002,12.2487971
+Terminal efficiency (%),87.224179,86.497824,88.328117,87.991239
+OUT ripple before release (mV pp),9.9109,9.6813,11.4549,11.1583
+OUT maximum after release (V),5.1047108,5.1063364,5.1100383,5.1120529
+Time from release to maximum (us),18.08049,18.27384,23.08056,23.28502
+OUT minimum after restore (V),4.9016651,4.8766984,4.90387,4.9001422
+Time from restore to minimum (us),15.01436,20.32109,30.01487,25.3611

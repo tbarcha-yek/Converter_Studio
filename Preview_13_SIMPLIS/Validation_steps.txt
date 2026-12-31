@@ -1,0 +1,134 @@
+Converter Studio Preview 13.0  |  Full-bridge validation
+
+Start with A, then B. If the nominal pair agrees, use C and D to check the
+high-voltage bridge losses. All four use the Studio switching model, a
+center-tapped secondary, diode rectification and a 5 V, 10 A operating point.
+The 350 V designs are synthetic simulation tests. They carry no assertion
+about device ratings or suitability for hardware.
+
+Case           Revision   Primary : half-secondary : half-secondary
+A_FB_22V       9A714E2E       8 : 3 : 3     Conventional PWM
+B_PSFB_22V     0FA77F06       8 : 3 : 3     Phase shift, 30 ns dead time
+C_FB_350V      CABD98EC      40 : 1 : 1     Conventional PWM
+D_PSFB_350V    9D49E952      40 : 1 : 1     Phase shift, 30 ns dead time
+
+Studio_predictions.csv contains analytical and switching predictions from
+these exact projects. Independent SIMPLIS results are still required.
+
+1. Load a matched pair
+
+Extract the branch ZIP to a short, writable path. Open the root file
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.0.
+Choose Project > Open project and select the case's .cstudio file. Open
+SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
+(Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
+decade, current amplifier and discrete capacitors. Compare divider loop
+shows the revision above. Use the supplied project to keep the exact
+component values. Leave design values and compensation unchanged.
+
+2. Run the .sxsch file with the same stem in SIMPLIS
+
+Press F9 once. The .net file is an alternate circuit listing for inspection.
+Use the drawing for its three Bode probes. The Loop gain probe measures
+crossover, gain margin and phase margin. The other probes measure the
+power stage and the compensator.
+
+Require successful POP, then AC and the 1 ms transient. POP triggers on the
+rising output of !D_POP from SEL_0. MAX_PERIOD is 30 us. If POP fails, a
+fallback transient may still run. Save the messages and stop comparing
+that case until POP converges. Do not loosen convergence or retune a case
+to make a trace match.
+
+3. Compare the operating point before the first release
+
+Select the transient data group from this run. Probe OUT, VC and the current
+through the common output choke L_IL, positive toward OUT. Use R_RLOAD for
+load current. Probe the gate nets G_QA, G_QB and G_QD as needed. These are
+available from the saved simulation data even if no time graph opened.
+Average over 10 to 40 us, three complete bridge cycles. Use time-weighted
+means. Measure choke ripple as maximum minus minimum. Confirm continuous
+conduction from the waveform.
+
+In Studio open Compare divider loop > Check operating point. Enter observed
+values manually, or fill the observed column of the matching _POP.csv and
+select Import POP. Preserve the metadata and header. Leave inaccessible
+fields blank. Save POP check. The default 2% is a screening tolerance.
+
+If using Import steady-state time samples instead, include both endpoints
+at the same phase and enter 3 full periods for 10 to 40 us. Sample headers
+are time_s,vin_V,vout_V,iout_A,vc_V,il1_A. Import replaces prior observations,
+so enter the remaining fields afterward.
+
+Timing is important. CK runs at 200 kHz. Each QA-QD or QB-QC pulse starts in
+one 5 us clock interval. The same transistor repeats at 100 kHz, every 10 us.
+Enter 200 kHz under Pulse clock. Use 100 x interval / 5 us for transfer duty.
+
+  A and C   Measure G_QA rising to G_QA falling during the QA-QD pulse.
+  B and D   Measure G_QB falling to the following G_QD falling. This is
+            the leading-to-lagging leg interval. If using simultaneous
+            G_QA and G_QD high time, add 30 ns before dividing by 5 us.
+            Overlap alone reads 0.60 percentage point low relative to
+            Studio's duty field. This refines the in-app overlap hint.
+
+4. Overlay the loop
+
+In the Loop gain graph select only Loop gain (dB) and Phase (degrees)
+from the current run. Choose Edit > Copy ASCII Data. Keep the header.
+In Compare divider loop expand Paste SIMPLIS data, paste and choose
+Compare pasted data. For a manual table use Hz,gain_dB,phase_deg.
+
+Use Imported phase = Raw return (0 degrees critical). The actual injection
+is V_INJ +FBT -OUT. The probe reports OUT/FBT. Studio converts this to
+signed -OUT/FBT internally. Leave the copied phase unchanged. Choose
+Plot phase = Return for the same display as SIMPLIS.
+
+Check the Divider crossover, phase margin and Bode gain margin against the
+imported values. Tv and Sampled GM are separate metrics. The sweep runs
+from 40 Hz to 100 kHz. A point exactly at 100 kHz can be excluded because
+the comparison band ends just below half the clock. All four predicted
+phase crossings are inside the band. If a margin is missing, verify the
+full sweep and phase sign. Save differences with the case name and AC.
+
+5. Overlay the load transient
+
+From the same transient group select only OUT and VC in absolute volts,
+or OUT alone. Copy the full 0 to 1 ms time record with Edit > Copy ASCII
+Data. Use Compare transient on the SIMPLIS card, Paste SIMPLIS data,
+then Compare pasted data. Keep the header. If needed choose the voltage
+column order and time units explicitly. A manual table can use
+time_s,OUT_V,VC_V. Use Auto or Schematic time with the complete capture.
+
+The 0.5 ohm resistor remains connected. I_STEP releases 5 A at 50 us and
+restores it at 500 us. Both ramps last 1 ns. The nominal sequence is
+10 A to 5 A to 10 A. Actual resistor current follows OUT. Studio aligns the
+release to zero and the return to +450 us. Check both edges on Full run,
+then zoom in. Compare pre-step level, absolute peak, rise from the baseline,
+time to peak, return minimum and RMS difference. The target CSV measures
+each peak delay from its own edge. Save differences with the case name
+and TRAN. Check the step timestamp before diagnosing switching ripple.
+
+6. Check the Preview 13.0 bridge losses, especially C and D
+
+Use the same 10 to 40 us pre-step window. Compare the time average of
+input power delivered by V_VG with Input at terminals. If source current
+is positive into its positive pin, use -Vin times mean source current.
+Use mean(OUT squared) / 0.5 for output watts. Efficiency is 100 x Pout / Pin.
+
+R_NUM_A through R_NUM_D each equal 20 megohms. Sum their average power
+or calculate the following using node voltages in volts and time averages
+of the squared differences. P1 and P2 are the two bridge switching nodes.
+
+  Pbias [W] = mean(P1^2 + (Vin-P1)^2 + P2^2 + (Vin-P2)^2) / 20000000
+
+The expected total at 350 V is about 12.25 mW. These four paths contribute
+to simulated terminal input power. They are excluded from physical parts
+losses. R_NUM1 is a separate 1 gigohm transformer shunt. Keep it separate.
+Terminal efficiency describes the simulated circuit only.
+
+Keep each project's POP check, AC differences, transient differences and
+original traces together. Record the SIMPLIS version. A pasted table alone
+cannot establish its revision. Use the case ID and Studio revision above.
+
+SIMPLIS reference
+https://www.simplis.com/documentation/simplis/simplis_tutorial/topics/5_2_set_up_a_load_transient_simulation.htm
+https://www.simplis.com/documentation/simplis/user_manual/topics/graphs_probesanddataanalysis_exportimportgraphsdata.htm

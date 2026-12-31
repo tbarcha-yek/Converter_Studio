@@ -1,0 +1,234 @@
+* Converter Studio Real Parts: D_PSFB_350V, as a circuit for SIMPLIS
+* Phase-shifted full bridge, 350 V in, 5 V and 10 A out, 200 kHz.
+* Studio switching model. See notes below for any circuit substitutions.
+*
+* To run it: in the command shell of SIMetrix/SIMPLIS, menu SIMPLIS > Run Netlist... It finds the
+* periodic operating point (POP),
+* then the AC sweep and a transient run with the load step.
+* Studio supplies the initial voltages and currents for discrete capacitors and inductors.
+* Named nets are listed in .NODE_MAP. Signals include OUT output, VC control voltage, Q the
+* flip-flop of the comparator, G_... the gates. Current sensing uses
+* zero-volt readers, either separate or inside four-terminal amplifiers. Signed loop gain is minus
+* the voltage of OUT over that of FBT.
+* Use POP to establish the operating point before interpreting the AC results.
+* The exported wiring can be checked in Studio. Validate the operating point, waveforms and AC
+* traces in SIMPLIS.
+*
+* Note: TX1 is a native Ideal DC Transformer. Wp=40, WsA=1, WsB=1. R_NUM1 is the original 1 GOhm
+* numerical shunt referred across winding 1, not a measured core loss. The Studio magnetizing
+* branch, if specified, is across winding 1. Series leakage and copper resistance stay on the
+* modeled side.
+*
+* Note: R_NUM_A through R_NUM_D are four 2e7 ohm numerical bias paths for floating bridge legs. They
+* draw simulated input power and are excluded from physical parts losses.
+*
+* Note: Voltage injection at the feedback input assumes its impedance is high compared with the
+* output impedance at the tap. Loading can change the measured return and stage ratios.
+*
+* ---------------------------------------------------------------- power stage
+* Studio model.
+* CS_TX TX1 WP WSA WSB
+!T$TX1 N_WIND=3 1 2 N1=40 3 0 N2=1 0 4 N3=1
+R_NUM1 1 2 1e9
+V_VG 5 0 DC 350
+R_NUM_A 6 5 2e7
+R_NUM_B 6 0 2e7
+R_NUM_C 2 5 2e7
+R_NUM_D 2 0 2e7
+L_IP 6 7 2.56e-4 IC=-0.248991818085748
+R_S_IP 7 1 0.1425
+L_IM 1 2 0.064 IC=-0.00895766626059526
+L_IA 3 8 3e-8 IC=-1.57772181044202e-30
+R_S_IA 8 9 0.003
+L_IB 4 10 3e-8 IC=9.60136607300612
+R_S_IB 10 11 0.003
+L_IL 12 13 6.8e-6 IC=9.60136607300612
+R_S_IL 13 14 0.005
+C_VC 14 15 4.7e-4 IC=5.00081345
+R_S_VC 15 0 0.008
+R_RLOAD 14 0 0.5
+S_QA 5 6 16 0 SW_0P17875 IC=OPEN
+!R_REV_QA 6 5 PWL_REV_QA IC=1
+V_S_QB 6 17 DC 0
+S_QB 17 0 18 0 SW_0P17875 IC=CLOSE
+!R_REV_QB 0 17 PWL_REV_QB IC=1
+S_QC 5 2 19 0 SW_0P17875 IC=OPEN
+!R_REV_QC 2 5 PWL_REV_QC IC=1
+V_S_QD 2 20 DC 0
+S_QD 20 0 21 0 SW_0P17875 IC=CLOSE
+!R_REV_QD 0 20 PWL_REV_QD IC=1
+!R_DA 9 12 PWL_DA IC=1
+!R_DB 11 12 PWL_DB IC=2
+
+* ---------------------------------------------------------------- pulse-width modulators
+* Per comparator: clock, blanking, duty limit, ramp; the flip-flop Q that the clock sets and the
+* comparator resets;
+* and a timer that starts when Q falls. Its comparators mark the instants after the trip that the
+* gates need.
+
+* comparator 1
+V_CK 22 0 PUL V1=0 V2=5 FREQ=200000 DRATIO=0.001 DELAY=0 OFF_UNTIL_DELAY=NO
+F_CS_QB 0 23 V_S_QB 1
+F_CS_QD 0 23 V_S_QD 1
+R_RI 23 0 3.2
+V_RAMP 24 23 SAW V1=0 V2=0.23 FREQ=200000 DELAY=0 OFF_UNTIL_DELAY=NO
+!D_PWM 25 0 24 26 G_PWM IC=0
+V_ARM 27 0 PUL V1=5 V2=0 FREQ=200000 DRATIO=0.036 DELAY=0 OFF_UNTIL_DELAY=NO
+!D_ARM 28 0 25 27 G_AND2 IC=0
+V_DMAX 29 0 PUL V1=0 V2=5 FREQ=200000 DRATIO=0.098 DELAY=4.5e-6 OFF_UNTIL_DELAY=NO
+!D_RST 30 0 28 29 G_OR2 IC=0
+!D_FF 31 32 0 22 30 G_SRFF IC=0
+G_TT 0 33 32 0 1.6e-4
+C_TT 33 0 1e-9 IC=1.086516311
+S_TT 33 0 31 0 SW_0P1_1E9 IC=OPEN
+V_SEL_0 34 0 PUL V1=0 V2=5 FREQ=100000 DRATIO=0.5 DELAY=9.995e-6 OFF_UNTIL_DELAY=NO
+V_SEL_1 35 0 PUL V1=0 V2=5 FREQ=100000 DRATIO=0.5 DELAY=4.995e-6 OFF_UNTIL_DELAY=NO
+V_CE_0 36 0 PUL V1=0 V2=5 FREQ=100000 DRATIO=5e-4 DELAY=0 OFF_UNTIL_DELAY=NO
+V_CE_1 37 0 PUL V1=0 V2=5 FREQ=100000 DRATIO=5e-4 DELAY=3e-8 OFF_UNTIL_DELAY=NO
+V_TL_0 38 0 DC 0.04
+!D_TL_0 39 0 33 38 G_COMP IC=1
+V_TH_0 40 0 DC 0.044
+!D_TH_0 41 0 40 33 G_COMP IC=0
+!D_TP_0 42 0 32 39 41 34 G_AND4 IC=0
+V_TL_1 43 0 DC 0.064
+!D_TL_1 44 0 33 43 G_COMP IC=1
+V_TH_1 45 0 DC 0.068
+!D_TH_1 46 0 45 33 G_COMP IC=0
+!D_TP_1 47 0 32 44 46 34 G_AND4 IC=0
+V_CE_2 48 0 PUL V1=0 V2=5 FREQ=100000 DRATIO=5e-4 DELAY=5e-6 OFF_UNTIL_DELAY=NO
+V_CE_3 49 0 PUL V1=0 V2=5 FREQ=100000 DRATIO=5e-4 DELAY=5.03e-6 OFF_UNTIL_DELAY=NO
+V_TL_2 50 0 DC 0.04
+!D_TL_2 51 0 33 50 G_COMP IC=1
+V_TH_2 52 0 DC 0.044
+!D_TH_2 53 0 52 33 G_COMP IC=0
+!D_TP_2 54 0 32 51 53 35 G_AND4 IC=0
+V_TL_3 55 0 DC 0.064
+!D_TL_3 56 0 33 55 G_COMP IC=1
+V_TH_3 57 0 DC 0.068
+!D_TH_3 58 0 57 33 G_COMP IC=0
+!D_TP_3 59 0 32 56 58 35 G_AND4 IC=0
+
+* ---------------------------------------------------------------- gates
+* A flip-flop for every transistor, set and reset by the pulses above.
+!D_G_QA 16 60 0 37 48 G_SRFF IC=0
+!D_G_QB 18 61 0 49 36 G_SRFF IC=1
+!D_G_QC 19 62 0 47 54 G_SRFF IC=0
+!D_G_QD 21 63 0 59 42 G_SRFF IC=1
+
+* ---------------------------------------------------------------- voltage loop
+* Operational amplifier with R1, R2, C1, C2; its reference is 2.5 V, and a resistor to ground at the
+* inverting input sets the level.
+R_IN 64 65 10000
+R_BOT 65 0 10000
+V_REF 66 0 DC 2.5
+E_EA 67 0 66 65 1e8
+R_COMP 65 68 34512.26505
+C_COMP 67 68 5.986612874e-9 IC=-1.451407365
+C_POLE 67 65 1.10948102e-10 IC=-1.454164042
+R_J_VCA 67 26 0.001
+* AC injection between FBT and OUT. Signed loop gain = -V(OUT)/V(FBT).
+* Selected port B  V_INJ +FBT -OUT  Probe OUT/FBT  raw return
+* For the signed analytical ratio use -V(OUT)/V(FBT).
+V_INJ 64 14 AC 1 0
+
+* ---------------------------------------------------------------- load step
+* The load lets go of 5 A, 50 us after the start of the transient run, within 1 ns, and takes them
+* back at 500 us: the step of the requirements, from 5 A up to 10 A.
+I_STEP 14 0 PWL NSEG=4 X0=0 Y0=0 X1=5e-5 Y1=0 X2=5.0001e-5 Y2=-5 X3=5e-4 Y3=-5 X4=5.00001e-4 Y4=0
+
+* ---------------------------------------------------------------- trigger of the periodic operating
+* point
+V_POP 69 0 DC 2.5
+!D_POP 70 0 34 69 G_COMP IC=0
+
+.MODEL SW_0P17875 VCSW ROFF=1e7 RON=0.17875 TH=2.5 HYSTWD=1 LOGIC=POS
+.MODEL PWL_REV_QA VPWLR NSEG=2 X0=-98 Y0=-1e-5 X1=2 Y1=0 X2=22 Y2=1000
+.MODEL PWL_REV_QB VPWLR NSEG=2 X0=-98 Y0=-1e-5 X1=2 Y1=0 X2=22 Y2=1000
+.MODEL PWL_REV_QC VPWLR NSEG=2 X0=-98 Y0=-1e-5 X1=2 Y1=0 X2=22 Y2=1000
+.MODEL PWL_REV_QD VPWLR NSEG=2 X0=-98 Y0=-1e-5 X1=2 Y1=0 X2=22 Y2=1000
+.MODEL PWL_DA VPWLR NSEG=2 X0=-99.5 Y0=-1e-5 X1=0.5 Y1=0 X2=10.5 Y2=1000
+.MODEL PWL_DB VPWLR NSEG=2 X0=-99.5 Y0=-1e-5 X1=0.5 Y1=0 X2=10.5 Y2=1000
+.MODEL G_PWM COMP RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=2u DELAY=0
+.MODEL G_AND2 AND2 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS
+.MODEL G_OR2 OR2 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS
+.MODEL G_SRFF SRFF RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS
+.MODEL SW_0P1_1E9 VCSW ROFF=1e9 RON=0.1 TH=2.5 HYSTWD=1 LOGIC=POS
+.MODEL G_COMP COMP RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=100u DELAY=0
+.MODEL G_AND4 AND4 RIN=1e12 ROUT=10 VOL=0 VOH=5 HYSTWD=1 DELAY=0 TH=2.5 LOGIC=POS
+
+.NODE_MAP PL 1
+.NODE_MAP P2 2
+.NODE_MAP SA 3
+.NODE_MAP SB 4
+.NODE_MAP IN 5
+.NODE_MAP P1 6
+.NODE_MAP R_IP 7
+.NODE_MAP R_IA 8
+.NODE_MAP MA 9
+.NODE_MAP R_IB 10
+.NODE_MAP MB 11
+.NODE_MAP X 12
+.NODE_MAP R_IL 13
+.NODE_MAP OUT 14
+.NODE_MAP R_VC 15
+.NODE_MAP G_QA 16
+.NODE_MAP G_QB 18
+.NODE_MAP G_QC 19
+.NODE_MAP G_QD 21
+.NODE_MAP CK 22
+.NODE_MAP CS 23
+.NODE_MAP SUM 24
+.NODE_MAP CMP 25
+.NODE_MAP VC 26
+.NODE_MAP ARM 27
+.NODE_MAP HIT 28
+.NODE_MAP DMAX 29
+.NODE_MAP RST 30
+.NODE_MAP Q 31
+.NODE_MAP QN 32
+.NODE_MAP TT 33
+.NODE_MAP SEL_0 34
+.NODE_MAP SEL_1 35
+.NODE_MAP CE_0 36
+.NODE_MAP CE_1 37
+.NODE_MAP TL_0 38
+.NODE_MAP TC_0 39
+.NODE_MAP TH_0 40
+.NODE_MAP TN_0 41
+.NODE_MAP TP_0 42
+.NODE_MAP TL_1 43
+.NODE_MAP TC_1 44
+.NODE_MAP TH_1 45
+.NODE_MAP TN_1 46
+.NODE_MAP TP_1 47
+.NODE_MAP CE_2 48
+.NODE_MAP CE_3 49
+.NODE_MAP TL_2 50
+.NODE_MAP TC_2 51
+.NODE_MAP TH_2 52
+.NODE_MAP TN_2 53
+.NODE_MAP TP_2 54
+.NODE_MAP TL_3 55
+.NODE_MAP TC_3 56
+.NODE_MAP TH_3 57
+.NODE_MAP TN_3 58
+.NODE_MAP TP_3 59
+.NODE_MAP GN_QA 60
+.NODE_MAP GN_QB 61
+.NODE_MAP GN_QC 62
+.NODE_MAP GN_QD 63
+.NODE_MAP FBT 64
+.NODE_MAP INV 65
+.NODE_MAP REF 66
+.NODE_MAP COMP 67
+.NODE_MAP NC1 68
+.NODE_MAP POPREF 69
+.NODE_MAP POPOUT 70
+
+.OPTIONS PSP_NPT=10001 POP_ITRMAX=100 POP_OUTPUT_CYCLES=5
+.PRINT ALL
+.POP TRIG_GATE=!D_POP TRIG_COND=0_TO_1 MAX_PERIOD=3e-5 CONVERGENCE=1p CYCLES_BEFORE_LAUNCH=10
++ TD_RUN_AFTER_POP_FAILS=0.02
+.AC DEC 200 40 100000
+.TRAN 0.001 0
+.END

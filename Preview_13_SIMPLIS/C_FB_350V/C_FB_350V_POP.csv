@@ -1,0 +1,21 @@
+parameter,unit,observed,studio,delta,status
+revision,id,rCABD98EC,,,
+circuit,id,model,,,
+injection,id,B_OUT_FBT_raw,,,
+settings,id,half_discrete_native_pair,,,
+reference,id,,nominal,,
+tolerance,%,,2,,
+pop,state,,Converged,,unknown
+load,state,,Resistor,,unknown
+mode,state,,CCM,,unknown
+vin,V,,350,,unknown
+vout,V,,5.0000006,,unknown
+iout,A,,10.000001,,unknown
+fs,kHz,,200,,unknown
+duty,%,,65.032144,,unknown
+vc,V,,1.0323725,,unknown
+i1,A,,9.9999988,,unknown
+pp1,A pp,,1.4533802,,unknown
+ri,mV/A,,3200,,unknown
+se,mV/us,,46,,unknown
+td,ns,,50,,unknown
