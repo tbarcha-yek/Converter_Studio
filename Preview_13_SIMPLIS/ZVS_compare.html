@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Bridge ZVS comparison · Converter Studio 13.9</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f7;color:#18344a;font:15px/1.48 system-ui,sans-serif}
+main{width:min(1170px,96%);margin:24px auto 50px}
+header,section{border:1px solid #d3dee6;border-radius:12px;padding:clamp(14px,2vw,24px);background:white;margin-bottom:14px}
+header{background:#102f46;color:#fff;border:0}header p{color:#c9dae4;margin:6px 0 0}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#8be2ca;font-weight:650}
+h1{font-size:clamp(22px,3vw,30px);margin:3px 0 0}h2{font-size:18px;margin:0 0 10px}h3{font-size:16px;margin:0}p{margin:8px 0}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+label,small,.sub{font-size:13px;color:#456073}label{display:grid;gap:4px}button,select,input,textarea{border:1px solid #becdd8;padding:9px;border-radius:6px;font:inherit;background:white;color:#18344a;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer;font-weight:600}button.primary{color:white;background:#006858;border-color:#006858}
+textarea{width:100%;font-family:monospace;font-size:13px;margin:.6em 0}summary{color:#126155}ol{padding-left:21px}li{margin:5px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 11px;border-bottom:1px solid #e1e9ed;text-align:right}th{background:#eff4f7;color:#456073;font-size:13px}
+td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}.scroll{overflow:auto;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:12px 0}.grid>*{min-width:0}
+.note,.warn{border-radius:6px;padding:10px 14px;margin:10px 0;background:#e9f5f0;color:#14574e}
+.warn{background:#fff4df;color:#804112}.note:empty,.warn:empty{display:none}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px}
+article{border:1px solid #d5e2e9;padding:16px;border-radius:8px;min-width:0}canvas{width:100%;display:block;margin:10px 0}
+[hidden]{display:none!important}code{font-size:13px;overflow-wrap:anywhere}button:hover{box-shadow:0 0 0 2px #9ccecb}details{margin:10px 0}
+</style></head>
+<body><main>
+<header><div class="eyebrow">Converter Studio · Preview 13.9</div><div class="row spread"><h1>Zero-voltage switching</h1>
+<select id="which" aria-label="Bridge case"><option value="B">B · 22 V / 10 A</option><option value="D">D · 350 V / 10 A</option></select></div>
+<p>Phase-shifted full bridge · 5 V output · 100 kHz per device · 30 ns dead time on both legs</p></header>
+<section><h2>1 &nbsp; Studio reference</h2><p id="identity"></p>
+<div class="scroll" id="ref"></div><div id="condition"></div>
+<details><summary>Reproduce this comparison</summary>
+<ol>
+<li>Open the matching <code>_ZVS.sxsch</code> sheet in SIMPLIS. Run F9 with the supplied POP and transient settings. Check POP convergence, OUT near 5 V, I_STEP at 0 A and two repeatable 10 µs periods. Discard a transient generated after failed POP.</li>
+<li>Open the corresponding <code>.cstudio</code> in a fresh Preview 13.9 session. Under SIMPLIS choose <b>Bridge lab → ZVS</b>. Use 30 ns leading, 30 ns lagging, and 0 pF additional midpoint stray. Expand <b>Matched switch Coss curve</b>. Confirm the illustrative per-device V, pF rows below. Choose <b>Calculate ZVS</b>, then <b>Save ZVS CSV</b> to cross-check the bundled Studio CSV.</li>
+<li>In the SIMPLIS transient group plot P1, P2 and G_QA through G_QD with a common time axis. Add the current entering L_IP from P1 if available. Plot volts and amperes. Select the curves, then choose <b>Edit → Copy ASCII Data</b>. Paste the complete table below. A tab-delimited text file or CSV works too.</li>
+<li>Check each column and unit. Verify the revision, circuit and load manually. Numeric data alone cannot identify a run. Use the final complete gate pair for each switch. Inspect the raw VDS in the last sample before turn-on, and check the first rail crossing while both gates are off.</li>
+</ol><pre>0,600
+5,260
+20,130
+100,85
+400,50
+1000,35</pre>
+<p>Each midpoint uses one PWLC model for the pair of matched devices on a stiff input bus. Its charge is Q(v) + Q(Vin) − Q(Vin − v). The model is specific to its nominal bus. Changing input voltage requires rebuilding that curve. These runs test voltage transitions. They cannot separate the devices’ individual capacitor powers.</p></details>
+</section>
+<section><h2>2 &nbsp; SIMPLIS transient</h2>
+<p>Use one time column and six voltage columns. Primary current is optional. Export uncompressed samples in V and A. The default capture is 20 µs with a nominal 50 ps spacing.</p>
+<div class="row"><input id="file" aria-label="SIMPLIS file" type="file" accept=".csv,.txt,.tsv,.dat"><button id="clear">Clear data</button><small>Processed locally in your browser</small></div>
+<textarea id="data" rows="3" aria-label="SIMPLIS waveform data" placeholder="Time    P1    P2    G_QA    G_QB    G_QC    G_QD    I(L_IP-P)"></textarea>
+<div class="row"><button id="read">Read columns</button><span id="source" class="sub"></span></div>
+<div id="settings" hidden><div class="grid" id="map"></div>
+<div class="row"><label>Time unit<select id="timeUnit"><option value="1e9">s</option><option value="1e6">ms</option><option value="1e3">µs</option><option value="1">ns</option><option value=".001">ps</option></select></label>
+<label>Primary current positive direction<select id="sign"><option value="1">P1 → P2</option><option value="-1">P2 → P1</option></select></label>
+<button class="primary" id="run">Compare transitions</button></div></div>
+<div class="warn" id="error" role="alert"></div></section>
+<section id="result" hidden><div class="row spread"><h2>3 &nbsp; Last complete transitions</h2><button id="save">Save differences CSV</button></div>
+<p class="sub" id="status"></p><div id="flags"></div><div id="diff" class="scroll"></div>
+<p>Δ means SIMPLIS minus Studio. The comparison uses max(0, VDS) for residual voltage. A negative raw VDS can indicate reverse-path conduction. Timing comes from 2.5 V gate crossings. A dash means no usable observation or prediction.</p>
+<div class="charts" id="charts"></div></section>
+<section><h2>Reading an edge manually</h2>
+<div class="scroll"><table><thead><tr><th>Off → on</th><th>Midpoint</th><th>Incoming VDS</th><th>Directed I</th><th>Leg</th></tr></thead>
+<tbody><tr><td>QB → QA</td><td>P1 rises</td><td>IN − P1</td><td>−IP</td><td>Lagging</td></tr>
+<tr><td>QD → QC</td><td>P2 rises</td><td>IN − P2</td><td>+IP</td><td>Leading</td></tr>
+<tr><td>QA → QB</td><td>P1 falls</td><td>P1</td><td>+IP</td><td>Lagging</td></tr>
+<tr><td>QC → QD</td><td>P2 falls</td><td>P2</td><td>−IP</td><td>Leading</td></tr></tbody></table></div>
+<p>Set the first cursor at the falling edge of the outgoing gate. Measure the delay to the first zero crossing of the incoming VDS. Check whether it stays at or below zero up to the incoming rising edge. Sample IP just before turn-off. A voltage collapse caused by the incoming switch turning on does not count as an arrival during dead time.</p>
+<p class="sub">Studio uses the original regulated orbit and an ideal rail clamp. SIMPLIS re-solves the complete switching circuit with finite resistance, reverse drops and secondary commutation. The arrival in the reference table is a free commutation prediction. A value later than 30 ns cannot be observed with these gate settings.</p></section>
+</main>
+<script>
+"use strict";
+const references={"B": {"name": "B_PSFB_22V", "rev": "0FA77F06", "v": 22, "q": 10.66775, "edges": [{"off": "QB", "on": "QA", "pair": "QB → QA", "leg": "Lagging", "sign": -1, "high": true, "I": 3.624462882084599, "first": 2.9509190781746693, "res": 0, "mode": "ZVS", "warn": false}, {"off": "QD", "on": "QC", "pair": "QD → QC", "leg": "Leading", "sign": 1, "high": true, "I": 4.132029563322468, "first": 2.581669920969459, "res": 0, "mode": "ZVS", "warn": false}, {"off": "QA", "on": "QB", "pair": "QA → QB", "leg": "Lagging", "sign": 1, "high": false, "I": 3.624462882084527, "first": 2.9509190781747283, "res": 0, "mode": "ZVS", "warn": false}, {"off": "QC", "on": "QD", "pair": "QC → QD", "leg": "Leading", "sign": -1, "high": false, "I": 4.132029563322552, "first": 2.5816699209694067, "res": 0, "mode": "ZVS", "warn": false}]}, "D": {"name": "D_PSFB_350V", "rev": "9D49E952", "v": 350, "q": 62.55833333333334, "edges": [{"off": "QB", "on": "QA", "pair": "QB → QA", "leg": "Lagging", "sign": -1, "high": true, "I": 0.24899181808574108, "first": null, "res": 323.33172961151286, "mode": "Insufficient energy", "warn": true}, {"off": "QD", "on": "QC", "pair": "QD → QC", "leg": "Leading", "sign": 1, "high": true, "I": 0.2765228081789462, "first": 225.74201290506537, "res": 318.7539299956992, "mode": "Too early", "warn": false}, {"off": "QA", "on": "QB", "pair": "QA → QB", "leg": "Lagging", "sign": 1, "high": false, "I": 0.24899181808574583, "first": null, "res": 323.33172961151286, "mode": "Insufficient energy", "warn": true}, {"off": "QC", "on": "QD", "pair": "QC → QD", "leg": "Leading", "sign": -1, "high": false, "I": 0.27652280817894537, "first": 225.74201290506602, "res": 318.7539299956992, "mode": "Too early", "warn": false}]}};
+const $=id=>document.getElementById(id);
+const el=(tag,t)=>{const node=document.createElement(tag);if(t!=null)node.textContent=t;return node};
+const fmt=(n,d=3)=>Number.isFinite(n)?n.toFixed(d):"—";
+const keys=["Time","P1","P2","G_QA","G_QB","G_QC","G_QD","I(L_IP)"];
+let ref,source="",raw=null,rows=null,stamp=0;
+function table(id,names,list){
+ const t=el("table"),tr=el("tr");names.forEach(x=>tr.append(el("th",x)));t.createTHead().append(tr);
+ const b=t.createTBody();
+ for(const line of list){const r=el("tr");line.forEach(x=>r.append(el("td",x)));b.append(r)}
+ $(id).replaceChildren(t)
+}
+function hide(){$("result").hidden=true;$("error").textContent="";rows=null}
+function reset(){stamp++;hide();raw=null;source="";$("source").textContent="";$("settings").hidden=true;$("map").replaceChildren()}
+function clearAll(){reset();$("file").value="";$("data").value=""}
+function preset(){
+ clearAll();ref=references[$("which").value];
+ $("identity").textContent=ref.name+" · "+ref.rev+" · Preview 13.9 predictions with illustrative Coss. The sheet uses "+fmt(ref.q,5)+" nC of rail-to-rail charge per leg.";
+ table("ref",["Off → on","Leg","Directed I (A)","Free arrival (ns)","Gate VDS (V)","Studio prediction"],ref.edges.map(r=>[r.pair,r.leg,fmt(r.I,5),fmt(r.first),fmt(r.res),r.mode+(r.warn?" *":"")]));
+ const warn=ref.edges.some(r=>r.warn);
+ $("condition").className=warn?"warn":"note";
+ $("condition").textContent=warn?"* D starts each lagging transition with one conducting rectifier. Studio assumes two for its lagging calculation. Inspect I(L_IA) and I(L_IB) during the gap. The 225.7 ns leading arrival assumes continued free commutation beyond the gate.":"Expect both legs to reach their rails before turn-on. Check the signed residual even if both midpoints look square at full scale.";
+}
+function split(s,delim){return s.trim().split(delim).map(x=>x.trim().replace(/^"(.*)"$/,"$1"))}
+function num(x){return /^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(x)&&Number.isFinite(+x)}
+function read(){
+ hide();raw=null;$("settings").hidden=true;$("map").replaceChildren();
+ try{
+  if(!source||source.length>140000000)throw Error("Use a nonempty file up to 140 MB.");
+  const lines=source.trim().split(/\r\n|\r|\n/).filter(x=>x.trim());
+  if(lines.length<9||lines.length>1000001)throw Error("Provide a complete record of at most one million rows.");
+  const sep=lines[0].includes("\t")?"\t":lines[0].includes(",")?",":/\s+/;
+  let names=split(lines[0],sep),first=names.every(num)?0:1;
+  if(first&&num(names[0]))throw Error("The first data row contains a nonnumeric field.");
+  const n=split(lines[first],sep).length;
+  if(first&&names.length===n-1)names.unshift("Time");
+  if(n<7||n>36||names.length!==n)throw Error("Choose tab-delimited data or CSV with one time column, P1, P2 and four gates. Check column names and counts.");
+  if(!first)names=names.map((_,k)=>"Column "+(k+1));
+  const clean=names.map(x=>x.toUpperCase().replace(/[^A-Z0-9]+/g,""));
+  for(const [i,k] of keys.entries()){
+    const label=el("label",k),s=el("select");s.id="m"+i;
+    s.add(new Option(i===7?"Skip current":"Choose column",""));
+    names.forEach((x,j)=>s.add(new Option((j+1)+" · "+x,j)));
+    const find=clean.findIndex(x=>i===0?/^(TIME|T$|SECONDS)/.test(x):i===7?/^(I)?LIP(P|POS|1|A|PA|POSA)?$/.test(x):new RegExp("^(V)?"+k.replace("_","")+"(V)?$").test(x));
+    s.value=find>=0?String(find):!first&&i<n?String(i):i===0?"0":"";
+    s.onchange=hide;label.append(s);$("map").append(label);
+  }
+  const time=first?names[+$("m0").value].replace(/[μµ]/g,"u").toLowerCase():"";
+  $("timeUnit").value=/(?:^|[^a-z])us\b/.test(time)?"1e3":/(?:^|[^a-z])ms\b/.test(time)?"1e6":/(?:^|[^a-z])ns\b/.test(time)?"1":/(?:^|[^a-z])ps\b/.test(time)?".001":"1e9";
+  $("sign").value="1";$("source").textContent=(lines.length-first).toLocaleString()+" samples · "+(first?"Confirm mapping and units":"No header. Check assumed order and units.");
+  raw={lines,first,sep,n};$("settings").hidden=false;
+ }catch(e){$("error").textContent=e.message}
+}
+function parse(){
+ if(!raw)throw Error("Read columns first.");
+ const ix=keys.map((_,i)=>$("m"+i).value).map(x=>x===""?-1:+x);
+ const used=ix.filter(x=>x>=0);
+ if(ix.slice(0,7).includes(-1)||new Set(used).size!==used.length)throw Error("Choose a different column for each signal.");
+ const {lines,first,sep,n}=raw,N=lines.length-first,f=+$("timeUnit").value,sign=+$("sign").value;
+ const a=ix.map(i=>i<0?null:new Float64Array(N));
+ for(let i=0;i<N;i++){
+  const r=split(lines[i+first],sep);
+  if(r.length!==n)throw Error("Column count changed at data row "+(i+1)+".");
+  for(let j=0;j<ix.length;j++)if(ix[j]>=0){
+   const x=r[ix[j]];if(!num(x)||Math.abs(+x)>1e9)throw Error("Use numeric SI data at row "+(i+1)+". Check for units, empty fields or invalid exponents.");
+   a[j][i]=+x*(j===0?f:j===7?sign:1);
+  }
+  if(i&&a[0][i]<a[0][i-1])throw Error("Time must be nondecreasing. Export all channels on the same time base.");
+ }
+ const [t,p1,p2,ga,gb,gc,gd,ip]=a,duration=t.at(-1)-t[0];
+ if(duration<9900||duration>100000)throw Error("Use at least one full 10 µs cycle and at most 100 µs. Check the time unit.");
+ for(const [k,x] of a.entries()){
+  if(!k||k===7)continue;
+  let low=Infinity,high=-Infinity;
+  for(const v of x){if(v<low)low=v;if(v>high)high=v}
+  const vmax=k<3?ref.v:5;
+  if(high<.85*vmax||high>1.3*vmax||low>.12*vmax||low<-.3*vmax)throw Error(keys[k]+" range does not match this case. Check the case, column and units.");
+ }
+ return {t,p1,p2,g:{QA:ga,QB:gb,QC:gc,QD:gd},ip}
+}
+function measure(a,r){
+ const {t,g,ip}=a,old=g[r.off],next=g[r.on],mid=r.leg==="Lagging"?a.p1:a.p2;
+ const vds=i=>r.high?ref.v-mid[i]:mid[i];
+ const cross=(x,i)=>t[i-1]+(t[i]-t[i-1])*(2.5-x[i-1])/(x[i]-x[i-1]);
+ const pairs=[];let off=-1;
+ for(let i=1;i<t.length;i++){
+   if(old[i]>=2.5&&next[i]>=2.5)throw Error("Overlapping high gates in "+r.pair+". Check gate assignment.");
+   if(old[i-1]>=2.5&&old[i]<2.5)off=i;
+   if(next[i-1]<2.5&&next[i]>=2.5&&off>0){
+     const t0=cross(old,off),t1=cross(next,i),gap=t1-t0;
+     if(gap<10||gap>55||i-off<5)throw Error("Check gate pairing, units and time resolution on "+r.pair+". Expected a 30 ns gap.");
+     if(vds(off-1)<ref.v*.8)throw Error("Wrong midpoint or gate polarity on "+r.pair+".");
+     let first=null,worst=Math.max(t[i]-t[i-1],t[off]-t[off-1]);
+     // Keep the left limit. Never use a conducting sample to infer a rail hit.
+     for(let j=off;j<i;j++){
+       worst=Math.max(worst,t[j]-t[j-1]);
+       if(first===null&&vds(j)<=0){
+         const left=vds(j-1),right=vds(j);
+         first=Math.max(0,t[j-1]+(t[j]-t[j-1])*left/(left-right)-t0);
+       }
+     }
+     const rawV=vds(i-1),res=Math.max(0,rawV),dir=ip?ip[off-1]*r.sign:null;
+     const observed=first===null?"Residual at gate":rawV>0?"Rebound":"Rail held";
+     pairs.push({r,t0,t1,gap,first,worst,rawV,res,dir,observed,lag:t1-t[i-1],off,i});
+     off=-1;
+   }
+ }
+ if(!pairs.length)throw Error("No complete "+r.pair+" gap. Use both periods with every gate.");
+ const v=pairs.at(-1),prev=pairs.at(-2);
+ if(prev&&Math.abs(v.t0-prev.t0-10000)>100)throw Error("Gate repetition differs from 10 µs. Verify data and time units.");
+ return {...v,count:pairs.length,drift:prev?Math.abs(v.rawV-prev.rawV):null}
+}
+function graph(a,m){
+ const {r,off,i,t0,t1}=m;
+ const p=el("article"),c=el("canvas");c.width=870;c.height=330;
+ c.setAttribute("aria-label","Incoming drain voltage during "+r.pair);p.append(el("h3",r.pair+" · "+m.observed),c);
+ const x=c.getContext("2d"),X=v=>85+745*(v-t0)/(t1-t0),Y=v=>238-190*v/ref.v;
+ x.font="21px system-ui";x.fillStyle="#456073";x.lineWidth=2;
+ x.strokeStyle="#c1d2db";x.textAlign="right";
+ for(const v of [ref.v,ref.v/2,0]){x.fillText(v+" V",72,Y(v)+7);x.beginPath();x.moveTo(85,Y(v));x.lineTo(830,Y(v));x.stroke()}
+ x.textAlign="left";x.fillText("0 ns",85,311);x.textAlign="right";x.fillText(fmt(m.gap,2)+" ns",830,311);
+ const v=r.leg==="Lagging"?a.p1:a.p2;
+ x.beginPath();x.strokeStyle="#006858";x.lineWidth=4;
+ for(let j=off;j<i;j++){x.lineTo(X(a.t[j]),Y(r.high?ref.v-v[j]:v[j]))}
+ x.stroke();x.fillStyle="#aa4b03";x.strokeStyle="#aa4b03";x.lineWidth=2;
+ if(r.first!=null&&r.first<=m.gap){
+   const j=X(t0+r.first);x.setLineDash([7,6]);x.beginPath();x.moveTo(j,26);x.lineTo(j,264);x.stroke();
+ }
+ x.beginPath();x.arc(830,Y(r.res),7,0,2*Math.PI);x.fill();
+ p.append(el("small","Green shows incoming VDS before gate rise. Orange marks Studio’s gate prediction and any predicted arrival inside the gap."));
+ return p
+}
+function compare(){
+ hide();
+ try{
+  const a=parse();rows=ref.edges.map(r=>measure(a,r));
+  const warnings=new Set();
+  for(const m of rows){
+    if(m.worst>.15)warnings.add("Edge spacing exceeds 150 ps. Use the supplied 400,001-point capture.");
+    if(Math.abs(m.gap-30)>.35)warnings.add("A dead time differs from the nominal 30 ns. Check gate timing before comparing.");
+    if(m.dir!=null&&m.dir<=0)warnings.add("Directed current is nonpositive. Check L_IP direction and column.");
+    if(m.drift==null)warnings.add("Some edges occur only once. Check cycle repeatability separately.");
+    if(m.drift>Math.max(.05,ref.v*.002))warnings.add("Gate residuals differ between cycles. Inspect POP and the last two periods.");
+    if(m.first!=null&&m.gap-m.first<2*m.worst)warnings.add("A rail crossing is within two samples of turn-on. Inspect at finer resolution.");
+  }
+  $("status").textContent="Last complete gap for each pair · Maximum spacing "+fmt(Math.max(...rows.map(m=>m.worst))*1000,2)+" ps · Last off-state sample within "+fmt(Math.max(...rows.map(m=>m.lag))*1000,2)+" ps of turn-on.";
+  $("flags").className=warnings.size?"warn":"";$("flags").textContent=[...warnings].join(" ");
+  table("diff",["Off → on","Gap ns","Arrival ns","Δ ns","Raw VDS (V)","Residual V","Δ V","Directed A","Δ A","SIMPLIS trace"],rows.map(m=>[m.r.pair,fmt(m.gap),fmt(m.first),fmt(m.first==null||m.r.first==null?null:m.first-m.r.first),fmt(m.rawV),fmt(m.res),fmt(m.res-m.r.res),fmt(m.dir,5),fmt(m.dir==null?null:m.dir-m.r.I,5),m.observed]));
+  $("charts").replaceChildren(...rows.map(m=>graph(a,m)));$("result").hidden=false;
+  $("result").scrollIntoView({block:"start"});
+ }catch(e){rows=null;$("error").textContent=e.message}
+}
+function download(){
+ if(!rows)return;
+ const data=[["project","revision","bus_V","load_A","outgoing","incoming","turnoff_ns","turnon_ns","gap_ns","measured_arrival_ns","studio_free_arrival_ns","raw_vds_V","residual_V","studio_residual_V","delta_V","directed_A","studio_directed_A","sample_lead_ns","max_spacing_ns","measured_state","studio_state","rectifier_assumption_warning","observed_pairs","previous_cycle_delta_abs_V","sampling_notes"]];
+ for(const m of rows)data.push([ref.name,ref.rev,ref.v,10,m.r.off,m.r.on,m.t0,m.t1,m.gap,m.first,m.r.first,m.rawV,m.res,m.r.res,m.res-m.r.res,m.dir,m.r.I,m.lag,m.worst,m.observed,m.r.mode,m.r.warn,m.count,m.drift,$("flags").textContent]);
+ const url=URL.createObjectURL(new Blob([data.map(line=>line.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\r\n")],{type:"text/csv"}));
+ const a=el("a");a.href=url;a.download=ref.name+"_ZVS_differences.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+$("clear").onclick=clearAll;$("which").onchange=preset;
+$("file").onchange=async()=>{
+ const f=$("file").files[0];reset();$("data").value="";const now=stamp;
+ try{
+   if(!f)return;
+   if(f.size>140000000)throw Error("Use a file under 140 MB.");
+   const text=await f.text();if(stamp!==now)return;source=text;read()
+ }catch(e){if(now===stamp)$("error").textContent=e.message}
+};
+$("data").oninput=()=>{reset();$("file").value="";source=$("data").value};
+$("data").onpaste=e=>{
+ const text=e.clipboardData?.getData("text/plain");
+ if(!text||text.length<250000)return;
+ e.preventDefault();clearAll();source=text;read();
+ if(raw)$("source").textContent+=" · Large clipboard table loaded without displaying the text.";
+};
+$("timeUnit").onchange=$("sign").onchange=hide;
+$("read").onclick=read;$("run").onclick=compare;$("save").onclick=download;
+preset();
+</script></body></html>
