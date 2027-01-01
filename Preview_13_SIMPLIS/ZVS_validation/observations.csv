@@ -1,0 +1,11 @@
+case,leg,gap_ns,raw_gate_V,arrival_ns,directed_A,positive_minimum_V,turn_ns,evidence
+B,Lagging,30,-2.060,2.929,3.62978,,,SIMPLIS comparison photo
+B,Leading,30,-2.081,2.564,4.13185,,,SIMPLIS comparison photo
+D1,Lagging,30,323.088,,0.24960,,,SIMPLIS comparison photo
+D1,Leading,30,318.640,,0.27606,,,SIMPLIS comparison photo
+D2,Lagging,200,89.662,,0.25163,,,SIMPLIS differences table photo
+D2,Leading,200,26.653,,0.27472,,,SIMPLIS differences table photo
+D3,Lagging,250,49.304,,0.25183,,,SIMPLIS differences table photo
+D3,Leading,250,-2.005,227.176,0.27471,,,SIMPLIS differences table photo
+D4,Lagging,350,20.985,,0.25200,20.872,344,SIMPLIS differences table photo
+D4,Leading,350,-2.005,227.168,0.27472,,,SIMPLIS differences table photo

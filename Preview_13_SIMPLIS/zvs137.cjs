@@ -71,7 +71,7 @@ assert.throws(()=>Z.nodeProfile(10,[[0,500],[10,500]],-1));
 for(const name of ["B_PSFB_22V","D_PSFB_350V"]){
   const file=JSON.parse(fs.readFileSync("Preview_13_SIMPLIS/"+name+"/"+name+".cstudio","utf8"));
   const s=P.TASKS.bridgeSnapshot({kind:"psfb",v:file.fitted,pt:file.at});
-  const c={base:s,v:file.fitted,rev:file.revision,settings:{}},cfg=Z.defaults(c);
+  const c={base:s,v:file.fitted,rev:file.revision,settings:{}},cfg={...Z.defaults(c),model:"ideal"};
   const r=Z.analyze(s,c.v,cfg),q=r.rows;
   assert.equal(q.map(x=>x.incoming).join(","),"QA,QC,QB,QD");
   assert.equal(q.map(x=>x.leg).join(","),"Lagging,Leading,Lagging,Leading");

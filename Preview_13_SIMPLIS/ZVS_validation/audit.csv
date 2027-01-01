@@ -1,0 +1,24 @@
+Check,Status,Result,Scope
+Source,Recorded,83120c4a280cbb08cfb80518fa4910a2445e97e3,Preview 13.9 with B and D1 through D4
+Application SHA-256,Recorded,c74fdfa12623632fe8f163df84793f74c587a5e83969f4360255311d91a0e157,Converter_Studio_Preview_11.html
+ZVS outcomes,Pass,20 of 20 agree with SIMPLIS,Five biases with two leg results each and two symmetric directions per leg
+Residual VDS at gate,Pass,Peak absolute discrepancy 2.078 V in 13.9 and 0.0111 V in 13.10,Six nonzero leg residuals from photos rounded to 1 mV
+First crossing inside the gap,Pass,Peak absolute discrepancy 1.459 ns in 13.9 and 0.00282 ns in 13.10,Four leg arrivals from rounded photos. Sub-sample agreement does not establish instrument resolution
+Lagging minimum in D4,Pass,20.8677 V at 343.994 ns vs approximately 20.872 V at 344 ns,Rebounds to 20.9806 V before turn-on
+Independent ODE with continuous Coss,Pass,Peak signed gate voltage difference versus Studio under 0.10 mV,Independent SciPy LSODA winding and voltage states
+Independent ODE with deck charge tables,Pass,All raw gate readings within 1 mV of rounded SIMPLIS reports,Solve from the same five flat decks with piecewise-linear charge
+Integration refinement,Pass,Peak gate-voltage shift under 0.080 mV,Tenfold tighter tolerance in Studio
+ZVS input checks,Pass,14 timing and capacitance cases plus 36 rejected inputs and two zero-leakage cases,B and D4
+Additional timing sweep,Limited,41 converged of 42 cases including 1 ps trials,B at 750 ns on both legs explicitly returned no converged symmetric solution
+Fixed-mode regressions,Pass,90 analytic LC and 9 independent RK4 checks,13.9 option
+App interaction tests,Pass,Five projects in both modes with CSV and two 15-point maps,Simulated DOM including cancellation and input changes
+Comparison imports,Pass,All five full-size synthetic traces plus sparse and malformed cases,Includes stale input and mismatched timing checks. Synthetic fixtures are excluded from measured data
+General randomized regression,Pass,20000 single and 360 multiphase configurations,Zero test failures. Intentionally includes stable and unstable designs
+Engineering checks,Pass,675 corners and 176 active benchmark rows,12 legacy projects and 20 defaults or examples
+App parity with 13.9,Pass,37 project records and 92 standard exports unchanged,Five bridge flux and device loss and thermal result sets unchanged
+Bridge circuit sweeps,Pass,32 production and 96 experimental bias-network points,No failed solves in that sweep
+Power and frequency checks,Pass,20 balances and 15 thermal cases and 10 guards,12 gain margin scans with one legitimately undefined crossing
+Independent frequency checks,Pass,6 impedance sweeps of 601 points and 9 harmonic checks,Compared with 13.9
+Rendered browser,Unavailable,No graphical session in the execution environment,No visual layout sign-off
+External simulation,Prior evidence,User-supplied screenshots only,No local SIMPLIS run or raw simulator waveform import
+Applicability,Limited,Matched symmetric CCM diode PSFB power stages with regulated mean output,Illustrative Coss only. Controller stability and device-specific hardware performance require separate validation
