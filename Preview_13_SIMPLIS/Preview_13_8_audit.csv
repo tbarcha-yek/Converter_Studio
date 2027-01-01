@@ -1,0 +1,16 @@
+Preview 13.8 check,Status,Evidence and limits
+Standalone application,Verified,Converter_Studio_Preview_11.html SHA-256 35fe8c057d63536841365e5560f91a544b58c5fe07cca2905df4cfeb54cfe57c
+Full numerical regression,Pass,"31 scripts. 20,360 trials. 128 bridge grid cases including 32 production settings. All eight numerical result files reproduced the Preview 13.2 baseline byte for byte."
+Projects and waveforms,Pass,"All 12 numerical records, revisions and waveform hashes matched. 95 benchmark assertions, 9 archived predictions, 9 harmonics and 6 impedance sweeps passed."
+"Controller, stress and interface",Pass,"675 controller and corner checks. Stress, thermal, power, trace identity and margin checks. 20 designs, 6 reports and 36 desktop and narrow views."
+Schematic and netlist audit,Pass,42 generated artifacts matched the expected export after accounting for the existing explicit switch control return. A–D projects and schematic files are unchanged from Preview 13.3.2. B power sheet has I_STEP at 0 A.
+A–D bridge regression,Pass,"All four archived electrical revisions retained their terminal power, loop, load step and component checks."
+Power dialog,Pass,"Offline Chromium. A–D project changes and widths 340, 390 and 1440 px. Report header, signs, unavailable readings, component import, CSV, units, endpoint entry and confirmation."
+Signed storage and energy,Reviewed and tested,"Cross-checked 1,200 signed endpoint cases independently. Regression checks cover signed mean power, missing data, partial periods and endpoint energy. Heat excludes ideal L and C."
+Waveforms,Reviewed and tested,"Independent random affine integration checks and analytical ramps. Tested event limits, nonuniform intervals, duty, partial cycles, invalid data, transition windows and CSV export."
+Device losses,Reviewed and tested,"337 numerical checks. Independent conduction checks on 24 devices in A–D, nonlinear capacitance integration and reverse clamp comparisons. Estimates use the baseline orbit."
+PSFB commutation,Reviewed and tested,"Analytical LC limits, biased and nonlinear transitions, separate RK4 checks, gate sequence and boundary cases. Live B map exercised 15 points and 60 CSV transitions. Rectifier-state warnings remain visible where the approximation may fail."
+Flux and core loss,Reviewed and tested,"Checked A–D orbits, charge and volt-seconds, imposed walk, saturation guard, sinusoidal normalization and minor-loop splitting. Verified repeated extrema by rotating 1,000 test traces. Fit and geometry require user input."
+Bridge lab,Pass,"Offline Chromium at desktop and 390 px. B project, waveform data and CSV, visible controls on each applicable tab and no uncaught script errors. Study inputs stay in the session."
+Native SIMPLIS,External check pending,No simulator was run for this release. Test data and calculations here do not substitute for native waveform and report measurements.
+Hardware,Unverified,"Device, magnetic and cooling assumptions where applicable are illustrative. No hardware measurements or ratings are implied."

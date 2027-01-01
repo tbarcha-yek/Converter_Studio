@@ -1,4 +1,4 @@
-Converter Studio Preview 13.7  |  Full-bridge validation
+Converter Studio Preview 13.8  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -18,12 +18,12 @@ The original projects, schematics and POP templates retain their revision
 IDs. Component_predictions.csv contains model results for the 102 individual
 elements. Individual semiconductor readings still require native testing.
 B has been regenerated in 13.3.1. The archived A, C and D sheets retain their
-original symbols. Re-export those cases in 13.7 to use the new power ports.
+original symbols. Re-export those cases in 13.8 to use the new power ports.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.7.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.8.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -360,6 +360,15 @@ ZVS on the phase-shifted bridge
   and current polarity with appropriate device models. Do not add ZVS
   loss or circulating watts to the Device losses or Thermal totals.
   Run node Preview_13_SIMPLIS/zvs137.cjs for commutation tests.
+
+Flux
+  Enter core area and hot saturation flux density. Solve flux, then Sweep
+  line and load. Inspect both polarities, excitation current and volt-second
+  closure. Compare timing skew or a trial blocking capacitor separately.
+  An imposed residual represents a hypothetical per-cycle imbalance. It is
+  independent of the solved periodic offset. For optional iGSE core heat
+  enter volume and a valid sinusoidal material fit in the displayed units.
+  Run node Preview_13_SIMPLIS/flux138.cjs for magnetic tests.
 
 Run python Preview_13_SIMPLIS/bridge-lab.py with Playwright and Chromium
 for the integrated offline browser check. Set CHROMIUM_PATH if needed.

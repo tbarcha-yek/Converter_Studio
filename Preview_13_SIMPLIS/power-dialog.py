@@ -232,7 +232,7 @@ with sync_playwright() as pw:
     p.set_default_timeout(180000)
     errors = []
     p.goto(html.as_uri())
-    assert p.title().endswith('Preview 13.7')
+    assert p.title().endswith('Preview 13.8')
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda m: print(m.type, m.text[:130]) if m.type == 'error' else None)
     for name, i, o in [
