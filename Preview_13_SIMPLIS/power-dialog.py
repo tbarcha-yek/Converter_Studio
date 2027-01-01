@@ -72,7 +72,7 @@ def test_components(page, dialog, name, revision):
     pair = ','.join(v)
 
     def load(text):
-        panel.locator('[type=file]').set_input_files({'name':'test.csv','mimeType':'text/csv',
+        panel.get_by_label('Component readings CSV').set_input_files({'name':'test.csv','mimeType':'text/csv',
                                                     'buffer':text.encode('utf-8')})
         page.wait_for_function("!document.querySelector('.pc132 input[type=checkbox]').disabled")
 
@@ -97,13 +97,121 @@ def test_components(page, dialog, name, revision):
     assert not fields.first.input_value() and not confirm.is_checked()
     print('PASS component readings, files, identity, signs, units and layouts', name, flush=True)
 
+def test_report(page, dialog, name):
+    assert name == 'B_PSFB_22V'
+    # Synthetic arithmetic and parser checks. No SIMPLIS measurements.
+    raw = (base / 'Synthetic_power_report.tsv').read_text()
+    panel = dialog.locator('.pc132')
+    summary = panel.locator('.pr-result')
+    by_ref = lambda ref: panel.get_by_label(ref+' Loss (W)', exact=True)
+    confirm = panel.get_by_label('Confirm component measurements')
+    save = panel.get_by_text('Save component CSV', exact=True)
+    text = panel.get_by_label('Average Power Report', exact=True)
+    open_report = panel.get_by_text('Import Average Power Report', exact=True)
+    submit = panel.get_by_text('Import report', exact=True)
+    terminal = dialog.locator('.pc-terminal')
+    terms = terminal.locator('.pw-fields input')
+    terminal_save = terminal.get_by_text('Save comparison CSV', exact=True)
+    def apply(data):
+        if not text.is_visible():
+            open_report.click()
+        text.fill(data)
+        submit.click()
+    def rows(button):
+        with page.expect_download() as e:
+            button.click()
+        with open(e.value.path(), encoding='utf-8-sig', newline='') as data:
+            return list(csv.DictReader(data))
+    def close(a, b):
+        assert abs(float(a)-b) <= abs(b)*1e-12, (a, b)
+
+    apply('\ufeffPower in devices\n\n'+raw)
+    assert not text.is_visible(), panel.locator('.pr-error').inner_text()
+    assert '10 losses · 10 unavailable · 0 missing' in summary.inner_text(), summary.inner_text()
+    assert '6 signed L/C' in summary.inner_text() and 'Unassigned' not in summary.inner_text()
+    assert not confirm.is_checked() and save.is_disabled() and terminal_save.is_disabled()
+    assert not by_ref('S_QA').input_value() and not by_ref('L_IL').input_value()
+    close(by_ref('R_S_IL').input_value(), .5)
+    close(by_ref('R_NUM1').input_value(), 400e-9)
+    confirm.check()
+    assert '9.05115 W' in summary.inner_text() and '6.740926 W' in summary.inner_text(), summary.inner_text()
+    data = {r['schematic_ref']:r for r in rows(save)}
+    assert len(data)==26 and all(r['origin']=='Average Power Report' for r in data.values())
+    assert sum(bool(r['measured_loss_W']) for r in data.values())==10
+    close(sum(float(r['measured_loss_W'] or 0) for r in data.values()), .9475504)
+    close(data['L_IL']['reported_storage_mean_W'], -.002)
+    assert not data['L_IL']['measured_loss_W'] and data['PWL_DA']['report_status']=='Not available'
+    assert not data['PWL_DA']['simplis_minus_studio_loss_W']
+    for r in data.values():
+        if r['measured_loss_W']:
+            close(r['simplis_minus_studio_loss_W'],float(r['measured_loss_W'])-float(r['studio_loss_W']))
+    dialog.get_by_text('Terminal power', exact=True).click()
+    assert terms.first.input_value()=='60' and terms.last.input_value()=='50'
+    terminal.locator('[type=checkbox]').check()
+    saved=rows(terminal_save)
+    assert saved[0]['probe_source']=='Average Power Report'
+    close(saved[2]['simplis'],10)
+    close(saved[3]['simplis'],5000/60)
+    terminal.get_by_text('Import device power report').click()
+    assert text.is_visible()
+    for width in [340,390,1440]:
+        page.set_viewport_size(dict(width=width,height=900))
+        for loc in [dialog,panel.locator('.pc-table')]:
+            assert loc.evaluate('e=>e.scrollWidth<=e.clientWidth+1'), (width,loc)
+    for bad in ['R_S_IL -1', 'V_VG 57.8','R_RLOAD -50','V_VG -1\nR_RLOAD 2','I_STEP 2m',
+                'R_S_IP NaN','R_S_IL 1,000','S_QA 1e999','S_QA 1e-999',
+                'R_S_IP 2mV','R_S_IP 1M','R_S_IP 0xF','R_S_IP =1+2','S_QA 0\nX$S_QA 1',
+                'PWL_DA 1\n!R_DA 2','PWL_DA 1\nR$PWL_DA 1','!R_DB 1\n!R_PWL_DB 1',
+                'Reference\tMean Power\nR_NUM_A 1\nReference Mean Power','controller 1.5','']:
+        apply('R_S_VC 1m\n'+bad if bad and bad!='controller 1.5' else bad)
+        assert 'Previous readings preserved' in panel.locator('.pr-error').inner_text(), bad
+        assert confirm.is_checked() and terms.first.input_value()=='60'
+        close(by_ref('R_S_VC').input_value(),.0025)
+    apply('Reference Mean Power (W)\nX$S_QA 0\nx$pwl_da 2.5W\n!R_DB 2.7\nR$PWL_REV_QC 32 µW\n'
+          'S_QC 100μ\nL_IP −7.5e-3\nR_NUM_A 25e-1n\nR_NUM_C 1.5p\nR_NUM_D 2a\nS_QB N/A')
+    assert not confirm.is_checked() and not terms.first.input_value() and save.is_disabled()
+    for key,value in [('S_QA',0),('PWL_DA',2.5),('PWL_DB',2.7),('PWL_REV_QC',32e-6),('S_QC',1e-4),
+                      ('R_NUM_A',2.5e-9),('R_NUM_C',1.5e-12),('R_NUM_D',2e-18)]:
+        close(by_ref(key).input_value(),value)
+    assert not by_ref('R_S_IA').input_value()
+    assert 'Incomplete terminal pair' in summary.inner_text()
+    complete=raw
+    for ref in ['S_QA','S_QB','S_QC','S_QD','PWL_DA','PWL_DB','PWL_REV_QA','PWL_REV_QB','PWL_REV_QC','PWL_REV_QD']:
+        complete=complete.replace(ref+'\tNot available', ref+'\t0.25')
+    open_report.click()
+    panel.get_by_label('Power report text file').set_input_files(
+        {'name':'mock.tsv','mimeType':'text/plain','buffer':complete.replace('\n','\r\n').encode()})
+    page.wait_for_function("!document.querySelector('.pr-paste').open", timeout=5000)
+    confirm.check()
+    assert 'Balance residual 6.55115 W' in summary.inner_text(),summary.inner_text()
+    panel.get_by_text('RMS current',exact=True).click()
+    panel.get_by_label('S_QA RMS current (A)', exact=True).fill('1')
+    assert not confirm.is_checked() and 'Balance residual' not in summary.inner_text()
+    panel.get_by_text('Loss',exact=True).click()
+    by_ref('S_QA').fill('0.3')
+    assert 'Loss entries edited' in summary.inner_text() and not confirm.is_checked()
+    confirm.check()
+    mixed=rows(save)
+    assert mixed[0]['origin']=='mixed' and mixed[0]['loss_edited']=='yes' and mixed[0]['reported_loss_W']=='0.25'
+    assert sum(bool(row['reported_storage_mean_W']) for row in mixed)==6
+    assert 'Balance residual 6.50115 W' in summary.inner_text()
+    apply(raw.replace("500m","500"))
+    confirm.check()
+    assert 'exceed terminal loss' in summary.inner_text()
+    apply('R_RLOAD 20W\nS_QA .1')
+    assert 'differs by over 2%' in summary.inner_text()
+    panel.get_by_text('Clear readings',exact=True).click()
+    assert not terms.first.input_value() and not by_ref('R_S_IL').input_value()
+    print('PASS report, aliases, signed storage, balance, provenance, units, clipboard, files, CSV, invalid and partial data', flush=True)
+
+
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'), args=['--disable-dev-shm-usage', '--disable-gpu'])
     p = b.new_page(viewport=dict(width=1366, height=960), offline=True)
     p.set_default_timeout(180000)
     errors = []
     p.goto(html.as_uri())
-    assert p.title().endswith('Preview 13.2')
+    assert p.title().endswith('Preview 13.3')
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda m: print(m.type, m.text[:130]) if m.type == 'error' else None)
     for name, i, o in [
@@ -169,7 +277,7 @@ with sync_playwright() as pw:
             print('Checked CSV, input delta (mW)', delta, flush=True)
             dialog.get_by_text('Clear', exact=True).click()
             dialog.get_by_text('Paste Efficiency Calculator report').click()
-            paste = dialog.locator('textarea')
+            paste = dialog.locator('.pc-terminal textarea')
             for t in [
                 'Input power 1e308W\nOutput power 50W',
                 'Input power 4W\nOutput power 2W\nOutput power 2W',
@@ -196,6 +304,8 @@ with sync_playwright() as pw:
         dialog.get_by_text('Clear', exact=True).click()
         dialog.get_by_text('Component stress & loss', exact=True).click()
         test_components(p, dialog, name, f['revision'])
+        if name=='B_PSFB_22V':
+            test_report(p,dialog,name)
         dialog.get_by_text('Close', exact=True).click()
         assert not errors, errors
     print('PASS power UI, project changes, mobile, sign, units, invalid inputs, confirmation, CSV, mode and power predictions')

@@ -1,4 +1,4 @@
-Converter Studio Preview 13.2  |  Full-bridge validation
+Converter Studio Preview 13.3  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -16,12 +16,14 @@ Studio_predictions.csv contains analytical and switching predictions from
 these exact projects and the reported SIMPLIS terminal powers for A-D.
 The original projects, schematics and POP templates retain their revision
 IDs. Component_predictions.csv contains model results for the 102 individual
-elements. Independent component readings are still pending.
+elements. Individual semiconductor readings still require native testing.
+B has been regenerated in 13.3. The archived A, C and D sheets retain their
+original symbols. Re-export those cases in 13.3 to use the new power ports.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.2.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.3.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -156,10 +158,60 @@ the hardware component loss estimates in Parts stress.
 The comparison covers these primary-sensed, diode-rectified, center-tapped
 bridges with resistive loads. Treat both power columns as simulations.
 
-7. Compare individual power-stage elements
+7. Import average power by device
+
+  1. For B, open B_PSFB_22V_Power.sxsch in a clean directory. The step
+     source is already at DC 0 A. R_RLOAD is still 0.5 ohm. Use the regular
+     B_PSFB_22V.sxsch for the load transient in the earlier sections.
+  2. Run F9 with no added power probes. Confirm POP convergence. Use the
+     steady transient group for this case. The 1 ms record covers 100
+     complete 10 us bridge periods. Check OUT near 5 V and 50 W in R_RLOAD.
+  3. Select Tools > Reports > Power Report. Copy the two columns if the
+     program has not already put the table on the clipboard.
+  4. In Studio open the matching .cstudio file. Check revision 0FA77F06
+     and 22 V / 10 A. Choose SIMPLIS > Compare components > Import Average
+     Power Report. Paste the table and click Import report, or open the
+     tab-separated text file. Each successful import replaces component
+     readings. Verify line, load, revision and averaging window yourself.
+  5. Confirm the conditions in Component stress & loss. Compare the ten
+     semiconductor branches and the ten resistor rows. Save component CSV
+     retains reported watts, manual edits, signed L/C means and missing
+     or unavailable status. RMS and peak stresses need separate readings.
+  6. Switch to Terminal power. A complete V_VG and R_RLOAD pair fills both
+     fields and resets confirmation. Check that source delivery is positive
+     here. SIMPLIS uses absorbed power, so V_VG is negative in its table.
+     Confirm this tab separately and save the comparison before closing.
+
+Synthetic_power_report.tsv exercises the importer in the B project.
+It contains invented inputs for software tests only. It is not a simulation
+result or a prediction. Keep it separate from actual SIMPLIS measurements.
+The sense resistor R_RI receives power from F_CS_QB and F_CS_QD.
+Their signed powers cancel. Exclude this network from power-stage heat.
+The remaining watts after resistors, feedback and measured semiconductor
+losses provide a balance check. They cannot allocate losses to missing
+devices. Zero and unavailable differ. Signed means on ideal L and C
+diagnose energy change and integration error.
+
+13.3 gives each PWL rectifier a two-pin subcircuit (P, N) and each voltage-
+controlled switch a three-pin subcircuit (P, N, C). The original piecewise
+resistor or switch, local model, control reference and IC are inside. The
+separate .net remains a flat electrical reference. In B, PWL_DA and PWL_DB
+use 0.5 V and 10 milliohms. The four reverse paths use 2 V and 20 milliohms.
+The switch control senses voltage against ground and draws no gate power.
+Use the top-level device rows. The importer accepts schematic references,
+their X$ forms and the equivalent flat netlist component references.
+
+If any row still says Not available, save that report. On a separate copy
+try a fixed power probe on just PWL_DA and then S_QA. If the simulator
+rejects it, record the generated .PRINT lines and error. A fallback is to
+multiply V(P)-V(N) by the current entering P on that same device and use
+its time-weighted mean. With no input current at C this also gives switch
+power. Multiplying two separate mean values gives the wrong result.
+
+7a. Compare individual power-stage elements and stresses
 
 Start with B_PSFB_22V at 22 V, 5 V out, 10 A. Use the same steady-state
-copy as section 6. The existing discrete schematic is ready for this test.
+copy as section 7. The supplied power variant uses discrete capacitors.
 If regenerating it, keep discrete C and ESR. A native multi-level symbol
 can combine elements that have distinct references in the text netlist.
 
@@ -231,6 +283,11 @@ compares timing, loop gain, load steps, terminal power and 102 component
 rows. It uses saved terminal readings and internal per-element targets
 and does not launch SIMPLIS. Set BRIDGE_JSON=1 for JSON lines.
 
+For independent reconstruction of B wiring, model cards, ports, initial
+conditions and the zero-step copy, run with Python 3.
+
+  python Preview_13_SIMPLIS/psfb-sheet.py
+
 For the offline form, CSV and screen-width tests, run the following with
 Python 3, Playwright and Chromium installed.
 
@@ -239,3 +296,5 @@ Python 3, Playwright and Chromium installed.
 SIMPLIS reference
 https://www.simplis.com/documentation/simplis/simplis_tutorial/topics/5_2_set_up_a_load_transient_simulation.htm
 https://www.simplis.com/documentation/simplis/user_manual/topics/graphs_probesanddataanalysis_exportimportgraphsdata.htm
+
+https://help.simetrix.co.uk/9.3/simetrix/simplis_reference/topics/controlstatements_controlstatementsforprintingvariables.htm

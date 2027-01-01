@@ -1,0 +1,38 @@
+Reference	Mean Power
+V_VG	-60
+R_RLOAD	50
+I_STEP	0
+S_QA	Not available
+S_QB	Not available
+S_QC	Not available
+S_QD	Not available
+PWL_DA	Not available
+PWL_DB	Not available
+PWL_REV_QA	Not available
+PWL_REV_QB	Not available
+PWL_REV_QC	Not available
+PWL_REV_QD	Not available
+R_S_IP	200m
+R_S_IA	120m
+R_S_IB	125m
+R_S_IL	500m
+R_S_VC	2.5m
+R_NUM_A	11u
+R_NUM_B	12u
+R_NUM_C	13u
+R_NUM_D	14u
+R_NUM1	400n
+R_BOT	700u
+R_IN	600u
+R_RI	3
+F_CS_QB	-1.5
+F_CS_QD	-1.5
+L_IP	1m
+L_IM	400u
+L_IA	300u
+L_IB	300u
+L_IL	-2m
+C_VC	-1p
+C_POLE	2.5a
+V_CMD	-1.2E-18
+D_LOGIC	Not available

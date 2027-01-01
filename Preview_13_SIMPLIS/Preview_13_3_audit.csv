@@ -1,0 +1,17 @@
+Preview 13.3 check,Status,Evidence and limits
+Standalone application,Verified,Converter_Studio_Preview_11.html SHA-256 0b7abbe16ad5263f721efac51f123bfa2a7554acdf7848062d2fac8f7f98ddc1
+Regression suite,Pass,"31 scripts. 20,360 trials and 128 bridge grid cases. Eight numerical results byte-identical to Preview 13.2. Only the report placeholder changed after the full suite. The release passed fresh dialog and bridge regressions."
+Previous raw schematic hash guard,Expected difference,The historical guard requires 42 unchanged files. All 21 netlists matched. The 21 schematics differ by design. Verified those files independently against the expected changes.
+Schematic migration,Pass,"All 21 matched the separately reconstructed schematics byte for byte. Covered 158 switches and 20 diode branches, local model cards, signal retention and embedded vendor content."
+Saved cases,Pass,"All 12 sets of numerical results, revisions and waveform hashes, 95 benchmark checks and 9 archived predictions matched."
+Frequency and time domain,Pass,"9 harmonic cases, 6 impedance sweeps, trace identity, paired margins, transient source checks and 10 interactive impedance scenarios."
+Design and reports,Pass,"12 topologies, 8 examples, 6 saved reports and all 18 application pages at both 1440 and 390 pixel widths."
+Control and stress,Pass,"675 controller and corner assertions, 8 current conservation checks, 20 power balances, 15 thermal cases and 10 thermal guards."
+Bridge engine,Pass,"A through D retained all nominal model records including 102 component predictions, terminal results, loop margins, timing and transients. The 20 additional operating cases match 13.2."
+Bridge power balance,Pass,612 rows across 24 cases. Largest absolute export balance residual 32.62 uW. The phase-shifted winding shunt retains its first-order estimate.
+Average Power Report,Pass,"Synthetic Power Report in B tested in offline Chromium. Covered clipboard text and files, units, signs, unavailable and zero readings, signed L/C means, edited losses, confirmation, partial data, aliases, duplicate rejection and invalid units."
+Power dialog,Pass,"All four projects passed terminal and component comparison, input, file and CSV tests. Checked desktop, 390 and 340 pixel widths."
+B_PSFB_22V,Pass,"Regenerated from 0FA77F06. Independent reconstruction found 289 wires, 88 devices and probes, 226 pins, 71 nets, 14 models and 11 wrappers. POP, AC and transient settings preserved. SHA-256 8fd5615a660755b999d9d838466b726461024cfdb8f6ea56003c1f7fe0666b6e"
+B_PSFB_22V_Power,Pass,Only I_STEP at DC 0 A and two explanatory labels differ from B. The 1 ms record spans 100 bridge periods. SHA-256 bb8c7ab9cf26b85f163b1ca7ab8f2c1d3a08ac2c7e1be3c47ef36f64f82e2cdb
+Negative tests,Pass,"Independent sheet check rejected 82 injected faults. Studio rejected eight targeted changes to retained signals, port maps, pin order, initial state and model parameters."
+External validation,Pending,Native SIMPLIS was unavailable. Confirm POP and the ten individual semiconductor rows using the power copy. Check added probes separately if required. Synthetic report values are only software tests.
