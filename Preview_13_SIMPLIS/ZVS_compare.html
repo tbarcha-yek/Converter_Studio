@@ -21,18 +21,37 @@ td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}.scrol
 .warn{background:#fff4df;color:#804112}.note:empty,.warn:empty{display:none}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:14px}
 article{border:1px solid #d5e2e9;padding:16px;border-radius:8px;min-width:0}canvas{width:100%;display:block;margin:10px 0}
 [hidden]{display:none!important}code{font-size:13px;overflow-wrap:anywhere}button:hover{box-shadow:0 0 0 2px #9ccecb}details{margin:10px 0}
+.meter{font-weight:600;color:#116151;font-size:13px}
+.key{display:inline-block;width:20px;vertical-align:middle;border-top:3px solid #006858;margin-right:5px}
+.key.calc{border-top:3px dashed #ad5006;margin-left:15px}
+.key.a{border-color:#275d9e}.key.b{border-color:#96497d;margin-left:15px}
+.metrics{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+#which{padding-right:24px;font-weight:600}
+#ref td:first-child,#diff td:first-child,#summary td:first-child{font-weight:600}
+#flags:empty{display:none}
+h3{line-height:1.4}
+#session{border:1px solid #abcfc8}
+#session button:disabled{opacity:.5;cursor:default}
+canvas{font-variant-numeric:tabular-nums}
+@media(max-width:720px){.row{gap:8px}td,th{padding:8px 9px}main{margin-top:10px}article{padding:10px}}
 </style></head>
 <body><main>
 <header><div class="eyebrow">Converter Studio · Preview 13.9</div><div class="row spread"><h1>Zero-voltage switching</h1>
-<select id="which" aria-label="Bridge case"><option value="B">B · 22 V / 10 A</option><option value="D">D · 350 V / 10 A</option></select></div>
-<p>Phase-shifted full bridge · 5 V output · 100 kHz per device · 30 ns dead time on both legs</p></header>
-<section><h2>1 &nbsp; Studio reference</h2><p id="identity"></p>
+<select id="which" aria-label="Bridge case">
+<option value="B">B · 22 V · 30 ns</option>
+<option value="D">D1 · 350 V · 30 ns</option>
+<option value="D2">D2 · 350 V · 200 ns</option>
+<option value="D3">D3 · 350 V · 250 ns</option>
+<option value="D4">D4 · 350 V · 350 ns</option>
+</select></div>
+<p id="subtitle"></p></header>
+<section><div class="row spread"><h2>1 &nbsp; Studio reference</h2><span id="timing" class="meter"></span></div><p id="identity"></p>
 <div class="scroll" id="ref"></div><div id="condition"></div>
 <details><summary>Reproduce this comparison</summary>
 <ol>
-<li>Open the matching <code>_ZVS.sxsch</code> sheet in SIMPLIS. Run F9 with the supplied POP and transient settings. Check POP convergence, OUT near 5 V, I_STEP at 0 A and two repeatable 10 µs periods. Discard a transient generated after failed POP.</li>
-<li>Open the corresponding <code>.cstudio</code> in a fresh Preview 13.9 session. Under SIMPLIS choose <b>Bridge lab → ZVS</b>. Use 30 ns leading, 30 ns lagging, and 0 pF additional midpoint stray. Expand <b>Matched switch Coss curve</b>. Confirm the illustrative per-device V, pF rows below. Choose <b>Calculate ZVS</b>, then <b>Save ZVS CSV</b> to cross-check the bundled Studio CSV.</li>
-<li>In the SIMPLIS transient group plot P1, P2 and G_QA through G_QD with a common time axis. Add the current entering L_IP from P1 if available. Plot volts and amperes. Select the curves, then choose <b>Edit → Copy ASCII Data</b>. Paste the complete table below. A tab-delimited text file or CSV works too.</li>
+<li>Choose the case above before importing. Open <code id="sheetName"></code> in SIMPLIS. Run F9 with the supplied POP and transient settings. Check POP convergence, OUT near 5 V, I_STEP at 0 A and two repeatable 10 µs periods. Discard a transient generated after failed POP.</li>
+<li>Open <code id="projName"></code> in a fresh Preview 13.9 session. Under SIMPLIS choose <b>Bridge lab → ZVS</b>. Confirm <b id="gapTxt"></b> on both legs and 0 pF extra midpoint stray. Each project recalculates the regulated operating point. Editing only the ZVS tab on the 30 ns project leaves the original currents in place. Expand <b>Matched switch Coss curve</b>. Confirm the illustrative per-device V, pF rows below. Choose <b>Calculate ZVS</b>, then <b>Save ZVS CSV</b> to cross-check the bundled Studio CSV.</li>
+<li>In the SIMPLIS transient group plot P1, P2 and G_QA through G_QD with a common time axis. Add currents entering L_IP from P1 and L_IA and L_IB from the transformer. These channels are optional. Plot volts and amperes. Select the curves, then choose <b>Edit → Copy ASCII Data</b>. Paste the complete table below. A tab-delimited text file or CSV works too.</li>
 <li>Check each column and unit. Verify the revision, circuit and load manually. Numeric data alone cannot identify a run. Use the final complete gate pair for each switch. Inspect the raw VDS in the last sample before turn-on, and check the first rail crossing while both gates are off.</li>
 </ol><pre>0,600
 5,260
@@ -43,9 +62,9 @@ article{border:1px solid #d5e2e9;padding:16px;border-radius:8px;min-width:0}canv
 <p>Each midpoint uses one PWLC model for the pair of matched devices on a stiff input bus. Its charge is Q(v) + Q(Vin) − Q(Vin − v). The model is specific to its nominal bus. Changing input voltage requires rebuilding that curve. These runs test voltage transitions. They cannot separate the devices’ individual capacitor powers.</p></details>
 </section>
 <section><h2>2 &nbsp; SIMPLIS transient</h2>
-<p>Use one time column and six voltage columns. Primary current is optional. Export uncompressed samples in V and A. The default capture is 20 µs with a nominal 50 ps spacing.</p>
-<div class="row"><input id="file" aria-label="SIMPLIS file" type="file" accept=".csv,.txt,.tsv,.dat"><button id="clear">Clear data</button><small>Processed locally in your browser</small></div>
-<textarea id="data" rows="3" aria-label="SIMPLIS waveform data" placeholder="Time    P1    P2    G_QA    G_QB    G_QC    G_QD    I(L_IP-P)"></textarea>
+<p>Use one time column, P1, P2 and all four gate voltages. Include L_IP for commutation current and L_IA and L_IB to check the secondary rectifiers. Use V and A. The default capture is 20 µs with a nominal 50 ps spacing.</p>
+<div class="row"><input id="file" aria-label="SIMPLIS file" type="file" accept=".csv,.txt,.tsv,.dat"><button id="clear">Clear input</button><small>Processed locally in your browser</small></div>
+<textarea id="data" rows="3" aria-label="SIMPLIS waveform data" placeholder="Time    P1    P2    G_QA    G_QB    G_QC    G_QD    I(L_IP-P)    I(L_IA-P)    I(L_IB-P)"></textarea>
 <div class="row"><button id="read">Read columns</button><span id="source" class="sub"></span></div>
 <div id="settings" hidden><div class="grid" id="map"></div>
 <div class="row"><label>Time unit<select id="timeUnit"><option value="1e9">s</option><option value="1e6">ms</option><option value="1e3">µs</option><option value="1">ns</option><option value=".001">ps</option></select></label>
@@ -55,7 +74,16 @@ article{border:1px solid #d5e2e9;padding:16px;border-radius:8px;min-width:0}canv
 <section id="result" hidden><div class="row spread"><h2>3 &nbsp; Last complete transitions</h2><button id="save">Save differences CSV</button></div>
 <p class="sub" id="status"></p><div id="flags"></div><div id="diff" class="scroll"></div>
 <p>Δ means SIMPLIS minus Studio. The comparison uses max(0, VDS) for residual voltage. A negative raw VDS can indicate reverse-path conduction. Timing comes from 2.5 V gate crossings. A dash means no usable observation or prediction.</p>
-<div class="charts" id="charts"></div></section>
+<h3>Voltage during dead time</h3>
+<p class="sub"><span class="key"></span>SIMPLIS · signed VDS <span class="key calc"></span>Studio · ideal clamp. Both start at outgoing gate fall. Each trace ends at its own gate time.</p>
+<div class="charts" id="charts"></div>
+<div id="rect" hidden><h3 style="margin-top:18px">Secondary currents during the lagging gap</h3>
+<p class="sub"><span class="key a"></span>L_IA <span class="key b"></span>L_IB · signed amperes. Check whether both rectifiers conduct together. Current should be positive toward the load.</p>
+<div class="charts" id="rectcharts"></div></div></section>
+<section id="session" hidden><div class="row spread"><h2>D sweep · this tab</h2><button class="primary" id="saveSweep">Save sweep CSV</button></div>
+<p class="sub">Each successful D comparison replaces that case’s last result. Changing case clears the waveform input and keeps this table. Save before closing or refreshing. D1 is optional.</p>
+<div class="scroll" id="summary"></div>
+<div class="row spread"><small>Ranges cover the two directions on each leg. The CSV keeps individual readings and warnings.</small><button id="forget">Clear sweep</button></div></section>
 <section><h2>Reading an edge manually</h2>
 <div class="scroll"><table><thead><tr><th>Off → on</th><th>Midpoint</th><th>Incoming VDS</th><th>Directed I</th><th>Leg</th></tr></thead>
 <tbody><tr><td>QB → QA</td><td>P1 rises</td><td>IN − P1</td><td>−IP</td><td>Lagging</td></tr>
@@ -67,11 +95,12 @@ article{border:1px solid #d5e2e9;padding:16px;border-radius:8px;min-width:0}canv
 </main>
 <script>
 "use strict";
-const references={"B": {"name": "B_PSFB_22V", "rev": "0FA77F06", "v": 22, "q": 10.66775, "edges": [{"off": "QB", "on": "QA", "pair": "QB → QA", "leg": "Lagging", "sign": -1, "high": true, "I": 3.624462882084599, "first": 2.9509190781746693, "res": 0, "mode": "ZVS", "warn": false}, {"off": "QD", "on": "QC", "pair": "QD → QC", "leg": "Leading", "sign": 1, "high": true, "I": 4.132029563322468, "first": 2.581669920969459, "res": 0, "mode": "ZVS", "warn": false}, {"off": "QA", "on": "QB", "pair": "QA → QB", "leg": "Lagging", "sign": 1, "high": false, "I": 3.624462882084527, "first": 2.9509190781747283, "res": 0, "mode": "ZVS", "warn": false}, {"off": "QC", "on": "QD", "pair": "QC → QD", "leg": "Leading", "sign": -1, "high": false, "I": 4.132029563322552, "first": 2.5816699209694067, "res": 0, "mode": "ZVS", "warn": false}]}, "D": {"name": "D_PSFB_350V", "rev": "9D49E952", "v": 350, "q": 62.55833333333334, "edges": [{"off": "QB", "on": "QA", "pair": "QB → QA", "leg": "Lagging", "sign": -1, "high": true, "I": 0.24899181808574108, "first": null, "res": 323.33172961151286, "mode": "Insufficient energy", "warn": true}, {"off": "QD", "on": "QC", "pair": "QD → QC", "leg": "Leading", "sign": 1, "high": true, "I": 0.2765228081789462, "first": 225.74201290506537, "res": 318.7539299956992, "mode": "Too early", "warn": false}, {"off": "QA", "on": "QB", "pair": "QA → QB", "leg": "Lagging", "sign": 1, "high": false, "I": 0.24899181808574583, "first": null, "res": 323.33172961151286, "mode": "Insufficient energy", "warn": true}, {"off": "QC", "on": "QD", "pair": "QC → QD", "leg": "Leading", "sign": -1, "high": false, "I": 0.27652280817894537, "first": 225.74201290506602, "res": 318.7539299956992, "mode": "Too early", "warn": false}]}};
+const references={"B":{"name":"B_PSFB_22V","code":"B","rev":"0FA77F06","ns":30,"v":22,"q":10.66775,"edges":[{"off":"QB","on":"QA","pair":"QB → QA","leg":"Lagging","sign":-1,"high":true,"I":3.624462882084599,"first":2.9509190781746693,"res":0,"mode":"ZVS","warn":false,"turn":null,"floor":0},{"off":"QD","on":"QC","pair":"QD → QC","leg":"Leading","sign":1,"high":true,"I":4.132029563322468,"first":2.581669920969459,"res":0,"mode":"ZVS","warn":false,"turn":null,"floor":0},{"off":"QA","on":"QB","pair":"QA → QB","leg":"Lagging","sign":1,"high":false,"I":3.624462882084527,"first":2.9509190781747283,"res":0,"mode":"ZVS","warn":false,"turn":null,"floor":0},{"off":"QC","on":"QD","pair":"QC → QD","leg":"Leading","sign":-1,"high":false,"I":4.132029563322552,"first":2.5816699209694067,"res":0,"mode":"ZVS","warn":false,"turn":null,"floor":0}],"paths":{"Lagging":[22,21.02352,19.93877,18.71222,17.28248,15.65541,14.02313,12.39146,10.76053,9.13045,7.50136,5.87337,4.28325,2.92752,1.75077,0.70606,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"Leading":[22,20.8789,19.61087,18.14161,16.37211,14.50966,12.6472,10.78474,8.92228,7.05983,5.19739,3.49623,2.08043,0.85078,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},"D":{"name":"D_PSFB_350V","code":"D1","rev":"9D49E952","ns":30,"v":350,"q":62.55833333333334,"edges":[{"off":"QB","on":"QA","pair":"QB → QA","leg":"Lagging","sign":-1,"high":true,"I":0.24899181808574108,"first":null,"res":323.33172961151286,"mode":"Insufficient energy","warn":true,"turn":null,"floor":323.33172961151286},{"off":"QD","on":"QC","pair":"QD → QC","leg":"Leading","sign":1,"high":true,"I":0.2765228081789462,"first":225.74201290506537,"res":318.7539299956992,"mode":"Too early","warn":false,"turn":null,"floor":318.7539299956992},{"off":"QA","on":"QB","pair":"QA → QB","leg":"Lagging","sign":1,"high":false,"I":0.24899181808574583,"first":null,"res":323.33172961151286,"mode":"Insufficient energy","warn":true,"turn":null,"floor":323.33172961151286},{"off":"QC","on":"QD","pair":"QC → QD","leg":"Leading","sign":-1,"high":false,"I":0.27652280817894537,"first":225.74201290506602,"res":318.7539299956992,"mode":"Too early","warn":false,"turn":null,"floor":318.7539299956992}],"paths":{"Lagging":[350,349.92855,349.85656,349.78403,349.71093,349.63726,349.563,349.48814,349.41266,349.33655,349.25979,349.18236,349.10425,349.02544,348.9459,348.86563,348.78459,348.70276,348.62013,348.53667,348.45234,348.36713,348.28101,348.19395,348.10591,348.01685,347.92676,347.83558,347.74328,347.64982,347.55515,347.45922,347.36197,347.26337,347.16334,347.06182,346.95875,346.85405,346.74764,346.63943,346.52933,346.41724,346.30304,346.18662,346.06783,345.94653,345.82255,345.69569,345.56577,345.43253,345.29571,345.15501,345.01008,344.86233,344.71398,344.56504,344.41549,344.26532,344.11453,343.96311,343.81105,343.65835,343.50499,343.35098,343.19629,343.04092,342.88486,342.7281,342.57064,342.41246,342.25355,342.0939,341.93351,341.77236,341.61044,341.44774,341.28425,341.11995,340.95484,340.78891,340.62213,340.4545,340.28601,340.11664,339.94637,339.77519,339.6031,339.43006,339.25608,339.08112,338.90518,338.72824,338.55028,338.37128,338.19123,338.0101,337.82788,337.64455,337.46008,337.27445,337.08765,336.89965,336.71042,336.51994,336.32819,336.13514,335.94077,335.74504,335.54793,335.34941,335.14944,334.948,334.74505,334.54056,334.33448,334.12679,333.91745,333.70641,333.49364,333.27908,333.0627,332.84444,332.62426,332.40211,332.17792,331.95165,331.72324,331.49261,331.25971,331.02446,330.78681,330.54666,330.30393,330.05855,329.8112,329.56365,329.31596,329.06814,328.82019,328.5721,328.32389,328.07554,327.82706,327.57844,327.3297,327.08082,326.83181,326.58267,326.3334,326.08399,325.83445,325.58477,325.33497,325.08503,324.83496,324.58475,324.33442,324.08394,323.83334,323.5826,323.33173],"Leading":[350,349.92062,349.84057,349.75984,349.67841,349.59627,349.51339,349.42975,349.34534,349.26012,349.17408,349.0872,348.99944,348.91079,348.8212,348.73066,348.63913,348.54658,348.45297,348.35827,348.26243,348.16543,348.0672,347.9677,347.86689,347.76471,347.66111,347.55601,347.44936,347.34109,347.23111,347.11935,347.00572,346.89011,346.77242,346.65254,346.53034,346.40567,346.27839,346.14832,346.01527,345.87902,345.73933,345.59593,345.4485,345.2967,345.14009,344.97824,344.81383,344.64869,344.48279,344.31613,344.1487,343.98049,343.81149,343.64169,343.47107,343.29963,343.12734,342.95421,342.78021,342.60534,342.42958,342.25291,342.07533,341.89681,341.71734,341.53692,341.35551,341.17312,340.98971,340.80528,340.6198,340.43325,340.24563,340.05691,339.86707,339.67609,339.48395,339.29062,339.0961,338.90034,338.70334,338.50506,338.30549,338.10459,337.90233,337.6987,337.49366,337.28719,337.07924,336.8698,336.65882,336.44628,336.23213,336.01635,335.79889,335.57971,335.35878,335.13605,334.91147,334.68499,334.45658,334.22618,333.99373,333.75919,333.52248,333.28356,333.04236,332.79881,332.55284,332.30439,332.05336,331.79968,331.54327,331.28404,331.02188,330.7567,330.4884,330.21685,329.94201,329.66598,329.38977,329.11337,328.83678,328.56001,328.28306,328.00592,327.7286,327.45109,327.17339,326.89551,326.61743,326.33918,326.06073,325.78209,325.50327,325.22426,324.94506,324.66567,324.38608,324.10631,323.82635,323.54619,323.26585,322.98531,322.70458,322.42366,322.14254,321.86123,321.57973,321.29803,321.01613,320.73405,320.45176,320.16928,319.88661,319.60373,319.32066,319.0374,318.75393]}},"D2":{"name":"D2_PSFB_350V","code":"D2","rev":"FC22BCB8","ns":200,"v":350,"q":62.55833333333334,"edges":[{"off":"QB","on":"QA","pair":"QB → QA","leg":"Lagging","sign":-1,"high":true,"I":0.2490255763088282,"first":null,"res":91.56859999162725,"mode":"Insufficient energy","warn":true,"turn":null,"floor":91.56859999162725},{"off":"QD","on":"QC","pair":"QD → QC","leg":"Leading","sign":1,"high":true,"I":0.27653766257977774,"first":225.7299408397565,"res":24.803024502572384,"mode":"Too early","warn":false,"turn":null,"floor":24.803024502572384},{"off":"QA","on":"QB","pair":"QA → QB","leg":"Lagging","sign":1,"high":false,"I":0.24902557630883548,"first":null,"res":91.56859999162725,"mode":"Insufficient energy","warn":true,"turn":null,"floor":91.56859999162725},{"off":"QC","on":"QD","pair":"QC → QD","leg":"Leading","sign":-1,"high":false,"I":0.2765376625797723,"first":225.72994083976093,"res":24.803024502572384,"mode":"Too early","warn":false,"turn":null,"floor":24.803024502572384}],"paths":{"Lagging":[350,349.5131,348.99886,348.45211,347.86577,347.22974,346.52873,345.7375,344.81188,343.80981,342.77901,341.71686,340.62032,339.48581,338.3091,337.08511,335.8076,334.46888,333.05916,331.56576,329.97169,328.31916,326.66077,324.99648,323.32627,321.65013,319.96803,318.27995,316.58587,314.88577,313.17962,311.4674,309.74908,308.02464,306.29405,304.55729,302.81434,301.06515,299.30972,297.54801,295.77998,294.00562,292.22489,290.43775,288.64419,286.84417,285.03764,283.22459,281.40498,279.57877,277.74592,275.9064,274.06017,272.20719,270.34743,268.48083,266.60737,264.727,262.83967,260.94534,259.04397,257.1355,255.2199,253.2971,251.36706,249.4302,247.4943,245.56214,243.63381,241.70936,239.78888,237.87244,235.96009,234.05192,232.148,230.24838,228.35315,226.46237,224.57611,222.69444,220.81742,218.94514,217.07765,215.21503,213.35733,211.50464,209.65702,207.81453,205.97724,204.14523,202.31855,200.49727,198.68147,196.8712,195.06654,193.26755,191.47429,189.68684,187.90525,186.12959,184.35993,182.59633,180.83885,179.08757,177.34254,175.60383,173.8715,172.14561,170.42623,168.71343,167.00726,165.30778,163.61507,161.92917,160.25016,158.57809,156.91302,155.25502,153.60415,151.96046,150.32402,148.69489,147.07313,145.45879,143.85193,142.25262,140.66091,139.07686,137.50053,135.93198,134.37126,132.81843,131.27354,129.73666,128.20785,126.68714,125.17461,123.67031,122.17429,120.6866,119.20731,117.73646,116.27412,114.82032,113.37513,111.9386,110.51078,109.09173,107.68149,106.28012,104.88766,103.50418,102.12972,100.76432,99.40856,98.06641,96.73861,95.42504,94.12559,92.84015,91.5686],"Leading":[350,349.45769,348.88097,348.26233,347.59106,346.85091,346.01498,345.03238,343.92376,342.77965,341.59652,340.3701,339.09526,337.76579,336.37401,334.91026,333.36208,331.71297,329.94024,328.09644,326.24439,324.38398,322.51511,320.63765,318.7515,316.85653,314.95262,313.03964,311.11748,309.186,307.24506,305.29454,303.33428,301.36415,299.384,297.39367,295.39302,293.38188,291.3601,289.32749,287.2839,285.22914,283.16304,281.0854,278.99604,276.89476,274.78135,272.65561,270.51732,268.36626,266.2022,264.02492,261.83415,259.62967,257.4112,255.17849,252.93126,250.66922,248.39587,246.1218,243.84767,241.57347,239.29922,237.02492,234.75056,232.47615,230.2017,227.9272,225.65265,223.37807,221.10345,218.82879,216.55411,214.27939,212.00464,209.72987,207.45507,205.18026,202.90542,200.63057,198.35571,196.08084,193.80595,191.53106,189.25617,186.98128,184.70639,182.4315,180.15661,177.88174,175.60688,173.33203,171.05719,168.78238,166.50758,164.23281,161.95806,159.68334,157.40866,155.134,152.85938,150.5848,148.31026,146.03576,143.7613,141.48689,139.21253,136.93823,134.66398,132.38978,130.11565,127.84158,125.56757,123.29363,121.01976,118.74596,116.47223,114.19858,111.92501,109.65152,107.37812,105.1048,102.83157,100.55843,98.28966,96.03541,93.79585,91.57069,89.35968,87.16254,84.97902,82.80888,80.65188,78.50778,76.37636,74.25741,72.15071,70.05605,67.97323,65.90207,63.84236,61.79393,59.7566,57.73018,55.71452,53.70945,51.7148,49.73042,47.75616,45.79186,43.83738,41.89258,39.95731,38.03145,36.11486,34.20742,32.30899,30.41946,28.53869,26.66659,24.80302]}},"D3":{"name":"D3_PSFB_350V","code":"D3","rev":"E49FA8AC","ns":250,"v":350,"q":62.55833333333334,"edges":[{"off":"QB","on":"QA","pair":"QB → QA","leg":"Lagging","sign":-1,"high":true,"I":0.25004953361514953,"first":null,"res":49.98584228844635,"mode":"Insufficient energy","warn":true,"turn":null,"floor":49.98584228844635},{"off":"QD","on":"QC","pair":"QD → QC","leg":"Leading","sign":1,"high":true,"I":0.27654633448892385,"first":225.72289354481282,"res":0,"mode":"ZVS","warn":false,"turn":null,"floor":0},{"off":"QA","on":"QB","pair":"QA → QB","leg":"Lagging","sign":1,"high":false,"I":0.2500495336150915,"first":null,"res":49.985842289651714,"mode":"Insufficient energy","warn":true,"turn":null,"floor":49.985842289651714},{"off":"QC","on":"QD","pair":"QC → QD","leg":"Leading","sign":-1,"high":false,"I":0.2765463344890669,"first":225.7228935446966,"res":0,"mode":"ZVS","warn":false,"turn":null,"floor":0}],"paths":{"Lagging":[350,349.38467,348.72432,348.00734,347.21604,346.32104,345.26616,344.0266,342.73596,341.39571,339.99967,338.54022,337.00786,335.39042,333.67187,331.83046,329.83578,327.76003,325.67501,323.58067,321.47698,319.36389,317.24135,315.10932,312.96775,310.8166,308.65581,306.48533,304.30512,302.11511,299.91526,297.70551,295.48579,293.25606,291.01624,288.76628,286.50611,284.23567,281.95488,279.66367,277.36199,275.04974,272.72685,270.39324,268.04884,265.69355,263.3273,260.94998,258.56151,256.1618,253.75074,251.32824,248.89597,246.4669,244.04375,241.62666,239.21576,236.8112,234.41312,232.02164,229.63691,227.25905,224.88822,222.52454,220.16815,217.81918,215.47778,213.14406,210.81816,208.50023,206.19039,203.88876,201.5955,199.31072,197.03455,194.76713,192.50859,190.25905,188.01864,185.7875,183.56574,181.35351,179.15091,176.95808,174.77515,172.60224,170.43947,168.28696,166.14485,164.01325,161.89228,159.78207,157.68273,155.59439,153.51717,151.45118,149.39654,147.35338,145.32179,143.30192,141.29386,139.29773,137.31365,135.34174,133.38209,131.43484,129.50007,127.57792,125.66848,123.77188,121.8882,120.01757,118.16009,116.31586,114.485,112.6676,110.86377,109.07362,107.29724,105.53474,103.78621,102.05177,100.3315,98.62825,96.9475,95.28917,93.65302,92.03885,90.44644,88.87558,87.32607,85.79772,84.29034,82.80376,81.33778,79.89225,78.46699,77.06185,75.67666,74.31129,72.96557,71.63936,70.33254,69.04495,67.77648,66.52698,65.29635,64.08446,62.89118,61.71641,60.56004,59.42196,58.30206,57.20025,56.11641,55.05047,54.00231,52.97186,51.95902,50.96371,49.98584],"Leading":[350,349.31696,348.57741,347.7645,346.85078,345.78579,344.48208,343.06887,341.59614,340.0557,338.43727,336.72767,334.90955,332.9592,330.8428,328.55707,326.24323,323.91632,321.57614,319.22245,316.85504,314.47366,312.07806,309.66801,307.24324,304.80348,302.34845,299.87789,297.39149,294.88895,292.36996,289.8342,287.28134,284.71103,282.12291,279.51663,276.89179,274.24801,271.58487,268.90195,266.19881,263.47499,260.73003,257.96341,255.17464,252.36318,249.5288,246.68615,243.8434,241.00056,238.15763,235.31462,232.47153,229.62837,226.78513,223.94184,221.09848,218.25507,215.4116,212.56809,209.72454,206.88096,204.03734,201.1937,198.35003,195.50635,192.66265,189.81895,186.97524,184.13154,181.28784,178.44416,175.60049,172.75684,169.91322,167.06962,164.22607,161.38255,158.53908,155.69565,152.85228,150.00897,147.16573,144.32255,141.47944,138.63642,135.79347,132.95061,130.10785,127.26518,124.42261,121.58015,118.7378,115.89557,113.05345,110.21147,107.36961,104.52788,101.6863,98.84681,96.02665,93.22944,90.45464,87.70173,84.9702,82.25956,79.56937,76.89916,74.24851,71.61701,69.00424,66.40982,63.83339,61.27457,58.73303,56.20841,53.70041,51.20869,48.73295,46.2729,43.82825,41.39873,38.98405,36.58397,34.19822,31.82656,29.46874,27.12455,24.79374,22.47611,20.17143,17.96798,15.94985,14.07735,12.32291,10.66669,9.09386,7.593,6.15506,4.77737,3.61345,2.63999,1.78604,1.01612,0.30945,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},"D4":{"name":"D4_PSFB_350V","code":"D4","rev":"328DEC0C","ns":350,"v":350,"q":62.55833333333334,"edges":[{"off":"QB","on":"QA","pair":"QB → QA","leg":"Lagging","sign":-1,"high":true,"I":0.25209808966362507,"first":null,"res":18.906852172081017,"mode":"Insufficient energy","warn":true,"turn":345.055226339636,"floor":18.833760738004628},{"off":"QD","on":"QC","pair":"QD → QC","leg":"Leading","sign":1,"high":true,"I":0.27656381297666355,"first":225.70869085366016,"res":0,"mode":"ZVS","warn":false,"turn":null,"floor":0},{"off":"QA","on":"QB","pair":"QA → QB","leg":"Lagging","sign":1,"high":false,"I":0.2520980896630427,"first":null,"res":18.90685217271988,"mode":"Insufficient energy","warn":true,"turn":345.05522633963665,"floor":18.8337607386311},{"off":"QC","on":"QD","pair":"QC → QD","leg":"Leading","sign":-1,"high":false,"I":0.276563812976843,"first":225.708690853514,"res":0,"mode":"ZVS","warn":false,"turn":null,"floor":0}],"paths":{"Lagging":[350,349.11897,348.13909,347.01701,345.66365,343.95381,342.11412,340.16991,338.10106,335.88,333.46714,330.80187,327.88919,324.94418,321.98054,318.99815,315.99688,312.97658,309.93712,306.87836,303.80014,300.7023,297.58468,294.44711,291.28942,288.11143,284.91293,281.69374,278.45365,275.19244,271.90989,268.60576,265.27981,261.93179,258.56143,255.16845,251.75256,248.31762,244.88958,241.47331,238.06921,234.67766,231.29902,227.9337,224.58204,221.24445,217.92128,214.61292,211.31973,208.04208,204.78034,201.53487,198.30604,195.09421,191.89974,188.72299,185.56431,182.42406,179.30259,176.20025,173.11739,170.05435,167.01148,163.98911,160.98759,158.00725,155.04842,152.11145,149.19665,146.30435,143.43488,140.58857,137.76572,134.96665,132.19168,129.44112,126.71528,124.01446,121.33897,118.6891,116.06515,113.46743,110.8962,108.35178,105.83443,103.34445,100.88211,98.4512,96.0641,93.72131,91.42218,89.16612,86.95255,84.78091,82.65068,80.56135,78.51244,76.50347,74.53402,72.60364,70.71192,68.85849,67.04294,65.26494,63.52411,61.82014,60.15269,58.52146,56.92614,55.36647,53.84214,52.35291,50.89852,49.47872,48.09328,46.74197,45.42456,44.14086,42.89066,41.67377,40.48999,39.33915,38.22109,37.13562,36.08259,35.06186,34.07326,33.11668,32.19195,31.29897,30.43761,29.60774,28.80926,28.04206,27.30603,26.60108,25.92711,25.28404,24.67178,24.09025,23.53938,23.0191,22.52934,22.07004,21.64114,21.24259,20.87433,20.53633,20.22854,19.95097,19.7053,19.49161,19.30902,19.15679,19.03433,18.94119,18.87702,18.84157,18.83473,18.85646,18.90685],"Leading":[350,349.02864,347.9339,346.65191,345.03166,343.06823,340.9878,338.76676,336.37212,333.75552,330.84085,327.63084,324.38029,321.10379,317.80074,314.47049,311.11239,307.72573,304.30981,300.86385,297.38708,293.87868,290.33778,286.76348,283.15483,279.51086,275.83052,272.11271,268.35629,264.56006,260.72274,256.84298,252.91936,248.95201,244.97199,240.99179,237.01142,233.03089,229.05021,225.06939,221.08846,217.10741,213.12628,209.14506,205.16377,201.18242,197.20104,193.21962,189.23819,185.25675,181.27532,177.29392,173.31255,169.33123,165.34997,161.36878,157.38768,153.40669,149.4258,145.44505,141.46443,137.48396,133.50366,129.52354,125.54361,121.56389,117.58438,113.60511,109.62608,105.6473,101.6688,97.69832,93.76939,89.8846,86.0425,82.24174,78.48104,74.75918,71.07499,67.42739,63.81531,60.23777,56.69381,53.18253,49.70305,46.25456,42.83624,39.44735,36.08716,32.75498,29.45012,26.17195,22.91985,19.69523,16.72118,14.06222,11.63548,9.38911,7.28807,5.3074,3.60419,2.27886,1.15779,0.16836,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}};
 const $=id=>document.getElementById(id);
 const el=(tag,t)=>{const node=document.createElement(tag);if(t!=null)node.textContent=t;return node};
 const fmt=(n,d=3)=>Number.isFinite(n)?n.toFixed(d):"—";
-const keys=["Time","P1","P2","G_QA","G_QB","G_QC","G_QD","I(L_IP)"];
+const keys=["Time","P1","P2","G_QA","G_QB","G_QC","G_QD","I(L_IP)","I(L_IA)","I(L_IB)"];
+const sweep=new Map();
 let ref,source="",raw=null,rows=null,stamp=0;
 function table(id,names,list){
  const t=el("table"),tr=el("tr");names.forEach(x=>tr.append(el("th",x)));t.createTHead().append(tr);
@@ -84,11 +113,18 @@ function reset(){stamp++;hide();raw=null;source="";$("source").textContent="";$(
 function clearAll(){reset();$("file").value="";$("data").value=""}
 function preset(){
  clearAll();ref=references[$("which").value];
- $("identity").textContent=ref.name+" · "+ref.rev+" · Preview 13.9 predictions with illustrative Coss. The sheet uses "+fmt(ref.q,5)+" nC of rail-to-rail charge per leg.";
+ $("subtitle").textContent="Phase-shifted full bridge · 5 V / 10 A · 100 kHz per device · "+ref.ns+" ns on both legs";
+ $("identity").textContent=ref.name+" · "+ref.rev+" · "+fmt(ref.q,5)+" nC per leg with illustrative Coss";
+ $("timing").textContent="Both dead times "+ref.ns+" ns";
+ $("gapTxt").textContent=ref.ns+" ns";
+ $("sheetName").textContent=ref.name+"_ZVS.sxsch";
+ $("projName").textContent=ref.name+".cstudio";
  table("ref",["Off → on","Leg","Directed I (A)","Free arrival (ns)","Gate VDS (V)","Studio prediction"],ref.edges.map(r=>[r.pair,r.leg,fmt(r.I,5),fmt(r.first),fmt(r.res),r.mode+(r.warn?" *":"")]));
- const warn=ref.edges.some(r=>r.warn);
+ const warn=ref.edges.some(r=>r.warn),lagging=ref.edges.find(r=>r.leg==="Lagging"),leading=ref.edges.find(r=>r.leg==="Leading");
  $("condition").className=warn?"warn":"note";
- $("condition").textContent=warn?"* D starts each lagging transition with one conducting rectifier. Studio assumes two for its lagging calculation. Inspect I(L_IA) and I(L_IB) during the gap. The 225.7 ns leading arrival assumes continued free commutation beyond the gate.":"Expect both legs to reach their rails before turn-on. Check the signed residual even if both midpoints look square at full scale.";
+ const tip=leading.first>ref.ns?"Leading arrival is beyond this gate. Compare residual voltage.":"Leading arrival is predicted "+fmt(ref.ns-leading.first,2)+" ns before turn-on.";
+ const turn=lagging.turn==null?"":" Lagging VDS is predicted to reach a minimum of "+fmt(lagging.floor)+" V at "+fmt(lagging.turn,2)+" ns, then rise.";
+ $("condition").textContent=warn?tip+turn+" * Studio assumes both secondary rectifiers conduct during lagging commutation. The starting solution shows one. Check L_IA and L_IB.":"Expect both legs to reach their rails before turn-on. Check signed VDS as well as the zero-clipped residual.";
 }
 function split(s,delim){return s.trim().split(delim).map(x=>x.trim().replace(/^"(.*)"$/,"$1"))}
 function num(x){return /^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(x)&&Number.isFinite(+x)}
@@ -108,10 +144,10 @@ function read(){
   const clean=names.map(x=>x.toUpperCase().replace(/[^A-Z0-9]+/g,""));
   for(const [i,k] of keys.entries()){
     const label=el("label",k),s=el("select");s.id="m"+i;
-    s.add(new Option(i===7?"Skip current":"Choose column",""));
+    s.add(new Option(i>=7?"Skip current":"Choose column",""));
     names.forEach((x,j)=>s.add(new Option((j+1)+" · "+x,j)));
-    const find=clean.findIndex(x=>i===0?/^(TIME|T$|SECONDS)/.test(x):i===7?/^(I)?LIP(P|POS|1|A|PA|POSA)?$/.test(x):new RegExp("^(V)?"+k.replace("_","")+"(V)?$").test(x));
-    s.value=find>=0?String(find):!first&&i<n?String(i):i===0?"0":"";
+    const find=clean.findIndex(x=>i===0?/^(TIME|T$|SECONDS)/.test(x):i>=7?new RegExp("^I{0,2}LI"+["P","A","B"][i-7]+"(?:P|POS|1|A|PA|POSA)?$").test(x):new RegExp("^(V)?"+k.replace("_","")+"(V)?$").test(x));
+    s.value=find>=0?String(find):!first&&i<n&&(i<7||n===8||n===10)?String(i):i===0?"0":"";
     s.onchange=hide;label.append(s);$("map").append(label);
   }
   const time=first?names[+$("m0").value].replace(/[μµ]/g,"u").toLowerCase():"";
@@ -136,16 +172,16 @@ function parse(){
   }
   if(i&&a[0][i]<a[0][i-1])throw Error("Time must be nondecreasing. Export all channels on the same time base.");
  }
- const [t,p1,p2,ga,gb,gc,gd,ip]=a,duration=t.at(-1)-t[0];
+ const [t,p1,p2,ga,gb,gc,gd,ip,ia,ib]=a,duration=t.at(-1)-t[0];
  if(duration<9900||duration>100000)throw Error("Use at least one full 10 µs cycle and at most 100 µs. Check the time unit.");
  for(const [k,x] of a.entries()){
-  if(!k||k===7)continue;
+  if(!k||k>=7)continue;
   let low=Infinity,high=-Infinity;
   for(const v of x){if(v<low)low=v;if(v>high)high=v}
   const vmax=k<3?ref.v:5;
   if(high<.85*vmax||high>1.3*vmax||low>.12*vmax||low<-.3*vmax)throw Error(keys[k]+" range does not match this case. Check the case, column and units.");
  }
- return {t,p1,p2,g:{QA:ga,QB:gb,QC:gc,QD:gd},ip}
+ return {t,p1,p2,g:{QA:ga,QB:gb,QC:gc,QD:gd},ip,ia,ib}
 }
 function measure(a,r){
  const {t,g,ip}=a,old=g[r.off],next=g[r.on],mid=r.leg==="Lagging"?a.p1:a.p2;
@@ -157,20 +193,28 @@ function measure(a,r){
    if(old[i-1]>=2.5&&old[i]<2.5)off=i;
    if(next[i-1]<2.5&&next[i]>=2.5&&off>0){
      const t0=cross(old,off),t1=cross(next,i),gap=t1-t0;
-     if(gap<10||gap>55||i-off<5)throw Error("Check gate pairing, units and time resolution on "+r.pair+". Expected a 30 ns gap.");
+     if(Math.abs(gap-ref.ns)>2 || i-off<5){
+       const match=Object.values(references).find(c=>c.v===ref.v&&Math.abs(c.ns-gap)<=2);
+       throw Error(r.pair+" has a "+fmt(gap,2)+" ns gap. "+ref.code+" expects "+ref.ns+" ns. "+(match&&match!==ref?"Choose "+match.code+" above, then import its trace again.":"Check pairing, time units and resolution."));
+     }
      if(vds(off-1)<ref.v*.8)throw Error("Wrong midpoint or gate polarity on "+r.pair+".");
-     let first=null,worst=Math.max(t[i]-t[i-1],t[off]-t[off-1]);
+     let first=null,minV=Infinity,minAt=null,departed=false,worst=Math.max(t[i]-t[i-1],t[off]-t[off-1]);
      // Keep the left limit. Never use a conducting sample to infer a rail hit.
      for(let j=off;j<i;j++){
        worst=Math.max(worst,t[j]-t[j-1]);
-       if(first===null&&vds(j)<=0){
+       const v=vds(j);
+       if(v<minV){minV=v;minAt=t[j]-t0}
+       if(first!==null&&v>0)departed=true;
+       if(first===null&&v<=0){
          const left=vds(j-1),right=vds(j);
          first=Math.max(0,t[j-1]+(t[j]-t[j-1])*left/(left-right)-t0);
        }
      }
      const rawV=vds(i-1),res=Math.max(0,rawV),dir=ip?ip[off-1]*r.sign:null;
-     const observed=first===null?"Residual at gate":rawV>0?"Rebound":"Rail held";
-     pairs.push({r,t0,t1,gap,first,worst,rawV,res,dir,observed,lag:t1-t[i-1],off,i});
+     const observed=first===null?"Residual at gate":rawV>0?"Rebound":departed?"Rail re-entered":"Rail held";
+     const sec=x=>x?[x[off-1],x[i-1]]:[null,null];
+     const [ia0,ia1]=sec(a.ia),[ib0,ib1]=sec(a.ib);
+     pairs.push({r,t0,t1,gap,first,worst,rawV,res,dir,observed,minV,minAt,ia0,ib0,ia1,ib1,lag:t1-t[i-1],off,i});
      off=-1;
    }
  }
@@ -179,24 +223,58 @@ function measure(a,r){
  if(prev&&Math.abs(v.t0-prev.t0-10000)>100)throw Error("Gate repetition differs from 10 µs. Verify data and time units.");
  return {...v,count:pairs.length,drift:prev?Math.abs(v.rawV-prev.rawV):null}
 }
-function graph(a,m){
- const {r,off,i,t0,t1}=m;
- const p=el("article"),c=el("canvas");c.width=870;c.height=330;
- c.setAttribute("aria-label","Incoming drain voltage during "+r.pair);p.append(el("h3",r.pair+" · "+m.observed),c);
- const x=c.getContext("2d"),X=v=>85+745*(v-t0)/(t1-t0),Y=v=>238-190*v/ref.v;
- x.font="21px system-ui";x.fillStyle="#456073";x.lineWidth=2;
- x.strokeStyle="#c1d2db";x.textAlign="right";
- for(const v of [ref.v,ref.v/2,0]){x.fillText(v+" V",72,Y(v)+7);x.beginPath();x.moveTo(85,Y(v));x.lineTo(830,Y(v));x.stroke()}
- x.textAlign="left";x.fillText("0 ns",85,311);x.textAlign="right";x.fillText(fmt(m.gap,2)+" ns",830,311);
- const v=r.leg==="Lagging"?a.p1:a.p2;
- x.beginPath();x.strokeStyle="#006858";x.lineWidth=4;
- for(let j=off;j<i;j++){x.lineTo(X(a.t[j]),Y(r.high?ref.v-v[j]:v[j]))}
- x.stroke();x.fillStyle="#aa4b03";x.strokeStyle="#aa4b03";x.lineWidth=2;
- if(r.first!=null&&r.first<=m.gap){
-   const j=X(t0+r.first);x.setLineDash([7,6]);x.beginPath();x.moveTo(j,26);x.lineTo(j,264);x.stroke();
+function graph(a,m,secondary=false){
+ const {r,off,i,t0,gap}=m;
+ const p=el("article"),c=el("canvas");c.width=960;c.height=370;
+ c.setAttribute("aria-label",(secondary?"Secondary currents for ":"Incoming drain voltage for ")+r.pair);
+ const title=el("div");title.className="metrics";
+ title.append(el("h3",r.pair+" · "+r.leg),el("strong",secondary?"A":m.observed));p.append(title,c);
+ const x=c.getContext("2d");
+ const range=Math.max(gap,ref.ns);
+ let lo=secondary?0:Math.min(-.03*ref.v,m.minV),hi=secondary?0:ref.v;
+ const mid=r.leg==="Lagging"?a.p1:a.p2;
+ const voltage=j=>r.high?ref.v-mid[j]:mid[j];
+ for(let j=off;j<i;j++){
+  if(secondary){
+   for(const s of [a.ia,a.ib])if(s){lo=Math.min(lo,s[j]);hi=Math.max(hi,s[j])}
+  }else hi=Math.max(hi,voltage(j));
  }
- x.beginPath();x.arc(830,Y(r.res),7,0,2*Math.PI);x.fill();
- p.append(el("small","Green shows incoming VDS before gate rise. Orange marks Studio’s gate prediction and any predicted arrival inside the gap."));
+ if(secondary){
+  const tick=hi-lo<2?.25:hi-lo<10?1:2;
+  hi=Math.max(tick,Math.ceil(hi/tick)*tick);lo=Math.floor(lo/tick)*tick;
+ }
+ const X=ns=>124+790*ns/range,Y=v=>290-248*(v-lo)/(hi-lo);
+ x.font="23px system-ui";x.fillStyle="#456073";x.lineWidth=2;
+ x.strokeStyle="#c1d2db";x.textAlign="right";
+ const unit=secondary?" A":" V";
+ const ticks=secondary?[lo,(lo+hi)/2,hi]:[0,ref.v/2,ref.v];
+ for(const v of ticks){x.fillText(+v.toFixed(3)+unit,110,Y(v)+8);x.beginPath();x.moveTo(124,Y(v));x.lineTo(914,Y(v));x.stroke()}
+ x.textAlign="left";x.fillText("0 ns",124,340);x.textAlign="right";x.fillText(fmt(gap,2)+" ns",914,340);
+ x.textAlign="center";x.fillText(fmt(range/2,1)+" ns",519,340);
+ const trace=(get,color)=>{
+   x.beginPath();x.strokeStyle=color;x.lineWidth=4;x.setLineDash([]);
+   for(let j=off;j<i;j++){const time=X(a.t[j]-t0),v=Y(get(j));if(j===off)x.moveTo(time,v);else x.lineTo(time,v)}
+   x.stroke()
+ };
+ if(secondary){
+  if(a.ia)trace(j=>a.ia[j],"#275d9e");if(a.ib)trace(j=>a.ib[j],"#96497d");
+  const label=(id,start,end)=>id+"   "+fmt(start,4)+" → "+fmt(end,4)+" A";
+  p.append(el("small",[a.ia&&label("L_IA",m.ia0,m.ia1),a.ib&&label("L_IB",m.ib0,m.ib1)].filter(Boolean).join("    ·    ")));
+  return p;
+ }
+ trace(voltage,"#006858");
+ const path=ref.paths[r.leg];
+ x.strokeStyle="#ad5006";x.lineWidth=3;x.setLineDash([11,8]);x.beginPath();
+ path.forEach((v,j)=>{const ns=ref.ns*j/(path.length-1);if(j)x.lineTo(X(ns),Y(v));else x.moveTo(X(ns),Y(v))});x.stroke();
+ if(r.first!=null&&r.first<=ref.ns){
+   x.lineWidth=2;x.beginPath();x.moveTo(X(r.first),27);x.lineTo(X(r.first),298);x.stroke();
+ }
+ x.setLineDash([]);x.fillStyle="#ad5006";x.beginPath();x.arc(X(ref.ns),Y(r.res),6,0,2*Math.PI);x.fill();
+ if(m.first===null&&m.minAt<gap-m.worst*2){
+   x.strokeStyle="#006858";x.beginPath();x.arc(X(m.minAt),Y(m.minV),8,0,2*Math.PI);x.stroke();
+ }
+ const msg=m.first===null?"No rail crossing":("First crossing "+fmt(m.first)+" ns");
+ p.append(el("small",msg+" · Minimum "+fmt(m.minV)+" V at "+fmt(m.minAt)+" ns · Gate "+fmt(m.rawV)+" V"));
  return p
 }
 function compare(){
@@ -206,26 +284,51 @@ function compare(){
   const warnings=new Set();
   for(const m of rows){
     if(m.worst>.15)warnings.add("Edge spacing exceeds 150 ps. Use the supplied 400,001-point capture.");
-    if(Math.abs(m.gap-30)>.35)warnings.add("A dead time differs from the nominal 30 ns. Check gate timing before comparing.");
+    if(Math.abs(m.gap-ref.ns)>.35)warnings.add("A dead time differs from the nominal "+ref.ns+" ns. Check gate timing before comparing.");
+    if(m.observed==="Rail re-entered")warnings.add("A midpoint left the rail and returned. Inspect the trace for ringing or a second crossing.");
+    if(m.observed==="Rebound")warnings.add("VDS crossed zero but was positive again by turn-on.");
+    if(m.r.warn&&(!a.ia||!a.ib))warnings.add("Map both L_IA and L_IB to inspect secondary conduction during the lagging gaps.");
     if(m.dir!=null&&m.dir<=0)warnings.add("Directed current is nonpositive. Check L_IP direction and column.");
     if(m.drift==null)warnings.add("Some edges occur only once. Check cycle repeatability separately.");
     if(m.drift>Math.max(.05,ref.v*.002))warnings.add("Gate residuals differ between cycles. Inspect POP and the last two periods.");
     if(m.first!=null&&m.gap-m.first<2*m.worst)warnings.add("A rail crossing is within two samples of turn-on. Inspect at finer resolution.");
   }
-  $("status").textContent="Last complete gap for each pair · Maximum spacing "+fmt(Math.max(...rows.map(m=>m.worst))*1000,2)+" ps · Last off-state sample within "+fmt(Math.max(...rows.map(m=>m.lag))*1000,2)+" ps of turn-on.";
+  $("status").textContent=ref.code+" · "+ref.ns+" ns · Last complete gap per pair · Maximum spacing "+fmt(Math.max(...rows.map(m=>m.worst))*1000,2)+" ps · Last off-state sample within "+fmt(Math.max(...rows.map(m=>m.lag))*1000,2)+" ps of turn-on.";
   $("flags").className=warnings.size?"warn":"";$("flags").textContent=[...warnings].join(" ");
   table("diff",["Off → on","Gap ns","Arrival ns","Δ ns","Raw VDS (V)","Residual V","Δ V","Directed A","Δ A","SIMPLIS trace"],rows.map(m=>[m.r.pair,fmt(m.gap),fmt(m.first),fmt(m.first==null||m.r.first==null?null:m.first-m.r.first),fmt(m.rawV),fmt(m.res),fmt(m.res-m.r.res),fmt(m.dir,5),fmt(m.dir==null?null:m.dir-m.r.I,5),m.observed]));
-  $("charts").replaceChildren(...rows.map(m=>graph(a,m)));$("result").hidden=false;
+  $("charts").replaceChildren(...rows.map(m=>graph(a,m)));
+  $("rect").hidden=!a.ia&&!a.ib;
+  $("rectcharts").replaceChildren(...(a.ia||a.ib?rows.filter(m=>m.r.leg==="Lagging").map(m=>graph(a,m,true)):[]));
+  if(ref.v===350){sweep.set(ref.code,record());summary()}
+  $("result").hidden=false;
   $("result").scrollIntoView({block:"start"});
  }catch(e){rows=null;$("error").textContent=e.message}
 }
-function download(){
- if(!rows)return;
- const data=[["project","revision","bus_V","load_A","outgoing","incoming","turnoff_ns","turnon_ns","gap_ns","measured_arrival_ns","studio_free_arrival_ns","raw_vds_V","residual_V","studio_residual_V","delta_V","directed_A","studio_directed_A","sample_lead_ns","max_spacing_ns","measured_state","studio_state","rectifier_assumption_warning","observed_pairs","previous_cycle_delta_abs_V","sampling_notes"]];
- for(const m of rows)data.push([ref.name,ref.rev,ref.v,10,m.r.off,m.r.on,m.t0,m.t1,m.gap,m.first,m.r.first,m.rawV,m.res,m.r.res,m.res-m.r.res,m.dir,m.r.I,m.lag,m.worst,m.observed,m.r.mode,m.r.warn,m.count,m.drift,$("flags").textContent]);
- const url=URL.createObjectURL(new Blob([data.map(line=>line.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\r\n")],{type:"text/csv"}));
- const a=el("a");a.href=url;a.download=ref.name+"_ZVS_differences.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+const headers=["project","revision","bus_V","load_A","outgoing","incoming","turnoff_ns","turnon_ns","gap_ns","measured_arrival_ns","studio_free_arrival_ns","raw_vds_V","residual_V","studio_residual_V","delta_V","directed_A","studio_directed_A","sample_lead_ns","max_spacing_ns","measured_state","studio_state","rectifier_assumption_warning","observed_pairs","previous_cycle_delta_abs_V","sampling_notes","case","target_ns","leg","measured_min_VDS_V","measured_time_to_min_ns","studio_min_clipped_VDS_V","studio_turnaround_in_gap_ns","delta_arrival_ns","delta_directed_A","L_IA_at_off_A","L_IB_at_off_A","L_IA_before_gate_A","L_IB_before_gate_A","I_LIP_orientation","I_LIP_column","L_IA_column","L_IB_column"];
+function record(){
+ const notes=$("flags").textContent,ip=$("m7").value;
+ const data=rows.map(m=>[ref.name,ref.rev,ref.v,10,m.r.off,m.r.on,m.t0,m.t1,m.gap,m.first,m.r.first,m.rawV,m.res,m.r.res,m.res-m.r.res,m.dir,m.r.I,m.lag,m.worst,m.observed,m.r.mode,m.r.warn,m.count,m.drift,notes,ref.code,ref.ns,m.r.leg,m.minV,m.minAt,m.r.floor,m.r.turn,m.first==null||m.r.first==null?null:m.first-m.r.first,m.dir==null?null:m.dir-m.r.I,m.ia0,m.ib0,m.ia1,m.ib1,ip===""?null:$("sign").value==="1"?"P1 to P2":"P2 to P1",...[7,8,9].map(i=>$("m"+i).value===""?null:1+Number($("m"+i).value))]);
+ const span=(leg,key)=>{
+   const values=rows.filter(m=>m.r.leg===leg).map(m=>m[key]);
+   const a=fmt(values[0]),b=fmt(values[1]);return a===b?a:values.every(Number.isFinite)?fmt(Math.min(...values))+" – "+fmt(Math.max(...values)):a+" / "+b;
+ };
+ const item=[ref.code,ref.ns,span("Lagging","res"),span("Leading","res"),span("Lagging","first"),span("Leading","first"),rows.filter(m=>m.observed==="Rail held").length+" / 4",notes?"Review":"—"];
+ return {data,item}
 }
+function writeCSV(name,data){
+ const url=URL.createObjectURL(new Blob([[headers,...data].map(line=>line.map(x=>'"'+String(x??"").replaceAll('"','""')+'"').join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+ const a=el("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function download(){
+ if(rows)writeCSV(ref.name+"_ZVS_differences.csv",record().data)
+}
+const ordered=()=>["D1","D2","D3","D4"].map(n=>sweep.get(n)).filter(Boolean);
+function summary(){
+ $("session").hidden=!sweep.size;
+ table("summary",["Case","Gap ns","Lag residual V","Lead residual V","Lag arrival ns","Lead arrival ns","Rail held","Notes"],ordered().map(row=>row.item));
+}
+$("saveSweep").onclick=()=>{if(sweep.size)writeCSV("D_PSFB_350V_ZVS_sweep.csv",ordered().flatMap(row=>row.data))};
+$("forget").onclick=()=>{sweep.clear();summary()};
 $("clear").onclick=clearAll;$("which").onchange=preset;
 $("file").onchange=async()=>{
  const f=$("file").files[0];reset();$("data").value="";const now=stamp;
