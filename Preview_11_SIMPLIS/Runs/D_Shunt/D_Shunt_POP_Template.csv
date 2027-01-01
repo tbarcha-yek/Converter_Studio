@@ -1,0 +1,27 @@
+parameter,unit,observed,studio,delta,status
+revision,id,r80430662,,,
+circuit,id,reference,,,
+injection,id,A_VCA_VC_raw,,,
+settings,id,half_discrete_native_equiv,,,
+reference,id,,nominal,,
+tolerance,%,,2,,
+pop,state,,Converged,,unknown
+load,state,,Resistor,,unknown
+mode,state,,CCM,,unknown
+vin,V,,6,,unknown
+vout,V,,0.80080159,,unknown
+iout,A,,59.999999,,unknown
+fs,kHz,,500,,unknown
+duty,%,,14.111693,,unknown
+vc,V,,0.27467156,,unknown
+i1,A,,15,,unknown
+pp1,A pp,,4.8478504,,unknown
+i2,A,,15,,unknown
+pp2,A pp,,4.8478504,,unknown
+i3,A,,15,,unknown
+pp3,A pp,,4.8478504,,unknown
+i4,A,,15,,unknown
+pp4,A pp,,4.8478504,,unknown
+ri,mV/A,,16,,unknown
+se,mV/us,,58.365074,,unknown
+td,ns,,49,,unknown

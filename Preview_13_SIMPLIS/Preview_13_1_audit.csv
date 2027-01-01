@@ -1,0 +1,22 @@
+Preview 13.1 audit,Scope,Result,Evidence or limitation
+Release,Converter_Studio_Preview_11.html,PASS,SHA-256 8147562bd36420603693e80ad14bd307f3749aaba1910cd7fb61684b77042e0c
+Regression suite,31 replay scripts and follow-up checks,PASS,Node.js 24.24.0 and offline Chromium 143. Release expectations and browser readiness waits updated. Existing numerical limits retained.
+Reference designs,12 archived projects and 95 benchmark rows,PASS,"Exact saved records, waveform hashes and 42 generated documents reproduced."
+Randomized trials,20000 single-phase and 360 multiphase,PASS,Zero test failures. The trials include designs classified as unstable.
+Reference checks,"Nine archived predictions, nine harmonic checks, six impedance sweeps",PASS,Maximum absolute ripple difference 0.031808%. Maximum relative impedance error 1.002e-13 or less.
+Navigation and reporting,"20 example designs, six generated reports, 36 desktop and narrow views",PASS,"Project reload, report content and viewport checks passed. Eight report-specific assertions also passed."
+Current control and switch timing,675 controller and corner checks plus timing tests,PASS,"Includes missing bounds, overlap, delay and stress checks."
+Stress and thermal,"20 loss reconciliations, 15 thermal cases, 10 guard checks",PASS,Largest absolute reported balance difference 0.189 mW. Missing bias path correctly withheld results.
+Trace identity,"Loop and transient import, partial bands and saved reports",PASS,Confirmed rejection of mismatched metadata. Studio predictions remain identified separately from external measurements.
+Bridge sensitivity,128 runs with four bias resistance choices,PASS,32 production 20 Mohm points converged. Maximum production Floquet magnitude 0.95281747. Alternative resistance values are sensitivity tests only.
+Current transformer accounting,24 circuit states in eight bridge configurations,PASS,Maximum normalized Kirchhoff current residual below 2.3e-16. This test covers the base engine only.
+Full bridge and phase-shifted bridge,"A through D, 22 V and 350 V",PASS,"Probe, schematic directives, circuit listing excluding comments and initial value estimates, switching intervals, gain margins and 1 ms load steps passed. AC and transient targets include transcribed SIMPLIS readings."
+Terminal power balance,Two source models per project,PASS,"Peak absolute residual 12.741 uW across eight calculations. The terminal model includes finite off-state paths, bias ties, winding shunt and feedback load."
+Extra operating points,High line at 2.5 A in A-D and buffered reference in C-D,PASS,Independent engine review found no residual above 20 uW. Buffered reference removes the feedback load.
+Power dialog,"C and D readings, A and B prediction-only CSV downloads",PASS,"Units, invalid input, overflow, operator confirmation, revisions and 340, 390 and 1440 px layouts passed."
+A_FB_22V,9A714E2E nominal input power,PENDING,Predicted 57.325275 W. Awaiting independent input and output probe readings.
+B_PSFB_22V,0FA77F06 nominal input power,PENDING,Predicted 57.806692 W. Awaiting independent input and output probe readings.
+C_FB_350V,CABD98EC nominal input power,PASS,Predicted 56.651481 W. SIMPLIS 56.6513 W. SIMPLIS minus prediction -0.181 mW. Acceptance limit 2 mW.
+D_PSFB_350V,9D49E952 nominal input power,PASS,Predicted 56.874585 W. SIMPLIS 56.8739 W. SIMPLIS minus prediction -0.685 mW. Acceptance limit 2 mW.
+PSFB numerical shunt,R_NUM1 in B and D,APPROXIMATION,First-order mean square primary voltage divided by 1 Gohm. Switching instants omit shunt feedback. Tested by varying shunt conductance.
+Validation scope,"Primary current sensing, center-tapped diode output and resistive load",SCOPE,External values were transcribed from supplied SIMPLIS plots and Efficiency Calculator reports. No new SIMPLIS solve or hardware efficiency measurement was performed.

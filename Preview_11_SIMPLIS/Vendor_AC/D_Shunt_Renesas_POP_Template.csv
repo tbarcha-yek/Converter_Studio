@@ -1,0 +1,27 @@
+parameter,unit,observed,studio,delta,status
+revision,id,r80430662,,,
+circuit,id,chips,,,
+injection,id,B_OUT_FBT_raw,,,
+settings,id,half_discrete_pins_pair,,,
+reference,id,,nominal,,
+tolerance,%,,2,,
+pop,state,,Converged,,unknown
+load,state,,Resistor,,unknown
+mode,state,,CCM,,unknown
+vin,V,,6,,unknown
+vout,V,,0.80080159,,unknown
+iout,A,,59.999999,,unknown
+fs,kHz,,500,,unknown
+duty,%,,14.111693,,unknown
+vc,V,,1.4746716,,unknown
+i1,A,,15,,unknown
+pp1,A pp,,4.8478504,,unknown
+i2,A,,15,,unknown
+pp2,A pp,,4.8478504,,unknown
+i3,A,,15,,unknown
+pp3,A pp,,4.8478504,,unknown
+i4,A,,15,,unknown
+pp4,A pp,,4.8478504,,unknown
+ri,mV/A,,16,,unknown
+se,mV/us,,58.365074,,unknown
+td,ns,,49,,unknown

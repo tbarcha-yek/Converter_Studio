@@ -5,3 +5,10 @@
 *.csv -text
 *.ico binary
 *.png binary
+/Converter_Studio_Preview_11.html -text
+/Preview_11_SIMPLIS.zip binary
+/Preview_11_SIMPLIS/** -text
+/Preview_13_SIMPLIS/**/*.sxsch -text
+/Preview_13_SIMPLIS/**/*.net -text
+/Preview_13_SIMPLIS/**/*.cstudio -text
+/Preview_13_SIMPLIS/Validation_steps.txt -text

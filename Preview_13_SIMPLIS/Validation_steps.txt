@@ -1,0 +1,241 @@
+Converter Studio Preview 13.2  |  Full-bridge validation
+
+Start with A, then B. If the nominal pair agrees, use C and D to check the
+high-voltage bridge losses. All four use the Studio switching model, a
+center-tapped secondary, diode rectification and a 5 V, 10 A operating point.
+The 350 V designs are synthetic simulation tests. They carry no assertion
+about device ratings or suitability for hardware.
+
+Case           Revision   Primary : half-secondary : half-secondary
+A_FB_22V       9A714E2E       8 : 3 : 3     Conventional PWM
+B_PSFB_22V     0FA77F06       8 : 3 : 3     Phase shift, 30 ns dead time
+C_FB_350V      CABD98EC      40 : 1 : 1     Conventional PWM
+D_PSFB_350V    9D49E952      40 : 1 : 1     Phase shift, 30 ns dead time
+
+Studio_predictions.csv contains analytical and switching predictions from
+these exact projects and the reported SIMPLIS terminal powers for A-D.
+The original projects, schematics and POP templates retain their revision
+IDs. Component_predictions.csv contains model results for the 102 individual
+elements. Independent component readings are still pending.
+
+1. Load a matched pair
+
+Extract the branch ZIP to a short, writable path. Open the root file
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.2.
+Choose Project > Open project and select the case's .cstudio file. Open
+SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
+(Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
+decade, current amplifier and discrete capacitors. Compare divider loop
+shows the revision above. Use the supplied project to keep the exact
+component values. Leave design values and compensation unchanged.
+
+2. Run the .sxsch file with the same stem in SIMPLIS
+
+Press F9 once. The .net file is an alternate circuit listing for inspection.
+Use the drawing for its three Bode probes. The Loop gain probe measures
+crossover, gain margin and phase margin. The other probes measure the
+power stage and the compensator.
+
+Require successful POP, then AC and the 1 ms transient. POP triggers on the
+rising output of !D_POP from SEL_0. MAX_PERIOD is 30 us. If POP fails, a
+fallback transient may still run. Save the messages and stop comparing
+that case until POP converges. Do not loosen convergence or retune a case
+to make a trace match.
+
+3. Compare the operating point before the first release
+
+Select the transient data group from this run. Probe OUT, VC and the current
+through the common output choke L_IL, positive toward OUT. Use R_RLOAD for
+load current. Probe the gate nets G_QA, G_QB and G_QD as needed. These are
+available from the saved simulation data even if no time graph opened.
+Average over 10 to 40 us, three complete bridge cycles. Use time-weighted
+means. Measure choke ripple as maximum minus minimum. Confirm continuous
+conduction from the waveform.
+
+In Studio open Compare divider loop > Check operating point. Enter observed
+values manually, or fill the observed column of the matching _POP.csv and
+select Import POP. Preserve the metadata and header. Leave inaccessible
+fields blank. Save POP check. The default 2% is a screening tolerance.
+
+If using Import steady-state time samples instead, include both endpoints
+at the same phase and enter 3 full periods for 10 to 40 us. Sample headers
+are time_s,vin_V,vout_V,iout_A,vc_V,il1_A. Import replaces prior observations,
+so enter the remaining fields afterward.
+
+Timing is important. CK runs at 200 kHz. Each QA-QD or QB-QC pulse starts in
+one 5 us clock interval. The same transistor repeats at 100 kHz, every 10 us.
+Enter 200 kHz under Pulse clock. Use 100 x interval / 5 us for transfer duty.
+
+  A and C   Measure G_QA rising to G_QA falling during the QA-QD pulse.
+  B and D   Measure G_QB falling to the following G_QD falling. This is
+            the leading-to-lagging leg interval. If using simultaneous
+            G_QA and G_QD high time, add 30 ns before dividing by 5 us.
+            Overlap alone reads 0.60 percentage point low relative to
+            Studio's duty field. This refines the in-app overlap hint.
+
+4. Overlay the loop
+
+In the Loop gain graph select only Loop gain (dB) and Phase (degrees)
+from the current run. Choose Edit > Copy ASCII Data. Keep the header.
+In Compare divider loop expand Paste SIMPLIS data, paste and choose
+Compare pasted data. For a manual table use Hz,gain_dB,phase_deg.
+
+Use Imported phase = Raw return (0 degrees critical). The actual injection
+is V_INJ +FBT -OUT. The probe reports OUT/FBT. Studio converts this to
+signed -OUT/FBT internally. Leave the copied phase unchanged. Choose
+Plot phase = Return for the same display as SIMPLIS.
+
+Check the Divider crossover, phase margin and Bode gain margin against the
+imported values. Tv and Sampled GM are separate metrics. The sweep runs
+from 40 Hz to 100 kHz. A point exactly at 100 kHz can be excluded because
+the comparison band ends just below half the clock. All four predicted
+phase crossings are inside the band. If a margin is missing, verify the
+full sweep and phase sign. Save differences with the case name and AC.
+
+5. Overlay the load transient
+
+From the same transient group select only OUT and VC in absolute volts,
+or OUT alone. Copy the full 0 to 1 ms time record with Edit > Copy ASCII
+Data. Use Compare transient on the SIMPLIS card, Paste SIMPLIS data,
+then Compare pasted data. Keep the header. If needed choose the voltage
+column order and time units explicitly. A manual table can use
+time_s,OUT_V,VC_V. Use Auto or Schematic time with the complete capture.
+
+The 0.5 ohm resistor remains connected. I_STEP releases 5 A at 50 us and
+restores it at 500 us. Both ramps last 1 ns. The nominal sequence is
+10 A to 5 A to 10 A. Actual resistor current follows OUT. Studio aligns the
+release to zero and the return to +450 us. Check both edges on Full run,
+then zoom in. Compare pre-step level, absolute peak, rise from the baseline,
+time to peak, return minimum and RMS difference. The target CSV measures
+each peak delay from its own edge. Save differences with the case name
+and TRAN. Check the step timestamp before diagnosing switching ripple.
+
+6. Compare mean power at the same line and load
+
+Work on a copy of the schematic. Disable I_STEP or set it to DC 0 A.
+Leave the 0.5 ohm R_RLOAD connected. Keep the original for step testing.
+
+  1. In SIMPLIS open Tools > Efficiency Calculator. Add power probes to
+     the input source V_VG and to R_RLOAD.
+  2. Run the copy with POP and steady-state transient data. Confirm that
+     POP converged. Use complete 10 us bridge periods after settling.
+  3. Define Inputs and Outputs with V_VG as the input and R_RLOAD as
+     the output. Select Calculate Efficiency. Use the two positive mean
+     powers from this run. Check signs if either is negative.
+  4. In Studio open SIMPLIS > Compare power. Confirm the case ID, input
+     voltage and load. Enter both powers in watts or paste one Efficiency
+     Summary and select Use reported watts. Confirm the run conditions.
+  5. Select Save comparison CSV before closing. Readings are temporary.
+     Keep the CSV with the original traces and record the SIMPLIS version.
+     A pasted summary cannot establish the revision on its own.
+
+Difference means SIMPLIS minus the export prediction. Studio uses watts
+in the CSV and milliwatts for displayed power differences. Efficiency
+differences are percentage points. Efficiency and loss are computed from
+the entered powers. Rounded probe readings can give a slightly different
+loss from a simulator's full-precision result.
+
+Studio baseline uses the main switching model. Export prediction solves
+the circuit again with finite off-state paths, the transformer shunt and
+feedback loading. For the phase-shifted bridge only, the 1 Gohm R_NUM1
+estimate uses mean(baseline primary voltage squared) / 1e9.
+Its effect on switching times is neglected. Use Where the power goes to
+inspect the individual contributions and the remaining balance error.
+
+R_NUM_A through R_NUM_D each equal 20 megohms. For a cross-check using
+the two bridge switching node voltages P1 and P2 in volts, calculate
+
+  Pbias [W] = mean(P1^2 + (Vin-P1)^2 + P2^2 + (Vin-P2)^2) / 20000000
+
+At 350 V the four bias resistors dissipate about 10.13 mW for C and
+12.25 mW for D. The conventional bridge has intervals with both legs
+floating. A constant rail-to-rail estimate overstates its bias loss.
+Studio keeps these paths and the other numerical terms separate from
+the hardware component loss estimates in Parts stress.
+
+The comparison covers these primary-sensed, diode-rectified, center-tapped
+bridges with resistive loads. Treat both power columns as simulations.
+
+7. Compare individual power-stage elements
+
+Start with B_PSFB_22V at 22 V, 5 V out, 10 A. Use the same steady-state
+copy as section 6. The existing discrete schematic is ready for this test.
+If regenerating it, keep discrete C and ESR. A native multi-level symbol
+can combine elements that have distinct references in the text netlist.
+
+  1. In Studio open SIMPLIS > Compare components. You can also switch
+     between Terminal power and Component stress & loss in one dialog.
+     Confirm the revision and operating point at the top.
+  2. In SIMPLIS select a settled interval of complete 10 us bridge periods.
+     Use the same time limits for every probe. With the step disabled,
+     10 to 40 us covers three cycles after POP.
+  3. First measure RMS current in L_IP and mean absorbed power in its
+     series resistance R_S_IP. For B, expect about 3.685 A RMS and
+     0.271 W in the 19.95 milliohm resistance. For conventional A and C,
+     probe R_R10 in the supplied drawing for the primary series path.
+  4. Check secondary resistors R_S_IA and R_S_IB separately, R_S_IL
+     for the output choke and R_S_VC for the capacitor ESR. Compare
+     the current in C_VC against the branch RMS current. Each series
+     resistor carries the corresponding storage element's current.
+  5. Probe S_QA through S_QD, their parallel paths PWL_REV_QA through
+     PWL_REV_QD and the two rectifiers PWL_DA and PWL_DB. Compare each
+     branch separately. The current through a common series reader can
+     include both the switch and its parallel path. PWL_DA in the drawing
+     corresponds to !R_DA in the text netlist.
+  6. Choose Loss, RMS current, Peak |I| or Peak |V|. Loss is mean absorbed
+     power in watts, averaged as v(t) times i(t) with positive current
+     entering the positive terminal. Use time-weighted RMS in amperes.
+     For an absolute peak, take the larger of abs(min) and abs(max).
+     Peak voltage is the difference across the device, in volts. Switch
+     polarity is drain to source and diode polarity is anode to cathode.
+     Signed voltage limits in the comparison CSV follow these conventions.
+  7. Enter a reading next to its reference or fill the four measured
+     columns in the case's _components.csv. Blank CSV generates a fresh
+     template for the selected revision and bias. Use a comma-separated
+     file with decimal points, no unit strings and no thousands separators.
+     Blank cells are unmeasured. A numeric zero is a real reading.
+     Import readings replaces the set only after the entire file passes.
+  8. Confirm the conditions, then select Save component CSV. The export
+     contains every row even if the table is filtered. Differences use
+     SIMPLIS minus Studio in W, A and V. Percentages on screen use the
+     Studio value as denominator and are omitted for a zero prediction.
+     Closing the dialog clears the observations.
+
+Interpretation
+
+  The model splits ideal L and C elements from their series loss. Stage
+  loss includes resistive and conducting semiconductor power. Numerical
+  paths include the bias resistors, R_NUM1 and finite off-state paths.
+  Each row's loss already includes its numerical share. Keep feedback
+  loading separate. Summing all rows, feedback and the residual recovers
+  terminal input power minus load power. No extra winding-port or load
+  dissipation belongs in that sum.
+
+  Currents and mean losses use the circuit export calculation. Sampled
+  semiconductor and ideal L/C voltage peaks use the Studio baseline because
+  finite blocking paths can give ill-conditioned voltages at commutation.
+  Resistor voltages use the export calculation. The phase-shifted R_NUM1
+  estimate uses the baseline winding waveform for all its metrics. These
+  are steady-state circuit estimates. They do not establish switching
+  overshoot in hardware, core loss or component derating compliance.
+
+8. Repeat the automated comparison
+
+From the repository root with Node.js 18 or newer, run
+
+  node Preview_13_SIMPLIS/bridge-regression.cjs
+
+The test runs the embedded Studio engine against the four projects, checks
+the circuit listings apart from comments and initial value estimates, and
+compares timing, loop gain, load steps, terminal power and 102 component
+rows. It uses saved terminal readings and internal per-element targets
+and does not launch SIMPLIS. Set BRIDGE_JSON=1 for JSON lines.
+
+For the offline form, CSV and screen-width tests, run the following with
+Python 3, Playwright and Chromium installed.
+
+  python Preview_13_SIMPLIS/power-dialog.py
+
+SIMPLIS reference
+https://www.simplis.com/documentation/simplis/simplis_tutorial/topics/5_2_set_up_a_load_transient_simulation.htm
+https://www.simplis.com/documentation/simplis/user_manual/topics/graphs_probesanddataanalysis_exportimportgraphsdata.htm

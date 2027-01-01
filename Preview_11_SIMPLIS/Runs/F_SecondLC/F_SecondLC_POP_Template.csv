@@ -1,0 +1,21 @@
+parameter,unit,observed,studio,delta,status
+revision,id,r20B5029E,,,
+circuit,id,reference,,,
+injection,id,A_VCA_VC_raw,,,
+settings,id,half_discrete_native_equiv,,,
+reference,id,,nominal,,
+tolerance,%,,2,,
+pop,state,,Converged,,unknown
+load,state,,Resistor,,unknown
+mode,state,,CCM,,unknown
+vin,V,,11,,unknown
+vout,V,,5,,unknown
+iout,A,,5,,unknown
+fs,kHz,,50,,unknown
+duty,%,,45.568182,,unknown
+vc,V,,2.1300857,,unknown
+i1,A,,5,,unknown
+pp1,A pp,,1.4558098,,unknown
+ri,mV/A,,330,,unknown
+se,mV/us,,26.4,,unknown
+td,ns,,0,,unknown
