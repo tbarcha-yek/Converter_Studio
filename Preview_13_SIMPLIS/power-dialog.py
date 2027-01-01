@@ -200,6 +200,11 @@ def test_report(page, dialog, name):
     page.wait_for_function("!document.querySelector('.pr-paste').open", timeout=5000)
     confirm.check()
     assert 'Balance residual 6.55115 W' in summary.inner_text(),summary.inner_text()
+    assert by_ref('L_IP').is_disabled()
+    summary.get_by_text("Check stored energy at the endpoints").click()
+    for label,value in [("Start time in microseconds","1"),("End time in microseconds","1001"),("L_IP initial A","1"),("L_IP final A","3")]:
+        summary.get_by_label(label).fill(value)
+    assert '100 periods' in summary.inner_text() and '0.004 W' in summary.inner_text(), summary.inner_text()
     panel.get_by_text('RMS current',exact=True).click()
     panel.get_by_label('S_QA RMS current (A)', exact=True).fill('1')
     assert not confirm.is_checked() and 'Balance residual' not in summary.inner_text()
@@ -227,7 +232,7 @@ with sync_playwright() as pw:
     p.set_default_timeout(180000)
     errors = []
     p.goto(html.as_uri())
-    assert p.title().endswith('Preview 13.3.2')
+    assert p.title().endswith('Preview 13.4')
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda m: print(m.type, m.text[:130]) if m.type == 'error' else None)
     for name, i, o in [

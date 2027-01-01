@@ -1,4 +1,4 @@
-Converter Studio Preview 13.3.2  |  Full-bridge validation
+Converter Studio Preview 13.4  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -18,12 +18,12 @@ The original projects, schematics and POP templates retain their revision
 IDs. Component_predictions.csv contains model results for the 102 individual
 elements. Individual semiconductor readings still require native testing.
 B has been regenerated in 13.3.1. The archived A, C and D sheets retain their
-original symbols. Re-export those cases in 13.3.2 to use the new power ports.
+original symbols. Re-export those cases in 13.4 to use the new power ports.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.3.2.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.4.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -312,3 +312,17 @@ https://www.simplis.com/documentation/simplis/user_manual/topics/graphs_probesan
 
 https://help.simetrix.co.uk/9.3/simetrix/simplis_reference/topics/controlstatements_controlstatementsforprintingvariables.htm
 https://help.simetrix.co.uk/9.3/simetrix/simplis_reference/topics/subcircuitdefinition_subcircuitcalls_slash_instantiation.htm
+
+Additional bridge checks
+
+Energy balance
+  Keep the Reference / MeanPower header on the SIMPLIS clipboard. Import
+  the report as described above. Studio shows both the terminal difference
+  after measured heat and the residual after subtracting signed storage.
+  Expand Check stored energy at the endpoints. Enter the first and last
+  time of the saved data in us and matching inductor currents or capacitor
+  voltages. In B, 1 to 1001 us spans 100 complete bridge periods. Confirm
+  the actual samples and timing. A whole period count alone cannot prove
+  that the converter is settled. Compare signed mean power with the energy
+  change divided by elapsed time. Do not allocate the gap to one device.
+  Run node Preview_13_SIMPLIS/energy134.cjs to check the calculations.
