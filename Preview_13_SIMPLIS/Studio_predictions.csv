@@ -1,30 +1,59 @@
-Preview 13.0 Studio predictions,A_FB_22V,B_PSFB_22V,C_FB_350V,D_PSFB_350V
+Preview 13.1 full-bridge validation,A_FB_22V,B_PSFB_22V,C_FB_350V,D_PSFB_350V
 Revision ID,9A714E2E,0FA77F06,CABD98EC,9D49E952
 DC input (V),22,22,350,350
-Mean OUT (V),5.0000006,5.0000008,5.0000006,5.0000007
-Mean load current (A),10.000001,10.000002,10.000001,10.000001
-Mean L_IL current (A),9.9999979,9.9999977,9.9999988,9.9999986
-L_IL ripple peak to peak (A),1.2573218,1.2282242,1.4533802,1.4161778
-Mean VC (V),0.98486901,1.0006983,1.0323725,1.0485977
+POP template Mean OUT (V),5.0000006,5.0000008,5.0000006,5.0000007
+POP template Mean load current (A),10.000001,10.000002,10.000001,10.000001
+POP template Mean L_IL current (A),9.9999979,9.9999977,9.9999988,9.9999986
+POP template L_IL ripple peak to peak (A),1.2573218,1.2282242,1.4533802,1.4161778
+POP template Mean VC (V),0.98486901,1.0006983,1.0323725,1.0485977
 CK pulse clock (kHz),200,200,200,200
 Single switch repetition (kHz),100,100,100,100
 PSFB dead time (ns),0,30,0,30
-Studio transfer duty (%),69.812452,77.170523,65.032144,72.837092
-Duty timing interval (ns),3490.623,3858.526,3251.607,3641.855
-G_QA and G_QD simultaneous high (ns),3490.623,3828.526,3251.607,3611.855
+Studio transfer duty (%),69.812453,77.170523,65.032185,72.837092
+Duty timing interval (ns),3490.623,3858.526,3251.609,3641.855
+G_QA and G_QD simultaneous high (ns),3490.623,3828.526,3251.609,3611.855
 Sense gain (mV/A),200,200,3200,3200
 Added ramp (mV/us),46,46,46,46
 Trip to switch off (ns),50,50,50,50
-B divider crossover (kHz),15.045955,14.720727,14.130373,13.783348
+B divider crossover (kHz),15.045956,14.720727,14.130373,13.783348
 B divider phase margin (deg),77.92265,78.10411,79.3402,79.39313
-B divider Bode gain margin (dB),13.50849,13.916957,13.815654,14.399999
+B divider Bode gain margin (dB),13.508488,13.916957,13.815654,14.399999
 B divider phase crossing (kHz),73.264778,73.431214,74.716236,74.969136
-Input at terminals (W),57.323589,57.804959,56.6071561,56.8238809
-Output at terminals (W),50.0000299,50.0000315,50.0000348,50.0000366
-R_NUM_A through R_NUM_D total (mW),0.0481466,0.0481698,12.2485002,12.2487971
-Terminal efficiency (%),87.224179,86.497824,88.328117,87.991239
-OUT ripple before release (mV pp),9.9109,9.6813,11.4549,11.1583
-OUT maximum after release (V),5.1047108,5.1063364,5.1100383,5.1120529
+OUT ripple before release (mV pp),9.911,9.6813,11.4549,11.1583
+OUT maximum after release (V),5.1047107,5.1063364,5.1100383,5.1120529
 Time from release to maximum (us),18.08049,18.27384,23.08056,23.28502
-OUT minimum after restore (V),4.9016651,4.8766984,4.90387,4.9001422
-Time from restore to minimum (us),15.01436,20.32109,30.01487,25.3611
+OUT minimum after restore (V),4.9016652,4.8766984,4.90387,4.9001422
+Time from restore to minimum (us),15.01436,20.32109,30.01488,25.3611
+Baseline input (W),57.323593,57.804959,56.6092748,56.8238809
+Baseline output (W),50.0000173,50.0000166,50.0000231,50.000022
+Baseline dissipation (W),7.3235757,7.8049424,6.6092518,6.8238589
+Baseline efficiency (%),87.224151,86.4977979,88.3247899,87.9912129
+Baseline mean VC (V),0.984871,1.0007009,1.0323745,1.0486003
+Baseline R_NUM_A through R_NUM_D (mW),0.0409227,0.0481698,10.1296336,12.2487971
+Baseline feedback load (mW),0,0,0,0
+Baseline R_NUM1 (mW),0,0,0,0
+Baseline open switches (mW),0,0,0,0
+Baseline blocked diode paths (mW),0,0,0,0
+Baseline resistive and ESR loss (W),0.9531251,1.0643956,0.7560051,0.8046013
+Baseline semiconductor conduction (W),6.3704106,6.7404989,5.8431174,6.0070091
+Baseline balance residual (uW),-0.9345006,-0.3229425,-0.3737431,-0.3404256
+Export prediction input (W),57.3252747,57.8066919,56.6514814,56.874585
+Export prediction output (W),50.0000174,50.0000163,50.0000229,50.0000221
+Export prediction dissipation (W),7.3252573,7.8066756,6.6514585,6.8745629
+Export prediction efficiency (%),87.2215924,86.4952044,88.2589858,87.9127682
+Export prediction mean VC (V),0.984892,1.0007222,1.0328451,1.0490704
+Export prediction R_NUM_A through R_NUM_D (mW),0.0409227,0.0481698,10.129634,12.2487962
+Export prediction feedback load (mW),1.2500009,1.2500008,1.2500011,1.2500011
+Export prediction R_NUM1 (mW),0.0003322,0.0003157,0.0800766,0.0780661
+Export prediction open switches (mW),0.0818442,0.096338,20.2592678,24.497592
+Export prediction blocked diode paths (mW),0.1057853,0.1219561,20.4184508,24.6562059
+Export prediction resistive and ESR loss (W),0.9531733,1.064448,0.7560426,0.8046413
+Export prediction semiconductor conduction (W),6.3706075,6.7407079,5.8432912,6.0071909
+Export prediction balance residual (uW),-2.3723162,2.9044518,-12.7408645,0.130311
+Export prediction R_NUM1 treatment,coupled,first order,coupled,first order
+SIMPLIS power observations,Pending,Pending,Reported,Reported
+SIMPLIS input (W),,,56.6513,56.8739
+SIMPLIS output (W),,,50,50
+SIMPLIS displayed dissipation (W),,,6.65132,6.87387
+SIMPLIS displayed efficiency (%),,,88.26,87.91
+SIMPLIS minus export prediction input (mW),,,-0.18136,-0.685

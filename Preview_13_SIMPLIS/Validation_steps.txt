@@ -1,4 +1,4 @@
-Converter Studio Preview 13.0  |  Full-bridge validation
+Converter Studio Preview 13.1  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -13,12 +13,14 @@ C_FB_350V      CABD98EC      40 : 1 : 1     Conventional PWM
 D_PSFB_350V    9D49E952      40 : 1 : 1     Phase shift, 30 ns dead time
 
 Studio_predictions.csv contains analytical and switching predictions from
-these exact projects. Independent SIMPLIS results are still required.
+these exact projects. For C and D it also records the reported SIMPLIS
+Efficiency Calculator readings. Blank measurement cells mean pending.
+The 13.0 projects, schematics and POP templates retain their revision IDs.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.0.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.1.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -107,27 +109,67 @@ time to peak, return minimum and RMS difference. The target CSV measures
 each peak delay from its own edge. Save differences with the case name
 and TRAN. Check the step timestamp before diagnosing switching ripple.
 
-6. Check the Preview 13.0 bridge losses, especially C and D
+6. Compare mean power at the same line and load
 
-Use the same 10 to 40 us pre-step window. Compare the time average of
-input power delivered by V_VG with Input at terminals. If source current
-is positive into its positive pin, use -Vin times mean source current.
-Use mean(OUT squared) / 0.5 for output watts. Efficiency is 100 x Pout / Pin.
+Work on a copy of the schematic. Disable I_STEP or set it to DC 0 A.
+Leave the 0.5 ohm R_RLOAD connected. Keep the original for step testing.
 
-R_NUM_A through R_NUM_D each equal 20 megohms. Sum their average power
-or calculate the following using node voltages in volts and time averages
-of the squared differences. P1 and P2 are the two bridge switching nodes.
+  1. In SIMPLIS open Tools > Efficiency Calculator. Add power probes to
+     the input source V_VG and to R_RLOAD.
+  2. Run the copy with POP and steady-state transient data. Confirm that
+     POP converged. Use complete 10 us bridge periods after settling.
+  3. Define Inputs and Outputs with V_VG as the input and R_RLOAD as
+     the output. Select Calculate Efficiency. Use the two positive mean
+     powers from this run. Check signs if either is negative.
+  4. In Studio open SIMPLIS > Compare power. Confirm the case ID, input
+     voltage and load. Enter both powers in watts or paste one Efficiency
+     Summary and select Use reported watts. Confirm the run conditions.
+  5. Select Save comparison CSV before closing. Readings are temporary.
+     Keep the CSV with the original traces and record the SIMPLIS version.
+     A pasted summary cannot establish the revision on its own.
+
+Difference means SIMPLIS minus the export prediction. Studio uses watts
+in the CSV and milliwatts for displayed power differences. Efficiency
+differences are percentage points. Efficiency and loss are computed from
+the entered powers. Rounded probe readings can give a slightly different
+loss from a simulator's full-precision result.
+
+Studio baseline uses the main switching model. Export prediction solves
+the circuit again with finite off-state paths, the transformer shunt and
+feedback loading. For the phase-shifted bridge only, the 1 Gohm R_NUM1
+contribution is estimated as mean(primary winding voltage squared) / 1e9.
+Its effect on switching times is neglected. Use Where the power goes to
+inspect the individual contributions and the remaining balance error.
+
+R_NUM_A through R_NUM_D each equal 20 megohms. For a cross-check using
+the two bridge switching node voltages P1 and P2 in volts, calculate
 
   Pbias [W] = mean(P1^2 + (Vin-P1)^2 + P2^2 + (Vin-P2)^2) / 20000000
 
-The expected total at 350 V is about 12.25 mW. These four paths contribute
-to simulated terminal input power. They are excluded from physical parts
-losses. R_NUM1 is a separate 1 gigohm transformer shunt. Keep it separate.
-Terminal efficiency describes the simulated circuit only.
+At 350 V the four bias resistors dissipate about 10.13 mW for C and
+12.25 mW for D. The conventional bridge has intervals with both legs
+floating. A constant rail-to-rail estimate overstates its bias loss.
+Studio keeps these paths and the other numerical terms separate from
+the hardware component loss estimates in Parts stress.
 
-Keep each project's POP check, AC differences, transient differences and
-original traces together. Record the SIMPLIS version. A pasted table alone
-cannot establish its revision. Use the case ID and Studio revision above.
+The comparison covers these primary-sensed, diode-rectified, center-tapped
+bridges with resistive loads. Treat both power columns as simulations.
+
+7. Repeat the automated comparison
+
+From the repository root with Node.js 18 or newer, run
+
+  node Preview_13_SIMPLIS/bridge-regression.cjs
+
+The test runs the embedded Studio engine against the four projects, checks
+the circuit listings apart from comments and initial value estimates, and
+compares timing, loop gain, load steps and power. It uses saved SIMPLIS
+readings and does not launch SIMPLIS. Set BRIDGE_JSON=1 for JSON lines.
+
+For the offline form, CSV and screen-width tests, run the following with
+Python 3, Playwright and Chromium installed.
+
+  python Preview_13_SIMPLIS/power-dialog.py
 
 SIMPLIS reference
 https://www.simplis.com/documentation/simplis/simplis_tutorial/topics/5_2_set_up_a_load_transient_simulation.htm
