@@ -1,4 +1,4 @@
-Converter Studio Preview 13.8  |  Full-bridge validation
+Converter Studio Preview 13.9  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -18,12 +18,12 @@ The original projects, schematics and POP templates retain their revision
 IDs. Component_predictions.csv contains model results for the 102 individual
 elements. Individual semiconductor readings still require native testing.
 B has been regenerated in 13.3.1. The archived A, C and D sheets retain their
-original symbols. Re-export those cases in 13.8 to use the new power ports.
+original symbols. Re-export those cases in 13.9 to use the new power ports.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.8.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.9.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -369,6 +369,21 @@ Flux
   independent of the solved periodic offset. For optional iGSE core heat
   enter volume and a valid sinusoidal material fit in the displayed units.
   Run node Preview_13_SIMPLIS/flux138.cjs for magnetic tests.
+
+Thermal
+  First calculate Device losses using the intended inputs. If available,
+  enter a material fit and Solve flux. Return to Thermal and check the
+  ambient, path resistances, copper reference and temperature limits.
+  Select core loss only with a suitable fit. Solve temperatures, then
+  Sweep ambient or Check load limits. The latter samples three ambient
+  temperatures and three loads. Review the convergence history and each
+  margin. Save the thermal CSV. Only the selected heat paths are counted.
+  Unresolved points provide no evidence of temperature margin. Thermal
+  uses project timing and re-solves the bridge with updated conduction
+  parameters. The ZVS and Flux trial edits stay in those panels.
+  All lab design studies are estimates. Validate device characteristics,
+  cooling and heat distribution independently before using the results.
+  Run node Preview_13_SIMPLIS/heat139.cjs for electrothermal tests.
 
 Run python Preview_13_SIMPLIS/bridge-lab.py with Playwright and Chromium
 for the integrated offline browser check. Set CHROMIUM_PATH if needed.
