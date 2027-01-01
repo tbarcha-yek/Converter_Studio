@@ -1,4 +1,4 @@
-Converter Studio Preview 13.4  |  Full-bridge validation
+Converter Studio Preview 13.5  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -18,12 +18,12 @@ The original projects, schematics and POP templates retain their revision
 IDs. Component_predictions.csv contains model results for the 102 individual
 elements. Individual semiconductor readings still require native testing.
 B has been regenerated in 13.3.1. The archived A, C and D sheets retain their
-original symbols. Re-export those cases in 13.4 to use the new power ports.
+original symbols. Re-export those cases in 13.5 to use the new power ports.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.4.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.5.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -326,3 +326,22 @@ Energy balance
   that the converter is settled. Compare signed mean power with the energy
   change divided by elapsed time. Do not allocate the gap to one device.
   Run node Preview_13_SIMPLIS/energy134.cjs to check the calculations.
+
+Bridge lab and Waveforms
+  In SIMPLIS export synchronized time, voltage and current as numeric CSV
+  or tab-separated samples. Optional gate data must use the same times.
+  Choose a voltage polarity into which positive current enters. For an
+  ideal inductor export the voltage across L alone, excluding series R.
+  In Studio open the same project and working point. In the SIMPLIS panel
+  choose Bridge lab. Lab inputs are local to this session and project bias.
+  Paste or open the file. Choose Read columns and verify device, units,
+  columns, signs and gate threshold. Use one gate with one rising edge
+  per complete bridge cycle. Choose Analyze cycles. Check discarded partial
+  cycles, the measured period, duty and adjacent-cycle change. Transition
+  energies include conduction within the window. Save cycle and transition
+  CSV files before closing the panel. The simulator and Studio need the
+  same bias and circuit for a loss comparison.
+  Run node Preview_13_SIMPLIS/wave135.cjs for waveform tests.
+
+Run python Preview_13_SIMPLIS/bridge-lab.py with Playwright and Chromium
+for the integrated offline browser check. Set CHROMIUM_PATH if needed.
