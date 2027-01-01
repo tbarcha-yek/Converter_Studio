@@ -1,4 +1,4 @@
-Converter Studio Preview 13.5  |  Full-bridge validation
+Converter Studio Preview 13.6  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -18,12 +18,12 @@ The original projects, schematics and POP templates retain their revision
 IDs. Component_predictions.csv contains model results for the 102 individual
 elements. Individual semiconductor readings still require native testing.
 B has been regenerated in 13.3.1. The archived A, C and D sheets retain their
-original symbols. Re-export those cases in 13.5 to use the new power ports.
+original symbols. Re-export those cases in 13.6 to use the new power ports.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.5.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.6.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -342,6 +342,15 @@ Bridge lab and Waveforms
   CSV files before closing the panel. The simulator and Studio need the
   same bias and circuit for a loss comparison.
   Run node Preview_13_SIMPLIS/wave135.cjs for waveform tests.
+
+Device losses
+  Replace example data with the actual device characteristics. Check the
+  temperature reference, conduction slopes, gate drive, effective overlap,
+  recovery charge and Coss curve through the full bus voltage. Calculate
+  losses and save the semiconductor CSV. The panel evaluates the original
+  orbit at the specified device temperature. Total die heat already includes
+  its modeled conduction and switching terms. Gate supply power is separate.
+  Run node Preview_13_SIMPLIS/loss136.cjs for semiconductor tests.
 
 Run python Preview_13_SIMPLIS/bridge-lab.py with Playwright and Chromium
 for the integrated offline browser check. Set CHROMIUM_PATH if needed.
