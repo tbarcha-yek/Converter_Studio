@@ -100,18 +100,27 @@ def power_device(ref, props, pins, row, models):
     template = props["SIMPLIS_TEMPLATE"].replace("%REF%", ref)
     lines = [line.split() for line in template.splitlines() if line.strip()]
     sub = "CS_" + ref
-    assert lines[0] == ["<ref>", "<nodelist>", sub], ref
-    ids = [str(i+1) for i in range(len(pins))]
-    assert lines[1] == [".subckt", sub, *ids], ref
-    assert lines[2:-3] == [[".node_map", pin, i] for pin, i in zip(pins, ids)], ref
-    device = ["S1", "1", "2", "3", "0"] if switch else ["!R1", "1", "2"]
-    assert lines[-3] == [*device, "%VALUE%"], ref
+    # Expand the call, then bind all local terminals positionally. Only
+    # the switch has an implicit fourth connection to the parent ground.
+    ports = pins + (["CREF"] if switch else [])
+    assert lines[0][:2] == ["<ref>", "<nodelist>"] and lines[0][-1] == sub, ref
+    assert lines[1][:2] == [".subckt", sub], ref
+    external = row[:len(pins)] + lines[0][2:-1]
+    ids = lines[1][2:]
+    assert len(external) == len(ids) == len(set(ids)) == len(ports), ref
+    assert "0" not in ids and all(i.isdigit() for i in ids), ref
+    assert lines[2:-3] == [[".node_map", pin, i] for pin, i in zip(ports, ids)], ref
+    assert lines[-3][0] == ("S1" if switch else "!R1") and lines[-3][-1] == "%VALUE%", ref
+    primitive = lines[-3][1:-1]
+    bindings = dict(zip(ids,external))
+    assert all(i in bindings for i in primitive), f"{ref} uses an undeclared local terminal (1062)"
+    assert primitive == ids and [bindings[i] for i in primitive] == row[:-2], ref
+    if switch:
+        assert lines[0][2:-1] == ["0"] and bindings[primitive[3]] == "0", ref
     assert lines[-2] == [".MODEL", "%DEVICE_MODEL%"], ref
     assert lines[-1] == [".ends", sub], ref
     assert props["VALUE"].split() == row[-2:], ref
     assert props["DEVICE_MODEL"].split() == models[row[-2]][1:], ref
-    if switch:
-        assert row[3] == "0"
     return row[:len(pins)]
 
 
@@ -228,6 +237,22 @@ def main():
     sheet = (folder / (CASE+".sxsch")).read_text(encoding="ascii")
     deck = (folder / (CASE+".net")).read_text(encoding="ascii")
     check(sheet, deck, components)
+    # Negative controls catch the reported SIMPLIS 9.30d failure and
+    # wiring a valid return to the wrong parent node, including S_TT.
+    for before, after in [
+        ("S1 1 2 3 4 %VALUE%", "S1 1 2 3 0 %VALUE%"),
+        ("S1 1 2 3 4 %VALUE%", "S1 1 2 4 3 %VALUE%"),
+        ("<ref> <nodelist> 0 CS_%REF%", "<ref> <nodelist> 1 CS_%REF%"),
+        ("<ref> <nodelist> 0 CS_%REF%", "<ref> <nodelist> CS_%REF%"),
+        (".node_map CREF 4", ".node_map CREF 3"),
+    ]:
+        assert before in sheet
+        try:
+            check(sheet.replace(before,after), deck, components)
+        except AssertionError:
+            continue
+        raise AssertionError("Accepted invalid switch template " + after)
+    print("PASS control return mapping and five negative tests")
     step = next(row.split(" ", 3)[3] for row in deck.splitlines() if row.startswith("I_STEP "))
     expected = sheet
     for old, new in [

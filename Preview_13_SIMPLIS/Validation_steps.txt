@@ -1,4 +1,4 @@
-Converter Studio Preview 13.3  |  Full-bridge validation
+Converter Studio Preview 13.3.1  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -17,13 +17,13 @@ these exact projects and the reported SIMPLIS terminal powers for A-D.
 The original projects, schematics and POP templates retain their revision
 IDs. Component_predictions.csv contains model results for the 102 individual
 elements. Individual semiconductor readings still require native testing.
-B has been regenerated in 13.3. The archived A, C and D sheets retain their
-original symbols. Re-export those cases in 13.3 to use the new power ports.
+B has been regenerated in 13.3.1. The archived A, C and D sheets retain their
+original symbols. Re-export those cases in 13.3.1 to use the new power ports.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.3.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.3.1.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -160,8 +160,10 @@ bridges with resistive loads. Treat both power columns as simulations.
 
 7. Import average power by device
 
-  1. For B, open B_PSFB_22V_Power.sxsch in a clean directory. The step
-     source is already at DC 0 A. R_RLOAD is still 0.5 ohm. Use the regular
+  1. For B, close any older B sheets. Open the 13.3.1 copy of
+     B_PSFB_22V_Power.sxsch from a freshly extracted directory. Clear
+     the command shell so the new run's messages are easy to identify.
+     The step source is at DC 0 A. R_RLOAD is still 0.5 ohm. Use the regular
      B_PSFB_22V.sxsch for the load transient in the earlier sections.
   2. Run F9 with no added power probes. Confirm POP convergence. Use the
      steady transient group for this case. The 1 ms record covers 100
@@ -192,10 +194,20 @@ losses provide a balance check. They cannot allocate losses to missing
 devices. Zero and unavailable differ. Signed means on ideal L and C
 diagnose energy change and integration error.
 
-13.3 gives each PWL rectifier a two-pin subcircuit (P, N) and each voltage-
-controlled switch a three-pin subcircuit (P, N, C). The original piecewise
-resistor or switch, local model, control reference and IC are inside. The
-separate .net remains a flat electrical reference. In B, PWL_DA and PWL_DB
+In Preview 13.3.1 each switch has three visible pins (P, N, C). Its call
+passes the parent circuit ground as a fourth electrical connection. The
+switch compares C to CREF. The schematic and flat netlist use the same
+control polarity, model and initial state. This applies to S_TT as well
+as S_QA through S_QD. The revision ID describes the circuit and stays
+0FA77F06 across this export correction.
+
+If SIMPLIS reports 1062, inspect the new .deck in SIMPLIS_Data. Inside
+CS_S_TT check for ".node_map CREF 4" and "S1 1 2 3 4 SW_0P1_1E9 IC=OPEN".
+"S1 1 2 3 0" inside that subcircuit identifies the older 13.3 template.
+Top-level switches in the flat .net still correctly reference node 0.
+Save the full error and the call and subcircuit lines if the new file fails.
+
+Each PWL rectifier retains two pins (P, N). In B, PWL_DA and PWL_DB
 use 0.5 V and 10 milliohms. The four reverse paths use 2 V and 20 milliohms.
 The switch control senses voltage against ground and draws no gate power.
 Use the top-level device rows. The importer accepts schematic references,
@@ -298,3 +310,4 @@ https://www.simplis.com/documentation/simplis/simplis_tutorial/topics/5_2_set_up
 https://www.simplis.com/documentation/simplis/user_manual/topics/graphs_probesanddataanalysis_exportimportgraphsdata.htm
 
 https://help.simetrix.co.uk/9.3/simetrix/simplis_reference/topics/controlstatements_controlstatementsforprintingvariables.htm
+https://help.simetrix.co.uk/9.3/simetrix/simplis_reference/topics/subcircuitdefinition_subcircuitcalls_slash_instantiation.htm
