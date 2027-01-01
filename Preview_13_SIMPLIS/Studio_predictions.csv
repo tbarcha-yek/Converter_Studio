@@ -1,4 +1,4 @@
-Preview 13.1 full-bridge validation,A_FB_22V,B_PSFB_22V,C_FB_350V,D_PSFB_350V
+Preview 13.2 full-bridge validation,A_FB_22V,B_PSFB_22V,C_FB_350V,D_PSFB_350V
 Revision ID,9A714E2E,0FA77F06,CABD98EC,9D49E952
 DC input (V),22,22,350,350
 POP template Mean OUT (V),5.0000006,5.0000008,5.0000006,5.0000007
@@ -39,21 +39,23 @@ Baseline semiconductor conduction (W),6.3704106,6.7404989,5.8431174,6.0070091
 Baseline balance residual (uW),-0.9345006,-0.3229425,-0.3737431,-0.3404256
 Export prediction input (W),57.3252747,57.8066919,56.6514814,56.874585
 Export prediction output (W),50.0000174,50.0000163,50.0000229,50.0000221
-Export prediction dissipation (W),7.3252573,7.8066756,6.6514585,6.8745629
-Export prediction efficiency (%),87.2215924,86.4952044,88.2589858,87.9127682
+Export prediction dissipation (W),7.3252573,7.8066756,6.6514585,6.874563
+Export prediction efficiency (%),87.2215924,86.4952044,88.2589858,87.9127681
 Export prediction mean VC (V),0.984892,1.0007222,1.0328451,1.0490704
 Export prediction R_NUM_A through R_NUM_D (mW),0.0409227,0.0481698,10.129634,12.2487962
 Export prediction feedback load (mW),1.2500009,1.2500008,1.2500011,1.2500011
-Export prediction R_NUM1 (mW),0.0003322,0.0003157,0.0800766,0.0780661
+Export prediction R_NUM1 (mW),0.0003322,0.0003254,0.0800766,0.0780992
 Export prediction open switches (mW),0.0818442,0.096338,20.2592678,24.497592
 Export prediction blocked diode paths (mW),0.1057853,0.1219561,20.4184508,24.6562059
 Export prediction resistive and ESR loss (W),0.9531733,1.064448,0.7560426,0.8046413
 Export prediction semiconductor conduction (W),6.3706075,6.7407079,5.8432912,6.0071909
 Export prediction balance residual (uW),-2.3723162,2.9044518,-12.7408645,0.130311
 Export prediction R_NUM1 treatment,coupled,first order,coupled,first order
-SIMPLIS power observations,Pending,Pending,Reported,Reported
-SIMPLIS input (W),,,56.6513,56.8739
-SIMPLIS output (W),,,50,50
-SIMPLIS displayed dissipation (W),,,6.65132,6.87387
-SIMPLIS displayed efficiency (%),,,88.26,87.91
-SIMPLIS minus export prediction input (mW),,,-0.18136,-0.685
+SIMPLIS power observations,Reported,Reported,Reported,Reported
+SIMPLIS input (W),57.325,57.8051,56.6513,56.8739
+SIMPLIS output (W),50,50,50,50
+SIMPLIS displayed dissipation (W),7.32497,7.80513,6.65132,6.87387
+SIMPLIS displayed efficiency (%),87.22,86.50,88.26,87.91
+SIMPLIS minus export prediction input (mW),-0.27472,-1.59191,-0.18136,-0.68503
+SIMPLIS minus export prediction displayed dissipation (mW),-0.28728,-1.54558,-0.13849,-0.69298
+Component measurement status,Pending,Pending,Pending,Pending

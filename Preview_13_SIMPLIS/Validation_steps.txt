@@ -1,4 +1,4 @@
-Converter Studio Preview 13.1  |  Full-bridge validation
+Converter Studio Preview 13.2  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -13,14 +13,15 @@ C_FB_350V      CABD98EC      40 : 1 : 1     Conventional PWM
 D_PSFB_350V    9D49E952      40 : 1 : 1     Phase shift, 30 ns dead time
 
 Studio_predictions.csv contains analytical and switching predictions from
-these exact projects. For C and D it also records the reported SIMPLIS
-Efficiency Calculator readings. Blank measurement cells mean pending.
-The 13.0 projects, schematics and POP templates retain their revision IDs.
+these exact projects and the reported SIMPLIS terminal powers for A-D.
+The original projects, schematics and POP templates retain their revision
+IDs. Component_predictions.csv contains model results for the 102 individual
+elements. Independent component readings are still pending.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.1.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.2.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -137,7 +138,7 @@ loss from a simulator's full-precision result.
 Studio baseline uses the main switching model. Export prediction solves
 the circuit again with finite off-state paths, the transformer shunt and
 feedback loading. For the phase-shifted bridge only, the 1 Gohm R_NUM1
-contribution is estimated as mean(primary winding voltage squared) / 1e9.
+estimate uses mean(baseline primary voltage squared) / 1e9.
 Its effect on switching times is neglected. Use Where the power goes to
 inspect the individual contributions and the remaining balance error.
 
@@ -155,7 +156,70 @@ the hardware component loss estimates in Parts stress.
 The comparison covers these primary-sensed, diode-rectified, center-tapped
 bridges with resistive loads. Treat both power columns as simulations.
 
-7. Repeat the automated comparison
+7. Compare individual power-stage elements
+
+Start with B_PSFB_22V at 22 V, 5 V out, 10 A. Use the same steady-state
+copy as section 6. The existing discrete schematic is ready for this test.
+If regenerating it, keep discrete C and ESR. A native multi-level symbol
+can combine elements that have distinct references in the text netlist.
+
+  1. In Studio open SIMPLIS > Compare components. You can also switch
+     between Terminal power and Component stress & loss in one dialog.
+     Confirm the revision and operating point at the top.
+  2. In SIMPLIS select a settled interval of complete 10 us bridge periods.
+     Use the same time limits for every probe. With the step disabled,
+     10 to 40 us covers three cycles after POP.
+  3. First measure RMS current in L_IP and mean absorbed power in its
+     series resistance R_S_IP. For B, expect about 3.685 A RMS and
+     0.271 W in the 19.95 milliohm resistance. For conventional A and C,
+     probe R_R10 in the supplied drawing for the primary series path.
+  4. Check secondary resistors R_S_IA and R_S_IB separately, R_S_IL
+     for the output choke and R_S_VC for the capacitor ESR. Compare
+     the current in C_VC against the branch RMS current. Each series
+     resistor carries the corresponding storage element's current.
+  5. Probe S_QA through S_QD, their parallel paths PWL_REV_QA through
+     PWL_REV_QD and the two rectifiers PWL_DA and PWL_DB. Compare each
+     branch separately. The current through a common series reader can
+     include both the switch and its parallel path. PWL_DA in the drawing
+     corresponds to !R_DA in the text netlist.
+  6. Choose Loss, RMS current, Peak |I| or Peak |V|. Loss is mean absorbed
+     power in watts, averaged as v(t) times i(t) with positive current
+     entering the positive terminal. Use time-weighted RMS in amperes.
+     For an absolute peak, take the larger of abs(min) and abs(max).
+     Peak voltage is the difference across the device, in volts. Switch
+     polarity is drain to source and diode polarity is anode to cathode.
+     Signed voltage limits in the comparison CSV follow these conventions.
+  7. Enter a reading next to its reference or fill the four measured
+     columns in the case's _components.csv. Blank CSV generates a fresh
+     template for the selected revision and bias. Use a comma-separated
+     file with decimal points, no unit strings and no thousands separators.
+     Blank cells are unmeasured. A numeric zero is a real reading.
+     Import readings replaces the set only after the entire file passes.
+  8. Confirm the conditions, then select Save component CSV. The export
+     contains every row even if the table is filtered. Differences use
+     SIMPLIS minus Studio in W, A and V. Percentages on screen use the
+     Studio value as denominator and are omitted for a zero prediction.
+     Closing the dialog clears the observations.
+
+Interpretation
+
+  The model splits ideal L and C elements from their series loss. Stage
+  loss includes resistive and conducting semiconductor power. Numerical
+  paths include the bias resistors, R_NUM1 and finite off-state paths.
+  Each row's loss already includes its numerical share. Keep feedback
+  loading separate. Summing all rows, feedback and the residual recovers
+  terminal input power minus load power. No extra winding-port or load
+  dissipation belongs in that sum.
+
+  Currents and mean losses use the circuit export calculation. Sampled
+  semiconductor and ideal L/C voltage peaks use the Studio baseline because
+  finite blocking paths can give ill-conditioned voltages at commutation.
+  Resistor voltages use the export calculation. The phase-shifted R_NUM1
+  estimate uses the baseline winding waveform for all its metrics. These
+  are steady-state circuit estimates. They do not establish switching
+  overshoot in hardware, core loss or component derating compliance.
+
+8. Repeat the automated comparison
 
 From the repository root with Node.js 18 or newer, run
 
@@ -163,8 +227,9 @@ From the repository root with Node.js 18 or newer, run
 
 The test runs the embedded Studio engine against the four projects, checks
 the circuit listings apart from comments and initial value estimates, and
-compares timing, loop gain, load steps and power. It uses saved SIMPLIS
-readings and does not launch SIMPLIS. Set BRIDGE_JSON=1 for JSON lines.
+compares timing, loop gain, load steps, terminal power and 102 component
+rows. It uses saved terminal readings and internal per-element targets
+and does not launch SIMPLIS. Set BRIDGE_JSON=1 for JSON lines.
 
 For the offline form, CSV and screen-width tests, run the following with
 Python 3, Playwright and Chromium installed.

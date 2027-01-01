@@ -1,0 +1,16 @@
+Preview 13.2 check,Status,Evidence and limits
+Standalone application,Verified,Converter_Studio_Preview_11.html SHA-256 405c4f9e9acb495a8dd3fecfc55ee79e64d461c6d99910778552fbdf6dc9b140
+Regression suite,Pass,"All 31 scripts and supplemental checks passed. Nine core result files match Preview 13.1 byte for byte, including 20,360 randomized trials and 128 bridge grid rows."
+Saved baselines,Pass,"All 12 records match Preview 12.9, including waveform hashes and 42 generated files. All 95 active benchmark rows passed."
+Frequency and time domain,Pass,"Nine archive checks, nine harmonic checks, six impedance sweeps, trace identity, paired margins and transient source checks passed."
+Design and reports,Pass,"20 designs, six saved reports, eight report checks and 36 desktop or narrow views passed."
+"Controller, timing and power",Pass,"675 controller and corner assertions, 20 stress reconciliations, 15 thermal cases and 10 thermal guards passed."
+Component checks,Pass,102 nominal model rows across four saved projects. Schematic and netlist aliases checked. Repeated bridge regression produced identical results.
+Power balance,Pass,24 operating points included 612 component rows. Largest absolute export power residual was 32.62 uW.
+Offline Chromium,Pass,"All four cases passed manual input, confirmation, CSV import and export, unit handling, identity, duplicates and invalid reading checks at desktop and narrow widths."
+A_FB_22V r9A714E2E terminal power,Pass,Studio export versus supplied SIMPLIS results at 50 W. Input 57.3252747 vs 57.325 W (+0.2747 mW). Dissipation 7.3252573 vs 7.32497 W (+0.2873 mW). Both efficiencies round to 87.22%.
+B_PSFB_22V r0FA77F06 terminal power,Pass,Studio export versus supplied SIMPLIS results at 50 W. Input 57.8066919 vs 57.8051 W (+1.5919 mW). Dissipation 7.8066756 vs 7.80513 W (+1.5456 mW). Both efficiencies round to 86.50%.
+C_FB_350V rCABD98EC terminal power,Pass,Studio export versus supplied SIMPLIS results at 50 W. Input 56.6514814 vs 56.6513 W (+0.1814 mW). Dissipation 6.6514585 vs 6.65132 W (+0.1385 mW). Both efficiencies round to 88.26%.
+D_PSFB_350V r9D49E952 terminal power,Pass,Studio export versus supplied SIMPLIS results at 50 W. Input 56.8745850 vs 56.8739 W (+0.6850 mW). Dissipation 6.8745630 vs 6.87387 W (+0.6930 mW). Both efficiencies round to 87.91%.
+Voltage and loss assumptions,Scope,Semiconductor and ideal L/C peak voltages use the baseline waveform to avoid unstable edge voltages. PSFB R_NUM1 uses a first-order baseline winding estimate. Other currents and losses use the export calculation.
+External component validation,Pending,"The user supplied terminal readings only. No new SIMPLIS runs were performed. Use the blank per-case CSVs and Validation_steps.txt to compare individual probes. Hardware overshoot, core losses and derating remain outside this check."

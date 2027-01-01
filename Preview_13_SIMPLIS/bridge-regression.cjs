@@ -18,17 +18,22 @@ const P = sandbox.PCM;
 
 // Divider probe and load-release peak from the SIMPLIS imports, with VC measured before release.
 // The restore minimum and gate intervals below are design regression targets, in V, us and ns.
-// nominalW freezes the corrected Studio calculation. pin is independently read from the
-// SIMPLIS Efficiency Calculator with the release disabled. Null means no observation yet.
+// nominalW and predictionW freeze the original baseline and export calculations.
+// pin, dissipation and efficiency come from the SIMPLIS Efficiency Calculator
+// with I_STEP disabled. Keep its independently rounded readings intact.
 const cases = [
   {name:'A_FB_22V', id:'9A714E2E', vin:22, kind:'bridge', fc:15046, pm:77.93, gm:13.5092, f180:73260.5,
-    peak:5.1047117, tPeak:18.086, vc:0.98488532, valley:4.9016651, tValley:15.01436, gate:3490.623, nominalW:57.323593, predictionW:57.325275, pin:null},
+    peak:5.1047117, tPeak:18.086, vc:0.98488532, valley:4.9016651, tValley:15.01436, gate:3490.623, nominalW:57.323593, predictionW:57.325275,
+    pin:57.325, dissipation:7.32497, efficiency:87.22},
   {name:'B_PSFB_22V', id:'0FA77F06', vin:22, kind:'psfb', fc:14720, pm:78.10, gm:13.9174, f180:73427.8,
-    peak:5.1063377, tPeak:18.279, vc:1.0007153, valley:4.8766984, tValley:20.32109, gate:3858.526, nominalW:57.804959, predictionW:57.806692, pin:null},
+    peak:5.1063377, tPeak:18.279, vc:1.0007153, valley:4.8766984, tValley:20.32109, gate:3858.526, nominalW:57.804959, predictionW:57.806692,
+    pin:57.8051, dissipation:7.80513, efficiency:86.50},
   {name:'C_FB_350V', id:'CABD98EC', vin:350, kind:'bridge', fc:14130, pm:79.34, gm:13.8162, f180:74712.1,
-    peak:5.1100377, tPeak:23.086, vc:1.0328378, valley:4.90387, tValley:30.01487, gate:3251.607, nominalW:56.609275, pin:56.6513},
+    peak:5.1100377, tPeak:23.086, vc:1.0328378, valley:4.90387, tValley:30.01487, gate:3251.607, nominalW:56.609275, predictionW:56.651481,
+    pin:56.6513, dissipation:6.65132, efficiency:88.26},
   {name:'D_PSFB_350V', id:'9D49E952', vin:350, kind:'psfb', fc:13783, pm:79.39, gm:14.4008, f180:74964.3,
-    peak:5.1120525, tPeak:23.29, vc:1.0490639, valley:4.9001422, tValley:25.3611, gate:3641.855, nominalW:56.823881, pin:56.8739}
+    peak:5.1120525, tPeak:23.29, vc:1.0490639, valley:4.9001422, tValley:25.3611, gate:3641.855, nominalW:56.823881, predictionW:56.874585,
+    pin:56.8739, dissipation:6.87387, efficiency:87.91}
 ];
 
 function near(label, got, expected, tolerance) {
@@ -42,6 +47,117 @@ function circuit(net) {
   return net.split(/\r?\n/).filter(x => x && !x.startsWith('*'))
     .map(x => x.replace(/^(L_|C_)(.+) IC=-?[\d.e+\-]+$/, '$1$2 IC=<initial>'));
 }
+
+// Frozen current targets from an independent quadrature of the 13.1 export orbits.
+// The checks used 392 samples per state plus commutation refinement, V/R for each
+// switch and the separate reverse VPWLR. A second, 512-point baseline replay
+// supplies the device and storage voltages. These are internal regression targets.
+// The SIMPLIS observations in cases[] cover the converter terminals only.
+const stress = {
+  A_FB_22V:    {primary:3.138190, peak:4.137969, secondary:6.519156, choke:10.006833, cap:0.357258,
+    switchA:2.216882, switchC:2.216882, reverseA:0.097809, reverseC:0.097809, capV:5.000930, qaV:24.08276,
+    rectR:15.690595, rectF:0.606272, chokeV:2.486604},
+  B_PSFB_22V:  {primary:3.684916, peak:4.132124, secondary:6.975278, choke:10.006533, cap:0.348990,
+    switchA:2.599357, switchC:2.595940, reverseA:0.180732, reverseC:0.224509, capV:5.000912, qaV:24.07249,
+    rectR:15.526420, rectF:0.606127, chokeV:2.404410},
+  C_FB_350V:   {primary:0.201981, peak:0.277096, secondary:6.428581, choke:10.009046, cap:0.412963,
+    switchA:0.142704, switchC:0.142704, reverseA:0.006909, reverseC:0.006909, capV:5.001045, qaV:352.00554,
+    rectR:16.860327, rectF:0.607259, chokeV:3.072118},
+  D_PSFB_350V: {primary:0.247295, peak:0.276529, secondary:6.997295, choke:10.008595, cap:0.402186,
+    switchA:0.174467, switchC:0.174231, reverseA:0.012608, reverseC:0.015124, capV:5.001020, qaV:352.00498,
+    rectR:16.651742, rectF:0.607069, chokeV:2.967699}
+};
+
+function checkComponents({name,kind}, net, p) {
+  // Exact references from the shipped power stage. The source, load, ideal
+  // transformer, current readers and control network have their own accounting.
+  const expected = new Map();
+  const deviceModels = new Map();
+  for (const m of net.matchAll(/^\.MODEL (\S+) VCSW ROFF=(\S+) RON=(\S+)/gm))
+    deviceModels.set(m[1], {off:Number(m[2]), on:Number(m[3])});
+  for (const line of net.split('pulse-width modulators')[0].split(/\r?\n/)) {
+    const [ref,,,value,,modelName] = line.split(/\s+/);
+    if (ref === 'R_RLOAD') continue;
+    const group = ref.startsWith('R_NUM') ? 'bias' : ref.startsWith('R_') ? 'resistor'
+      : /^[CL]_/.test(ref) ? 'storage' : ref.startsWith('S_') ? 'switch'
+      : ref.startsWith('!R_') ? 'diode' : null;
+    if (group) expected.set(ref, {group, ohm:Number(value), modelName});
+  }
+  const parts = p.components;
+  assert(Array.isArray(parts), 'missing components');
+  assert.deepEqual(Array.from(parts, x => x.ref).sort(), [...expected.keys()].sort(), 'power stage reference set');
+  const byRef = new Map(parts.map(x => [x.ref,x]));
+  const sum = (key, filter=()=>true) => parts.reduce((a,x) => a + (filter(x) ? x[key] : 0), 0);
+  for (const x of parts) {
+    const {ref, group} = x, model = expected.get(ref);
+    assert.equal(group, model.group, ref);
+    const isResistance = group === 'resistor' || group === 'bias';
+    assert.equal(x.voltageSource, isResistance && !(ref==='R_NUM1' && kind==='psfb') ? 'export' : 'baseline', ref+' voltage source');
+    for (const key of ['rmsA','peakA','minV','maxV','peakV','lossW','stageW','numericalW'])
+      assert(Number.isFinite(x[key]), ref+' invalid '+key);
+    assert(x.minV <= x.maxV && x.rmsA >= 0 && x.peakA >= x.rmsA-1e-12, ref+' invalid extrema');
+    near(ref+' peak V', x.peakV, Math.max(Math.abs(x.minV), Math.abs(x.maxV)), 1e-9);
+    near(ref+' total W', x.lossW, x.stageW+x.numericalW, 1e-10);
+    assert(x.lossW>=0 && x.stageW>=0, ref+' negative loss');
+    if (isResistance) {
+      near(ref+' RMS loss W', x.lossW, model.ohm*x.rmsA**2, 1e-10);
+      near(ref+' peak V from I R', x.peakV, x.peakA*model.ohm, 1e-8);
+      near(ref+' loss assignment', group === 'bias' ? x.stageW : x.numericalW, 0, 1e-12);
+    }
+    if (group === 'switch') {
+      // Off-state RMS current squared is Poff / Roff. Only the remaining
+      // mean square current contributes to the channel's on-state loss.
+      const {off, on} = deviceModels.get(model.modelName);
+      near(ref+' channel W', x.stageW, on*(x.rmsA**2 - x.numericalW/off), 1e-10);
+    }
+    if (group === 'storage') {
+      near(ref+' ideal loss W', x.lossW, 0, 1e-12);
+      const esr = byRef.get('R_S_'+ref.slice(2));
+      if (esr) {
+        near(ref+' series RMS A', x.rmsA, esr.rmsA, 1e-10);
+        near(ref+' series peak A', x.peakA, esr.peakA, 1e-10);
+      }
+    }
+  }
+  near('parts stage sum W', sum('stageW'), p.stageW, 1e-9);
+  near('parts numerical sum W', sum('numericalW'), p.numericalW, 1e-9);
+  near('total from parts W', sum('lossW')+p.feedbackW+p.residualW, p.lossW, 1e-9);
+  near('winding voltage consistency', byRef.get('R_NUM1').peakV, byRef.get('L_IM').peakV, 0.0001);
+  near('winding shunt W', byRef.get('R_NUM1').lossW, p.windingW, 1e-11);
+  near('off paths W', sum('numericalW', x=>x.group==='switch'), p.switchOffW, 1e-10);
+  near('blocked paths W', sum('numericalW', x=>x.group==='diode'), p.blockingW, 1e-10);
+  near('resistance loss W', sum('stageW', x=>x.group==='resistor'), p.passiveW, 1e-10);
+
+  const t = stress[name], pri = kind === 'bridge' ? 'R_R10' : 'R_S_IP';
+  const rms = (ref, target) => near(ref+' RMS A', byRef.get(ref).rmsA, target, 5e-5);
+  rms(pri,t.primary);
+  near(pri+' peak A', byRef.get(pri).peakA, t.peak, 5e-5);
+  rms('L_IL',t.choke);
+  rms('C_VC',t.cap);
+  near('C_VC excludes ESR', byRef.get('C_VC').maxV, t.capV, 2e-5);
+  near('L_IL excludes series resistance', byRef.get('L_IL').maxV, t.chokeV, .001);
+  near('S_QA blocking V', byRef.get('S_QA').maxV, t.qaV, .001);
+  for (const leg of 'ABCD') {
+    const q = 'S_Q'+leg, rev = '!R_REV_Q'+leg, first = 'AB'.includes(leg);
+    rms(q, first ? t.switchA : t.switchC);
+    rms(rev, first ? t.reverseA : t.reverseC);
+    near(rev+' minimum V', byRef.get(rev).minV, -byRef.get(q).maxV, 1e-9);
+    near(rev+' maximum V', byRef.get(rev).maxV, -byRef.get(q).minV, 1e-9);
+  }
+  for (const leg of 'AB') {
+    const rect = '!R_D'+leg, d = byRef.get(rect);
+    rms('L_I'+leg,t.secondary);
+    rms(rect,t.secondary);
+    // Each diode conducts about 5 A on average. Forward current through
+    // 10 milliohms adds to the 0.5 V knee. Negative voltage is reverse bias.
+    near(rect+' reverse blocking V', d.minV, -t.rectR, 0.001);
+    near(rect+' forward peak V', d.maxV, t.rectF, 1e-6);
+    near(rect+' conduction W', d.stageW, 2.5+0.01*t.secondary**2, 0.0002);
+  }
+  // The two center-tapped legs must agree after half-cycle translation.
+  near('matched rectifier blocking V', byRef.get('!R_DA').minV, byRef.get('!R_DB').minV, 1e-5);
+}
+
 
 function exercise(row) {
   const {name, kind, vin, id} = row;
@@ -157,12 +273,16 @@ function exercise(row) {
   // Check that this baseline uses the same source convention as Parts stress.
   near('source mean W', studio.inputW, vin*e.Iin(), 25e-6);
   near('VC against SIMPLIS V', exported.vcV, row.vc, 25e-6);
-  if (row.predictionW !== undefined) near('export prediction W', exported.inputW, row.predictionW, 0.0001);
-  if (row.pin !== null) near('SIMPLIS input W', exported.inputW, row.pin, 0.002);
+  near('export prediction W', exported.inputW, row.predictionW, 0.0001);
+  near('SIMPLIS input W', exported.inputW, row.pin, 0.002);
+  near('SIMPLIS dissipation W', exported.lossW, row.dissipation, 0.002);
+  assert.equal(exported.efficiencyPct.toFixed(2), row.efficiency.toFixed(2), 'displayed SIMPLIS efficiency');
   const expectedBias = vin === 350 ? (kind === 'bridge' ? 10.131 : 12.2488) : (kind === 'bridge' ? 0.04093 : 0.04817);
   for (const p of [studio, exported]) near('bias mW', p.tieW*1e3, expectedBias, expectedBias*0.001);
+  checkComponents(row, net, exported);
   if (process.env.BRIDGE_JSON === '1') {
     console.log(JSON.stringify({name, id, studio, exported, windingEstimate, observedInputW:row.pin,
+      observedOutputW:50, observedLossW:row.dissipation, observedEfficiencyPct:row.efficiency,
       fx:ac.fx, pm:ac.pm, gm:gm.db, phaseCross:gm.f, duty:e.D,
       preRipple:y.vo.reduce((x,a,i)=>y.t[i]<0?Math.max(x,a):x,-Infinity)
                 -y.vo.reduce((x,a,i)=>y.t[i]<0?Math.min(x,a):x,Infinity),
@@ -170,7 +290,8 @@ function exercise(row) {
     return;
   }
   console.log(`PASS ${name} ${id}   ${ac.fx.toFixed(2)} Hz   ${ac.pm.toFixed(3)}°   ${gm.db.toFixed(4)} dB` +
-    `   peak ${y.vo[hi].toFixed(7)} V   Studio ${studio.inputW.toFixed(6)} W   export prediction ${exported.inputW.toFixed(6)} W   measured ${row.pin === null ? 'pending' : row.pin+' W'}`);
+    `   peak ${y.vo[hi].toFixed(7)} V   Studio ${studio.inputW.toFixed(6)} W   export prediction ${exported.inputW.toFixed(6)} W   measured ${row.pin} W` +
+    `   loss ${exported.lossW.toFixed(6)} W   efficiency ${exported.efficiencyPct.toFixed(2)}%`);
 }
 
 for (const row of cases) {
