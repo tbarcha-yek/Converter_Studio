@@ -1,4 +1,4 @@
-Converter Studio Preview 13.3.1  |  Full-bridge validation
+Converter Studio Preview 13.3.2  |  Full-bridge validation
 
 Start with A, then B. If the nominal pair agrees, use C and D to check the
 high-voltage bridge losses. All four use the Studio switching model, a
@@ -18,12 +18,12 @@ The original projects, schematics and POP templates retain their revision
 IDs. Component_predictions.csv contains model results for the 102 individual
 elements. Individual semiconductor readings still require native testing.
 B has been regenerated in 13.3.1. The archived A, C and D sheets retain their
-original symbols. Re-export those cases in 13.3.1 to use the new power ports.
+original symbols. Re-export those cases in 13.3.2 to use the new power ports.
 
 1. Load a matched pair
 
 Extract the branch ZIP to a short, writable path. Open the root file
-Converter_Studio_Preview_11.html in a browser and confirm Preview 13.3.1.
+Converter_Studio_Preview_11.html in a browser and confirm Preview 13.3.2.
 Choose Project > Open project and select the case's .cstudio file. Open
 SIMPLIS on the left rail. Check the input, 10 A load, Studio model, port B
 (Divider, OUT), Raw return, 0.5 times switching frequency, 200 points per
@@ -173,8 +173,9 @@ bridges with resistive loads. Treat both power columns as simulations.
   4. In Studio open the matching .cstudio file. Check revision 0FA77F06
      and 22 V / 10 A. Choose SIMPLIS > Compare components > Import Average
      Power Report. Paste the table and click Import report, or open the
-     tab-separated text file. Each successful import replaces component
-     readings. Verify line, load, revision and averaging window yourself.
+     tab-separated text file. The header is optional. Both MeanPower and
+     Mean Power work. Each successful import replaces component readings.
+     Verify line, load, revision and averaging window yourself.
   5. Confirm the conditions in Component stress & loss. Compare the ten
      semiconductor branches and the ten resistor rows. Save component CSV
      retains reported watts, manual edits, signed L/C means and missing
@@ -194,7 +195,7 @@ losses provide a balance check. They cannot allocate losses to missing
 devices. Zero and unavailable differ. Signed means on ideal L and C
 diagnose energy change and integration error.
 
-In Preview 13.3.1 each switch has three visible pins (P, N, C). Its call
+Since Preview 13.3.1 each switch has three visible pins (P, N, C). Its call
 passes the parent circuit ground as a fourth electrical connection. The
 switch compares C to CREF. The schematic and flat netlist use the same
 control polarity, model and initial state. This applies to S_TT as well

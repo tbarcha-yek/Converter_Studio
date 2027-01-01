@@ -125,6 +125,21 @@ def test_report(page, dialog, name):
     def close(a, b):
         assert abs(float(a)-b) <= abs(b)*1e-12, (a, b)
 
+    # Preserve the first measurement for clipboard, display and headerless formats.
+    for header in ['Reference\tMeanPower\r\n', 'Reference MeanPower\n',
+                   '\ufeffReference\tMeanPower [W]\r\n', 'Reference\tMean Power\n', '']:
+        apply(header+'S_QA\t127m\r\nPWL_DA\t2.6\r\n')
+        assert not text.is_visible(), (header, panel.locator('.pr-error').inner_text())
+        assert '2 losses' in summary.inner_text()
+        close(by_ref('S_QA').input_value(), .127)
+        close(by_ref('PWL_DA').input_value(), 2.6)
+    for bad, reason in [('Reference\tMeanPower\nReference Mean Power\nS_QA 1', 'one table'),
+                        ('Reference\tMeanPower\nS_QA 1mV', 'on line 2'),
+                        ('Reference\tMeanPowerX\nS_QA 1', 'on line 1'),
+                        ('Reference\tMeanPower', 'No supported power readings')]:
+        apply(bad)
+        assert reason in panel.locator('.pr-error').inner_text(), bad
+        close(by_ref('S_QA').input_value(), .127)
     apply('\ufeffPower in devices\n\n'+raw)
     assert not text.is_visible(), panel.locator('.pr-error').inner_text()
     assert '10 losses · 10 unavailable · 0 missing' in summary.inner_text(), summary.inner_text()
@@ -175,7 +190,8 @@ def test_report(page, dialog, name):
         close(by_ref(key).input_value(),value)
     assert not by_ref('R_S_IA').input_value()
     assert 'Incomplete terminal pair' in summary.inner_text()
-    complete=raw
+    complete=raw.replace('Reference\tMean Power', 'Reference\tMeanPower')
+    assert complete.startswith('Reference\tMeanPower\n')
     for ref in ['S_QA','S_QB','S_QC','S_QD','PWL_DA','PWL_DB','PWL_REV_QA','PWL_REV_QB','PWL_REV_QC','PWL_REV_QD']:
         complete=complete.replace(ref+'\tNot available', ref+'\t0.25')
     open_report.click()
@@ -211,7 +227,7 @@ with sync_playwright() as pw:
     p.set_default_timeout(180000)
     errors = []
     p.goto(html.as_uri())
-    assert p.title().endswith('Preview 13.3.1')
+    assert p.title().endswith('Preview 13.3.2')
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('console', lambda m: print(m.type, m.text[:130]) if m.type == 'error' else None)
     for name, i, o in [
