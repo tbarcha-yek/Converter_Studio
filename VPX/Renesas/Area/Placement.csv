@@ -1,0 +1,523 @@
+﻿Rail,Block X mm,Block Y mm,Ref,Fitted,MPN,Role,Planning case,Center X mm from left,Center Y mm from top,Allocated X mm,Allocated Y mm,Allocated area mm2,Basis for allowance,Source URL
+6V_IBC,96,44,U101,1,ISL73847SEHMF,Controller,CDFP24,14,17.5,26,17,442,K24.A p50. Max 15.49 mm length. Allow full unformed leads ~24.6 mm tip to tip. Confirm formed leads.,https://www.renesas.com/en/document/dst/isl73847seh-datasheet
+6V_IBC,96,44,C101,1,Select to specification,Controller bias,1210,3.6,6.5,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+6V_IBC,96,44,C102,1,Select to specification,Controller bypass,0603,8.3,6.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C103,1,Select to specification,VCC bypass,0805,12.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,C105,1,Select to specification,Soft start,1206,17,6.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+6V_IBC,96,44,C106,1,Select to specification,Reference,0805,22.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R101,1,Select to specification,FS,0603,2.4,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R102,1,Select to specification,SLOPE,0603,5.6,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C104,1,Select to specification,SLOPE filter,0603,8.8,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R103,1,Select to specification,SYNC output,0603,12.000000000000002,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R106,1,Select to specification,PG pullup,0603,15.200000000000001,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R107,1,Select to specification,FLT pullup,0603,2.4,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R108,1,Select to specification,EN default,0603,5.6,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R109,1,Select to specification,IMON,0603,8.8,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C107,1,Select to specification,IMON filter,0603,12.000000000000002,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R104,1,Select to specification,PWM default,0603,25.5,5.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R119,1,Select to specification,ISEN R,0603,12.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C119,1,Select to specification,ISEN C,0805,16.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R105,1,Select to specification,PWM default,0603,25.5,7.9,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R129,1,Select to specification,ISEN R,0603,20.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C130,1,Select to specification,ISEN C,0805,24.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,C110,1,Select to specification,Input bulk,Radial 10x13,21.5,37.4,11.6,11.6,134.56,"Assumed 10 mm diameter polymer body, height approx. 13 mm. Check maximum VPX keep-in.",
+6V_IBC,96,44,R110,1,Select to specification,Feedback top,0603,2.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R111,1,Select to specification,Feedback bottom,0603,5.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R113,1,Select to specification,COMP R,0603,9.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C109,1,Select to specification,COMP pole,0603,12.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C108,1,Select to specification,COMP C,1206,3.8,36.0,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+6V_IBC,96,44,U111,1,ISL73041SEHML,Driver,CLCC16,39,11.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+6V_IBC,96,44,R114,1,Select to specification,UGH,0805,46.3,8.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R115,1,Select to specification,UGL,0805,46.3,10.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R116,1,Select to specification,LGH,0805,46.3,12.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R117,1,Select to specification,LGL,0805,46.3,15.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,Q101,1,EPC7066PCSH,High side,PQFN3.3,50.9,9.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+6V_IBC,96,44,Q102,1,EPC7066PCSH,Low side,PQFN3.3,50.9,14.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+6V_IBC,96,44,L101,1,XGL1060-332MEC,Phase inductor,XGL1060,60.2,11.2,13,12,156,Coilcraft Doc. 1735-3. Confirm pad and body clearances. Start lead goes to SW.,https://www.coilcraft.com/getmedia/b24aa5e0-05f1-4cd0-a832-a78b6259fe6e/xgl1060.pdf
+6V_IBC,96,44,R118,1,Select to specification,Shunt,2512,71.8,11.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+6V_IBC,96,44,C120,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,C121,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,C122,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,C123,1,Select to specification,Input bypass,0603,50.5,5.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C124,1,Select to specification,Driver bias,1210,38.7,2.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+6V_IBC,96,44,C125,1,Select to specification,Driver bypass,0603,37,5.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C126,1,Select to specification,AVCC bypass,0805,31.6,7.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,C127,1,Select to specification,PVCC bypass,1206,40.7,18.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+6V_IBC,96,44,R120,1,Select to specification,PVCC top,0603,35.8,18,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R121,1,Select to specification,PVCC bottom,0603,35.8,20.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C128,1,Select to specification,Bootstrap,0805,44.6,5.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R122,1,Select to specification,RDU,0603,31.5,10.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R123,1,Select to specification,RDL,0603,31.5,13.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C129,1,Select to specification,FLT filter,0603,31.5,15.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,U112,1,ISL73041SEHML,Driver,CLCC16,39,33.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+6V_IBC,96,44,R124,1,Select to specification,UGH,0805,46.3,30.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R125,1,Select to specification,UGL,0805,46.3,32.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R126,1,Select to specification,LGH,0805,46.3,34.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R127,1,Select to specification,LGL,0805,46.3,37.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,Q103,1,EPC7066PCSH,High side,PQFN3.3,50.9,31.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+6V_IBC,96,44,Q104,1,EPC7066PCSH,Low side,PQFN3.3,50.9,36.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+6V_IBC,96,44,L102,1,XGL1060-332MEC,Phase inductor,XGL1060,60.2,33.2,13,12,156,Coilcraft Doc. 1735-3. Confirm pad and body clearances. Start lead goes to SW.,https://www.coilcraft.com/getmedia/b24aa5e0-05f1-4cd0-a832-a78b6259fe6e/xgl1060.pdf
+6V_IBC,96,44,R128,1,Select to specification,Shunt,2512,71.8,33.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+6V_IBC,96,44,C131,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,C132,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,C133,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,C134,1,Select to specification,Input bypass,0603,50.5,27.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C135,1,Select to specification,Driver bias,1210,38.7,24.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+6V_IBC,96,44,C136,1,Select to specification,Driver bypass,0603,37,27.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C137,1,Select to specification,AVCC bypass,0805,31.6,29.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,C138,1,Select to specification,PVCC bypass,1206,40.7,40.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+6V_IBC,96,44,R130,1,Select to specification,PVCC top,0603,35.8,40,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R131,1,Select to specification,PVCC bottom,0603,35.8,42.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C139,1,Select to specification,Bootstrap,0805,44.6,27.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+6V_IBC,96,44,R132,1,Select to specification,RDU,0603,31.5,32.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,R133,1,Select to specification,RDL,0603,31.5,35.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C140,1,Select to specification,FLT filter,0603,31.5,37.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+6V_IBC,96,44,C111,1,T541X157M016AH6620,Output bulk,T541X,82.8,6.5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+6V_IBC,96,44,C112,1,T541X157M016AH6620,Output bulk,T541X,82.8,16.5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+6V_IBC,96,44,C113,1,T541X157M016AH6620,Output bulk,T541X,82.8,26.5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+6V_IBC,96,44,C114,1,T541X157M016AH6620,Output bulk,T541X,82.8,36.5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+6V_IBC,96,44,C115,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,6.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,C116,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,16.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,C117,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,26.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,C118,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,36.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+6V_IBC,96,44,R112,1,Select to specification,Kelvin return,0603,92.4,42,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,U201,1,ISL73847SEHMF,Controller,CDFP24,14,17.5,26,17,442,K24.A p50. Max 15.49 mm length. Allow full unformed leads ~24.6 mm tip to tip. Confirm formed leads.,https://www.renesas.com/en/document/dst/isl73847seh-datasheet
+3V3,96,44,C201,1,Select to specification,Controller bias,1210,3.6,6.5,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+3V3,96,44,C202,1,Select to specification,Controller bypass,0603,8.3,6.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C203,1,Select to specification,VCC bypass,0805,12.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,C205,1,Select to specification,Soft start,1206,17,6.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+3V3,96,44,C206,1,Select to specification,Reference,0805,22.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R201,1,Select to specification,FS,0603,2.4,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R202,1,Select to specification,SLOPE,0603,5.6,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C204,1,Select to specification,SLOPE filter,0603,8.8,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R203,1,Select to specification,SYNC output,0603,12.000000000000002,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R206,1,Select to specification,PG pullup,0603,15.200000000000001,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R207,1,Select to specification,FLT pullup,0603,2.4,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R208,1,Select to specification,EN default,0603,5.6,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R209,1,Select to specification,IMON,0603,8.8,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C207,1,Select to specification,IMON filter,0603,12.000000000000002,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R204,1,Select to specification,PWM default,0603,25.5,5.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R219,1,Select to specification,ISEN R,0603,12.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C218,1,Select to specification,ISEN C,0805,16.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R205,1,Select to specification,PWM default,0603,25.5,7.9,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R229,1,Select to specification,ISEN R,0603,20.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C229,1,Select to specification,ISEN C,0805,24.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,C210,1,Select to specification,Input bulk,Radial 10x13,21.5,37.4,11.6,11.6,134.56,"Assumed 10 mm diameter polymer body, height approx. 13 mm. Check maximum VPX keep-in.",
+3V3,96,44,R210,1,Select to specification,Feedback top,0603,2.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R211,1,Select to specification,Feedback bottom,0603,5.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R213,1,Select to specification,COMP R,0603,9.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C209,1,Select to specification,COMP pole,0603,12.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C208,1,Select to specification,COMP C,1206,3.8,36.0,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+3V3,96,44,U211,1,ISL73041SEHML,Driver,CLCC16,39,11.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+3V3,96,44,R214,1,Select to specification,UGH,0805,46.3,8.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R215,1,Select to specification,UGL,0805,46.3,10.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R216,1,Select to specification,LGH,0805,46.3,12.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R217,1,Select to specification,LGL,0805,46.3,15.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,Q201,1,EPC7066PCSH,High side,PQFN3.3,50.9,9.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+3V3,96,44,Q202,1,EPC7066PCSH,Low side,PQFN3.3,50.9,14.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+3V3,96,44,L201,1,XGL1060-152MEC,Phase inductor,XGL1060,60.2,11.2,13,12,156,Coilcraft Doc. 1735-3. Confirm pad and body clearances. Start lead goes to SW.,https://www.coilcraft.com/getmedia/b24aa5e0-05f1-4cd0-a832-a78b6259fe6e/xgl1060.pdf
+3V3,96,44,R218,1,Select to specification,Shunt,2512,71.8,11.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+3V3,96,44,C219,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,C220,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,C221,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,C222,1,Select to specification,Input bypass,0603,50.5,5.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C223,1,Select to specification,Driver bias,1210,38.7,2.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+3V3,96,44,C224,1,Select to specification,Driver bypass,0603,37,5.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C225,1,Select to specification,AVCC bypass,0805,31.6,7.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,C226,1,Select to specification,PVCC bypass,1206,40.7,18.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+3V3,96,44,R220,1,Select to specification,PVCC top,0603,35.8,18,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R221,1,Select to specification,PVCC bottom,0603,35.8,20.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C227,1,Select to specification,Bootstrap,0805,44.6,5.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R222,1,Select to specification,RDU,0603,31.5,10.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R223,1,Select to specification,RDL,0603,31.5,13.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C228,1,Select to specification,FLT filter,0603,31.5,15.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,U212,1,ISL73041SEHML,Driver,CLCC16,39,33.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+3V3,96,44,R224,1,Select to specification,UGH,0805,46.3,30.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R225,1,Select to specification,UGL,0805,46.3,32.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R226,1,Select to specification,LGH,0805,46.3,34.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R227,1,Select to specification,LGL,0805,46.3,37.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,Q203,1,EPC7066PCSH,High side,PQFN3.3,50.9,31.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+3V3,96,44,Q204,1,EPC7066PCSH,Low side,PQFN3.3,50.9,36.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+3V3,96,44,L202,1,XGL1060-152MEC,Phase inductor,XGL1060,60.2,33.2,13,12,156,Coilcraft Doc. 1735-3. Confirm pad and body clearances. Start lead goes to SW.,https://www.coilcraft.com/getmedia/b24aa5e0-05f1-4cd0-a832-a78b6259fe6e/xgl1060.pdf
+3V3,96,44,R228,1,Select to specification,Shunt,2512,71.8,33.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+3V3,96,44,C230,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,C231,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,C232,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,C233,1,Select to specification,Input bypass,0603,50.5,27.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C234,1,Select to specification,Driver bias,1210,38.7,24.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+3V3,96,44,C235,1,Select to specification,Driver bypass,0603,37,27.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C236,1,Select to specification,AVCC bypass,0805,31.6,29.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,C237,1,Select to specification,PVCC bypass,1206,40.7,40.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+3V3,96,44,R230,1,Select to specification,PVCC top,0603,35.8,40,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R231,1,Select to specification,PVCC bottom,0603,35.8,42.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C238,1,Select to specification,Bootstrap,0805,44.6,27.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+3V3,96,44,R232,1,Select to specification,RDU,0603,31.5,32.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,R233,1,Select to specification,RDL,0603,31.5,35.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C239,1,Select to specification,FLT filter,0603,31.5,37.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+3V3,96,44,C211,1,T541X337M010AH6610,Output bulk,T541X,82.8,6.5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+3V3,96,44,C212,1,T541X337M010AH6610,Output bulk,T541X,82.8,16.5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+3V3,96,44,C213,1,T541X337M010AH6610,Output bulk,T541X,82.8,26.5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+3V3,96,44,C214,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,6.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,C215,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,16.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,C216,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,26.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,C217,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,36.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+3V3,96,44,R212,1,Select to specification,Kelvin return,0603,92.4,42,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,U301,1,ISL73847SEHMF,Controller,CDFP24,14,17.5,26,17,442,K24.A p50. Max 15.49 mm length. Allow full unformed leads ~24.6 mm tip to tip. Confirm formed leads.,https://www.renesas.com/en/document/dst/isl73847seh-datasheet
+2V5,96,44,C301,1,Select to specification,Controller bias,1210,3.6,6.5,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+2V5,96,44,C302,1,Select to specification,Controller bypass,0603,8.3,6.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C303,1,Select to specification,VCC bypass,0805,12.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,C305,1,Select to specification,Soft start,1206,17,6.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+2V5,96,44,C306,1,Select to specification,Reference,0805,22.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R301,1,Select to specification,FS,0603,2.4,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R302,1,Select to specification,SLOPE,0603,5.6,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C304,1,Select to specification,SLOPE filter,0603,8.8,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R303,1,Select to specification,SYNC output,0603,12.000000000000002,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R306,1,Select to specification,PG pullup,0603,15.200000000000001,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R307,1,Select to specification,FLT pullup,0603,2.4,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R308,1,Select to specification,EN default,0603,5.6,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R309,1,Select to specification,IMON,0603,8.8,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C307,1,Select to specification,IMON filter,0603,12.000000000000002,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R304,1,Select to specification,PWM default,0603,25.5,5.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R319,1,Select to specification,ISEN R,0603,12.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C317,1,Select to specification,ISEN C,0805,16.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R305,1,Select to specification,PWM default,0603,25.5,7.9,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R329,1,Select to specification,ISEN R,0603,20.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C328,1,Select to specification,ISEN C,0805,24.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,C310,1,Select to specification,Input bulk,Radial 10x13,21.5,37.4,11.6,11.6,134.56,"Assumed 10 mm diameter polymer body, height approx. 13 mm. Check maximum VPX keep-in.",
+2V5,96,44,R310,1,Select to specification,Feedback top,0603,2.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R311,1,Select to specification,Feedback bottom,0603,5.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R313,1,Select to specification,COMP R,0603,9.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C309,1,Select to specification,COMP pole,0603,12.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C308,1,Select to specification,COMP C,1206,3.8,36.0,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+2V5,96,44,U311,1,ISL73041SEHML,Driver,CLCC16,39,11.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+2V5,96,44,R314,1,Select to specification,UGH,0805,46.3,8.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R315,1,Select to specification,UGL,0805,46.3,10.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R316,1,Select to specification,LGH,0805,46.3,12.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R317,1,Select to specification,LGL,0805,46.3,15.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,Q301,1,EPC7066PCSH,High side,PQFN3.3,50.9,9.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+2V5,96,44,Q302,1,EPC7066PCSH,Low side,PQFN3.3,50.9,14.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+2V5,96,44,L301,1,XGL1060-152MEC,Phase inductor,XGL1060,60.2,11.2,13,12,156,Coilcraft Doc. 1735-3. Confirm pad and body clearances. Start lead goes to SW.,https://www.coilcraft.com/getmedia/b24aa5e0-05f1-4cd0-a832-a78b6259fe6e/xgl1060.pdf
+2V5,96,44,R318,1,Select to specification,Shunt,2512,71.8,11.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+2V5,96,44,C318,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,C319,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,C320,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,C321,1,Select to specification,Input bypass,0603,50.5,5.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C322,1,Select to specification,Driver bias,1210,38.7,2.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+2V5,96,44,C323,1,Select to specification,Driver bypass,0603,37,5.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C324,1,Select to specification,AVCC bypass,0805,31.6,7.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,C325,1,Select to specification,PVCC bypass,1206,40.7,18.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+2V5,96,44,R320,1,Select to specification,PVCC top,0603,35.8,18,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R321,1,Select to specification,PVCC bottom,0603,35.8,20.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C326,1,Select to specification,Bootstrap,0805,44.6,5.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R322,1,Select to specification,RDU,0603,31.5,10.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R323,1,Select to specification,RDL,0603,31.5,13.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C327,1,Select to specification,FLT filter,0603,31.5,15.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,U312,1,ISL73041SEHML,Driver,CLCC16,39,33.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+2V5,96,44,R324,1,Select to specification,UGH,0805,46.3,30.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R325,1,Select to specification,UGL,0805,46.3,32.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R326,1,Select to specification,LGH,0805,46.3,34.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R327,1,Select to specification,LGL,0805,46.3,37.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,Q303,1,EPC7066PCSH,High side,PQFN3.3,50.9,31.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+2V5,96,44,Q304,1,EPC7066PCSH,Low side,PQFN3.3,50.9,36.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+2V5,96,44,L302,1,XGL1060-152MEC,Phase inductor,XGL1060,60.2,33.2,13,12,156,Coilcraft Doc. 1735-3. Confirm pad and body clearances. Start lead goes to SW.,https://www.coilcraft.com/getmedia/b24aa5e0-05f1-4cd0-a832-a78b6259fe6e/xgl1060.pdf
+2V5,96,44,R328,1,Select to specification,Shunt,2512,71.8,33.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+2V5,96,44,C329,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,C330,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,C331,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,C332,1,Select to specification,Input bypass,0603,50.5,27.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C333,1,Select to specification,Driver bias,1210,38.7,24.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+2V5,96,44,C334,1,Select to specification,Driver bypass,0603,37,27.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C335,1,Select to specification,AVCC bypass,0805,31.6,29.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,C336,1,Select to specification,PVCC bypass,1206,40.7,40.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+2V5,96,44,R330,1,Select to specification,PVCC top,0603,35.8,40,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R331,1,Select to specification,PVCC bottom,0603,35.8,42.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C337,1,Select to specification,Bootstrap,0805,44.6,27.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+2V5,96,44,R332,1,Select to specification,RDU,0603,31.5,32.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,R333,1,Select to specification,RDL,0603,31.5,35.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C338,1,Select to specification,FLT filter,0603,31.5,37.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+2V5,96,44,C311,1,T541X477M006AH6730,Output bulk,T541X,82.8,6.5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+2V5,96,44,C312,1,T541X477M006AH6730,Output bulk,T541X,82.8,16.5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+2V5,96,44,C313,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,6.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,C314,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,16.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,C315,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,26.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,C316,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,36.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+2V5,96,44,R312,1,Select to specification,Kelvin return,0603,92.4,42,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,U401,1,ISL73847SEHMF,Controller,CDFP24,14,17.5,26,17,442,K24.A p50. Max 15.49 mm length. Allow full unformed leads ~24.6 mm tip to tip. Confirm formed leads.,https://www.renesas.com/en/document/dst/isl73847seh-datasheet
+1V2,96,44,C401,1,Select to specification,Controller bias,1210,3.6,6.5,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+1V2,96,44,C402,1,Select to specification,Controller bypass,0603,8.3,6.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C403,1,Select to specification,VCC bypass,0805,12.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,C405,1,Select to specification,Soft start,1206,17,6.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+1V2,96,44,C406,1,Select to specification,Reference,0805,22.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R401,1,Select to specification,FS,0603,2.4,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R402,1,Select to specification,SLOPE,0603,5.6,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C404,1,Select to specification,SLOPE filter,0603,8.8,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R403,1,Select to specification,SYNC output,0603,12.000000000000002,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R406,1,Select to specification,PG pullup,0603,15.200000000000001,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R407,1,Select to specification,FLT pullup,0603,2.4,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R408,1,Select to specification,EN default,0603,5.6,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R409,1,Select to specification,IMON,0603,8.8,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C407,1,Select to specification,IMON filter,0603,12.000000000000002,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R404,1,Select to specification,PWM default,0603,25.5,5.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R419,1,Select to specification,ISEN R,0603,12.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C421,1,Select to specification,ISEN C,0805,16.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R405,1,Select to specification,PWM default,0603,25.5,7.9,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R429,1,Select to specification,ISEN R,0603,20.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C432,1,Select to specification,ISEN C,0805,24.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,C410,1,Select to specification,Input bulk,Radial 10x13,21.5,37.4,11.6,11.6,134.56,"Assumed 10 mm diameter polymer body, height approx. 13 mm. Check maximum VPX keep-in.",
+1V2,96,44,R410,1,Select to specification,Feedback top,0603,2.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R411,1,Select to specification,Feedback bottom,0603,5.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R413,1,Select to specification,COMP R,0603,9.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C409,1,Select to specification,COMP pole,0603,12.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C408,1,Select to specification,COMP C,1206,3.8,36.0,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+1V2,96,44,U411,1,ISL73041SEHML,Driver,CLCC16,39,11.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+1V2,96,44,R414,1,Select to specification,UGH,0805,46.3,8.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R415,1,Select to specification,UGL,0805,46.3,10.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R416,1,Select to specification,LGH,0805,46.3,12.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R417,1,Select to specification,LGL,0805,46.3,15.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,Q401,1,EPC7066PCSH,High side,PQFN3.3,50.9,9.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+1V2,96,44,Q402,1,EPC7066PCSH,Low side,PQFN3.3,50.9,14.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+1V2,96,44,L401,1,XGL1060-102MEC,Phase inductor,XGL1060,60.2,11.2,13,12,156,Coilcraft Doc. 1735-3. Confirm pad and body clearances. Start lead goes to SW.,https://www.coilcraft.com/getmedia/b24aa5e0-05f1-4cd0-a832-a78b6259fe6e/xgl1060.pdf
+1V2,96,44,R418,1,Select to specification,Shunt,2512,71.8,11.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+1V2,96,44,C422,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,C423,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,C424,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,C425,1,Select to specification,Input bypass,0603,50.5,5.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C426,1,Select to specification,Driver bias,1210,38.7,2.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+1V2,96,44,C427,1,Select to specification,Driver bypass,0603,37,5.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C428,1,Select to specification,AVCC bypass,0805,31.6,7.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,C429,1,Select to specification,PVCC bypass,1206,40.7,18.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+1V2,96,44,R420,1,Select to specification,PVCC top,0603,35.8,18,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R421,1,Select to specification,PVCC bottom,0603,35.8,20.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C430,1,Select to specification,Bootstrap,0805,44.6,5.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R422,1,Select to specification,RDU,0603,31.5,10.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R423,1,Select to specification,RDL,0603,31.5,13.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C431,1,Select to specification,FLT filter,0603,31.5,15.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,U412,1,ISL73041SEHML,Driver,CLCC16,39,33.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+1V2,96,44,R424,1,Select to specification,UGH,0805,46.3,30.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R425,1,Select to specification,UGL,0805,46.3,32.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R426,1,Select to specification,LGH,0805,46.3,34.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R427,1,Select to specification,LGL,0805,46.3,37.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,Q403,1,EPC7066PCSH,High side,PQFN3.3,50.9,31.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+1V2,96,44,Q404,1,EPC7066PCSH,Low side,PQFN3.3,50.9,36.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+1V2,96,44,L402,1,XGL1060-102MEC,Phase inductor,XGL1060,60.2,33.2,13,12,156,Coilcraft Doc. 1735-3. Confirm pad and body clearances. Start lead goes to SW.,https://www.coilcraft.com/getmedia/b24aa5e0-05f1-4cd0-a832-a78b6259fe6e/xgl1060.pdf
+1V2,96,44,R428,1,Select to specification,Shunt,2512,71.8,33.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+1V2,96,44,C433,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,C434,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,C435,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,C436,1,Select to specification,Input bypass,0603,50.5,27.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C437,1,Select to specification,Driver bias,1210,38.7,24.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+1V2,96,44,C438,1,Select to specification,Driver bypass,0603,37,27.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C439,1,Select to specification,AVCC bypass,0805,31.6,29.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,C440,1,Select to specification,PVCC bypass,1206,40.7,40.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+1V2,96,44,R430,1,Select to specification,PVCC top,0603,35.8,40,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R431,1,Select to specification,PVCC bottom,0603,35.8,42.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C441,1,Select to specification,Bootstrap,0805,44.6,27.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+1V2,96,44,R432,1,Select to specification,RDU,0603,31.5,32.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,R433,1,Select to specification,RDL,0603,31.5,35.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C442,1,Select to specification,FLT filter,0603,31.5,37.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+1V2,96,44,C411,1,T541X687M004AH6630,Output bulk,T541X,82.8,4,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+1V2,96,44,C412,1,T541X687M004AH6630,Output bulk,T541X,82.8,11,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+1V2,96,44,C413,1,T541X687M004AH6630,Output bulk,T541X,82.8,18,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+1V2,96,44,C414,1,T541X687M004AH6630,Output bulk,T541X,82.8,25,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+1V2,96,44,C415,1,T541X687M004AH6630,Output bulk,T541X,82.8,32,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+1V2,96,44,C416,1,T541X687M004AH6630,Output bulk,T541X,82.8,39,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+1V2,96,44,C417,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,6.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,C418,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,16.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,C419,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,26.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,C420,1,C3225X7R1E106K250AC,Output MLCC,1210,92.4,36.5,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+1V2,96,44,R412,1,Select to specification,Kelvin return,0603,92.4,42,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,U501,1,ISL73847SEHMF,Controller,CDFP24,14,17.5,26,17,442,K24.A p50. Max 15.49 mm length. Allow full unformed leads ~24.6 mm tip to tip. Confirm formed leads.,https://www.renesas.com/en/document/dst/isl73847seh-datasheet
+0V8,98,88,C501,1,Select to specification,Controller bias,1210,3.6,6.5,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+0V8,98,88,C502,1,Select to specification,Controller bypass,0603,8.3,6.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C503,1,Select to specification,VCC bypass,0805,12.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,C505,1,Select to specification,Soft start,1206,17,6.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+0V8,98,88,C506,1,Select to specification,Reference,0805,22.1,6.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R501,1,Select to specification,FS,0603,2.4,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R502,1,Select to specification,SLOPE,0603,5.6,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C504,1,Select to specification,SLOPE filter,0603,8.8,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R503,1,Select to specification,SYNC output,0603,12.000000000000002,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R506,1,Select to specification,PG pullup,0603,15.200000000000001,28.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R507,1,Select to specification,FLT pullup,0603,2.4,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R508,1,Select to specification,EN default,0603,5.6,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R509,1,Select to specification,IMON,0603,8.8,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C507,1,Select to specification,IMON filter,0603,12.000000000000002,30.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R504,1,Select to specification,PWM default,0603,25.5,5.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R529,1,Select to specification,ISEN R,0603,12.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C570,1,Select to specification,ISEN C,0805,16.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R505,1,Select to specification,PWM default,0603,25.5,7.9,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R539,1,Select to specification,ISEN R,0603,20.8,2.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C581,1,Select to specification,ISEN C,0805,24.4,2.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,C517,1,Select to specification,Input bulk,Radial 10x13,21.5,37.4,11.6,11.6,134.56,"Assumed 10 mm diameter polymer body, height approx. 13 mm. Check maximum VPX keep-in.",
+0V8,98,88,R519,1,Select to specification,Feedback top,0603,2.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R520,1,Select to specification,Feedback bottom,0603,5.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R522,1,Select to specification,COMP R,0603,9.4,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C516,1,Select to specification,COMP pole,0603,12.9,33.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C515,1,Select to specification,COMP C,1206,3.8,36.0,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+0V8,98,88,R523,1,Select to specification,FLT option,0603,9.6,36,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R565,1,Select to specification,Reference link,0603,13,36,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,U502,1,ISL73847SEHMF,Controller,CDFP24,14,61.5,26,17,442,K24.A p50. Max 15.49 mm length. Allow full unformed leads ~24.6 mm tip to tip. Confirm formed leads.,https://www.renesas.com/en/document/dst/isl73847seh-datasheet
+0V8,98,88,C508,1,Select to specification,Controller bias,1210,3.6,50.5,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+0V8,98,88,C509,1,Select to specification,Controller bypass,0603,8.3,50.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C510,1,Select to specification,VCC bypass,0805,12.1,50.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,C512,1,Select to specification,Soft start,1206,17,50.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+0V8,98,88,C513,1,Select to specification,Reference,0805,22.1,50.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R510,1,Select to specification,FS,0603,2.4,72.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R511,1,Select to specification,SLOPE,0603,5.6,72.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C511,1,Select to specification,SLOPE filter,0603,8.8,72.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R512,1,Select to specification,SYNC output,0603,12.000000000000002,72.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R515,1,Select to specification,PG pullup,0603,15.200000000000001,72.1,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R516,0,Select to specification,FLT pullup,0603,2.4,74.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R517,1,Select to specification,EN default,0603,5.6,74.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R518,1,Select to specification,IMON,0603,8.8,74.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C514,1,Select to specification,IMON filter,0603,12.000000000000002,74.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R513,1,Select to specification,PWM default,0603,25.5,49.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R549,1,Select to specification,ISEN R,0603,12.8,46.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C592,1,Select to specification,ISEN C,0805,16.4,46.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R514,1,Select to specification,PWM default,0603,25.5,51.9,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R559,1,Select to specification,ISEN R,0603,20.8,46.3,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C603,1,Select to specification,ISEN C,0805,24.4,46.3,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,U511,1,ISL73041SEHML,Driver,CLCC16,39,11.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+0V8,98,88,R524,1,Select to specification,UGH,0805,46.3,8.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R525,1,Select to specification,UGL,0805,46.3,10.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R526,1,Select to specification,LGH,0805,46.3,12.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R527,1,Select to specification,LGL,0805,46.3,15.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,Q501,1,EPC7066PCSH,High side,PQFN3.3,50.9,9.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+0V8,98,88,Q502,1,EPC7066PCSH,Low side,PQFN3.3,50.9,14.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+0V8,98,88,L501,1,XGL6060-221MEC,Phase inductor,XGL6060,57.8,11.2,8.2,8.2,67.24,"Coilcraft Doc. 1621-1, 6.51 x 6.71 mm nominal body. Start lead goes to SW.",https://www.coilcraft.com/getmedia/329fe97c-7311-4726-9bf3-37718f42b168/xgl6060.pdf
+0V8,98,88,R528,1,Select to specification,Shunt,2512,67,11.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+0V8,98,88,C571,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C572,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C573,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,2.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C574,1,Select to specification,Input bypass,0603,50.5,5.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C575,1,Select to specification,Driver bias,1210,38.7,2.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+0V8,98,88,C576,1,Select to specification,Driver bypass,0603,37,5.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C577,1,Select to specification,AVCC bypass,0805,31.6,7.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,C578,1,Select to specification,PVCC bypass,1206,40.7,18.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+0V8,98,88,R530,1,Select to specification,PVCC top,0603,35.8,18,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R531,1,Select to specification,PVCC bottom,0603,35.8,20.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C579,1,Select to specification,Bootstrap,0805,44.6,5.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R532,1,Select to specification,RDU,0603,31.5,10.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R533,1,Select to specification,RDL,0603,31.5,13.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C580,1,Select to specification,FLT filter,0603,31.5,15.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,U512,1,ISL73041SEHML,Driver,CLCC16,39,33.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+0V8,98,88,R534,1,Select to specification,UGH,0805,46.3,30.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R535,1,Select to specification,UGL,0805,46.3,32.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R536,1,Select to specification,LGH,0805,46.3,34.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R537,1,Select to specification,LGL,0805,46.3,37.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,Q503,1,EPC7066PCSH,High side,PQFN3.3,50.9,31.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+0V8,98,88,Q504,1,EPC7066PCSH,Low side,PQFN3.3,50.9,36.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+0V8,98,88,L502,1,XGL6060-221MEC,Phase inductor,XGL6060,57.8,33.2,8.2,8.2,67.24,"Coilcraft Doc. 1621-1, 6.51 x 6.71 mm nominal body. Start lead goes to SW.",https://www.coilcraft.com/getmedia/329fe97c-7311-4726-9bf3-37718f42b168/xgl6060.pdf
+0V8,98,88,R538,1,Select to specification,Shunt,2512,67,33.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+0V8,98,88,C582,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C583,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C584,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,24.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C585,1,Select to specification,Input bypass,0603,50.5,27.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C586,1,Select to specification,Driver bias,1210,38.7,24.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+0V8,98,88,C587,1,Select to specification,Driver bypass,0603,37,27.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C588,1,Select to specification,AVCC bypass,0805,31.6,29.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,C589,1,Select to specification,PVCC bypass,1206,40.7,40.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+0V8,98,88,R540,1,Select to specification,PVCC top,0603,35.8,40,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R541,1,Select to specification,PVCC bottom,0603,35.8,42.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C590,1,Select to specification,Bootstrap,0805,44.6,27.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R542,1,Select to specification,RDU,0603,31.5,32.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R543,1,Select to specification,RDL,0603,31.5,35.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C591,1,Select to specification,FLT filter,0603,31.5,37.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,U513,1,ISL73041SEHML,Driver,CLCC16,39,55.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+0V8,98,88,R544,1,Select to specification,UGH,0805,46.3,52.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R545,1,Select to specification,UGL,0805,46.3,54.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R546,1,Select to specification,LGH,0805,46.3,56.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R547,1,Select to specification,LGL,0805,46.3,59.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,Q505,1,EPC7066PCSH,High side,PQFN3.3,50.9,53.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+0V8,98,88,Q506,1,EPC7066PCSH,Low side,PQFN3.3,50.9,58.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+0V8,98,88,L503,1,XGL6060-221MEC,Phase inductor,XGL6060,57.8,55.2,8.2,8.2,67.24,"Coilcraft Doc. 1621-1, 6.51 x 6.71 mm nominal body. Start lead goes to SW.",https://www.coilcraft.com/getmedia/329fe97c-7311-4726-9bf3-37718f42b168/xgl6060.pdf
+0V8,98,88,R548,1,Select to specification,Shunt,2512,67,55.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+0V8,98,88,C593,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,46.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C594,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,46.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C595,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,46.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C596,1,Select to specification,Input bypass,0603,50.5,49.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C597,1,Select to specification,Driver bias,1210,38.7,46.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+0V8,98,88,C598,1,Select to specification,Driver bypass,0603,37,49.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C599,1,Select to specification,AVCC bypass,0805,31.6,51.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,C600,1,Select to specification,PVCC bypass,1206,40.7,62.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+0V8,98,88,R550,1,Select to specification,PVCC top,0603,35.8,62,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R551,1,Select to specification,PVCC bottom,0603,35.8,64.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C601,1,Select to specification,Bootstrap,0805,44.6,49.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R552,1,Select to specification,RDU,0603,31.5,54.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R553,1,Select to specification,RDL,0603,31.5,57.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C602,1,Select to specification,FLT filter,0603,31.5,59.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,U514,1,ISL73041SEHML,Driver,CLCC16,39,77.4,9.4,9.4,88.36,"J16.A p37, 0.300 inch body nominal with 0.008 inch tolerance. Keep four thermal pads at ground.",https://www.renesas.com/en/document/dst/isl73041seh-datasheet
+0V8,98,88,R554,1,Select to specification,UGH,0805,46.3,74.0,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R555,1,Select to specification,UGL,0805,46.3,76.4,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R556,1,Select to specification,LGH,0805,46.3,78.8,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R557,1,Select to specification,LGL,0805,46.3,81.2,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,Q507,1,EPC7066PCSH,High side,PQFN3.3,50.9,75.0,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+0V8,98,88,Q508,1,EPC7066PCSH,Low side,PQFN3.3,50.9,80.2,4.4,4.4,19.36,EPC7066PCSH nominal 3.3 mm square body. Allow room for local copper and via breakout.,https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf
+0V8,98,88,L504,1,XGL6060-221MEC,Phase inductor,XGL6060,57.8,77.2,8.2,8.2,67.24,"Coilcraft Doc. 1621-1, 6.51 x 6.71 mm nominal body. Start lead goes to SW.",https://www.coilcraft.com/getmedia/329fe97c-7311-4726-9bf3-37718f42b168/xgl6060.pdf
+0V8,98,88,R558,1,Select to specification,Shunt,2512,67,77.2,9,4.5,40.5,Shunt allowance with Kelvin pickoff. Confirm trace width and thermal spreading.,
+0V8,98,88,C604,1,C3225X7R1E106K250AC,Input MLCC,1210,45.0,68.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C605,1,C3225X7R1E106K250AC,Input MLCC,1210,51.3,68.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C606,1,C3225X7R1E106K250AC,Input MLCC,1210,57.6,68.4,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C607,1,Select to specification,Input bypass,0603,50.5,71.5,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C608,1,Select to specification,Driver bias,1210,38.7,68.4,5.6,3.6,20.16,Assumed 1210 allocation. Check effective ceramic capacitance at bias.,
+0V8,98,88,C609,1,Select to specification,Driver bypass,0603,37,71.45,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C610,1,Select to specification,AVCC bypass,0805,31.6,73.5,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,C611,1,Select to specification,PVCC bypass,1206,40.7,84.5,5.4,2.6,14.04,"Assumed 1206 allocation. Confirm soft-start, COMP and PVCC part size at specified values.",
+0V8,98,88,R560,1,Select to specification,PVCC top,0603,35.8,84,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R561,1,Select to specification,PVCC bottom,0603,35.8,86.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C612,1,Select to specification,Bootstrap,0805,44.6,71.45,3.6,2.1,7.56,Assumed 0805 allocation. Confirm pulse rating of gate resistors.,
+0V8,98,88,R562,1,Select to specification,RDU,0603,31.5,76.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,R563,1,Select to specification,RDL,0603,31.5,79.2,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C613,1,Select to specification,FLT filter,0603,31.5,81.7,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,
+0V8,98,88,C518,1,T541X687M004AH6630,Output bulk,T541X,78.5,5,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C519,1,T541X687M004AH6630,Output bulk,T541X,78.5,12,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C520,1,T541X687M004AH6630,Output bulk,T541X,78.5,19,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C521,1,T541X687M004AH6630,Output bulk,T541X,78.5,26,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C522,1,T541X687M004AH6630,Output bulk,T541X,78.5,33,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C523,1,T541X687M004AH6630,Output bulk,T541X,78.5,40,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C524,1,T541X687M004AH6630,Output bulk,T541X,78.5,47,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C525,1,T541X687M004AH6630,Output bulk,T541X,78.5,54,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C526,1,T541X687M004AH6630,Output bulk,T541X,78.5,61,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C527,1,T541X687M004AH6630,Output bulk,T541X,78.5,68,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C528,1,T541X687M004AH6630,Output bulk,T541X,78.5,75,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C529,1,T541X687M004AH6630,Output bulk,T541X,78.5,82,10.5,5.8,60.9,"KEMET T2077 Table 2, X case, Level A courtyard 10.22 x 5.60 mm.",https://content.kemet.com/datasheets/KEM_T2077_T540-541.pdf
+0V8,98,88,C530,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,2.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C531,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,6.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C532,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,11.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C533,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,15.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C534,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,19.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C535,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,23.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C536,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,28.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C537,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,32.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C538,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,36.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C539,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,40.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C540,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,45.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C541,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,49.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C542,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,53.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C543,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,57.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C544,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,62.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C545,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,66.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C546,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,70.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C547,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,74.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C548,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,79.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C549,1,C3225X7R1E106K250AC,Output MLCC,1210,88.0,83.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C550,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,2.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C551,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,6.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C552,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,11.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C553,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,15.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C554,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,19.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C555,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,23.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C556,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,28.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C557,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,32.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C558,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,36.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C559,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,40.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C560,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,45.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C561,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,49.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C562,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,53.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C563,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,57.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C564,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,62.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C565,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,66.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C566,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,70.7,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C567,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,74.95,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C568,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,79.2,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,C569,1,C3225X7R1E106K250AC,Output MLCC,1210,94.5,83.45,5.6,3.6,20.16,"1210 estimate, C3225 or 1210 bypass. Verify bias, dielectric and height.",https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1E106K250AC
+0V8,98,88,R521,1,Select to specification,Kelvin return,0603,94,86.6,3,1.8,5.4,Assumed 0603 allocation. Confirm tolerances and temperature coefficients.,

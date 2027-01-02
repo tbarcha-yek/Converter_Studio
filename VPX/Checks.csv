@@ -1,0 +1,39 @@
+﻿Test,Evidence,Status
+Renesas BOM to stress references,522,PASS
+TI BOM to stress references,81,PASS
+Clocks BOM to stress references,58,PASS
+Hardware sheets incl clocks,9,PASS
+Buck_0V8 ERC,"0 errors, 0 warnings",PASS
+Buck_2V5 ERC,"0 errors, 0 warnings",PASS
+Buck_3V3 ERC,"0 errors, 0 warnings",PASS
+Buck_1V2 ERC,"0 errors, 0 warnings",PASS
+Buck_6V_IBC ERC,"0 errors, 0 warnings",PASS
+U2_1V0_0V9_2phase ERC,"0 errors, 0 warnings",PASS
+U1_1V8_4phase ERC,"0 errors, 0 warnings",PASS
+Clock_S1 ERC,"0 errors, 0 warnings",PASS
+Clock_S2 ERC,"0 errors, 0 warnings",PASS
+Renesas pin mapping 6V_IBC,226,PASS
+Renesas pin mapping 3V3,224,PASS
+Renesas pin mapping 2V5,222,PASS
+Renesas pin mapping 1V2,230,PASS
+Renesas pin mapping 0V8,514,PASS
+U1 package terminals,65,PASS
+U2 package terminals,65,PASS
+Loop sweep stable,768 Renesas plus 384 TI,PASS
+Completed pulse studies,"101 Renesas, 32 phase, 96 base TI, 48 mounted TI",PASS
+Shunt mismatch 45 trials,Nominal and 0.21/0.39 nH,PASS
+6V_IBC model revision reopened,2AC8460C,PASS
+BOM / model 6V_IBC,"L, shunts, output banks, slope, sense C, compensation",PASS
+3V3 model revision reopened,CECD6F19,PASS
+BOM / model 3V3,"L, shunts, output banks, slope, sense C, compensation",PASS
+2V5 model revision reopened,7069F215,PASS
+BOM / model 2V5,"L, shunts, output banks, slope, sense C, compensation",PASS
+1V2 model revision reopened,11048D1A,PASS
+BOM / model 1V2,"L, shunts, output banks, slope, sense C, compensation",PASS
+0V8 model revision reopened,62BC23D7,PASS
+BOM / model 0V8,"L, shunts, output banks, slope, sense C, compensation",PASS
+TPS7H4104_1V8 model revision reopened,D5BE590F,PASS
+TPS7H4104_1V0 model revision reopened,5F610371,PASS
+TPS7H4104_0V9 model revision reopened,6DE29190,PASS
+Integrated drawings and report,31,PASS
+Power accounting,Single U2 and IBC counted once,PASS

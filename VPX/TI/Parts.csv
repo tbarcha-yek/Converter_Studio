@@ -1,0 +1,82 @@
+﻿Sheet,Ref,Value,Role,Candidate MPN,Design specification,Rail
+U1_1V8_4phase,U1,TPS7H4104-SP,Four-channel buck,5962R2320801PYE,PAP 64 + exposed pad,All outputs
+U1_1V8_4phase,C101,100u,Input bulk,T540D107M016AH6510,"16 V, 20%, 50 mohm max at 100 kHz",6V input
+U1_1V8_4phase,C102,10u,VIN 8,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U1_1V8_4phase,C103,10u,PVIN 63/64,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U1_1V8_4phase,C104,10u,PVIN 49/50,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U1_1V8_4phase,C105,10u,PVIN 17/18,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U1_1V8_4phase,C106,10u,PVIN 31/32,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U1_1V8_4phase,C107,470n,REFCAP only,Select to specification,16 V X7R 10%,6V input
+U1_1V8_4phase,R101,200k,RT frequency,Select to specification,"0.1% thin film, 0.1 W min",6V input
+U1_1V8_4phase,C108,470n,EN_SEQ AC bypass,Select to specification,16 V X7R 10%,6V input
+U1_1V8_4phase,R102,649k,Slope CH1,Select to specification,"0.1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,R105,649k,Slope CH4,Select to specification,"0.1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,R103,649k,Slope CH2,Select to specification,"0.1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,R104,649k,Slope CH3,Select to specification,"0.1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,L101,3.3uH,SW1 to V1V8,XGL7030-332MEC,"20%, check hot saturation",V1V8
+U1_1V8_4phase,L104,3.3uH,SW4 to V1V8,XGL7030-332MEC,"20%, check hot saturation",V1V8
+U1_1V8_4phase,L102,3.3uH,SW2 to V1V8,XGL7030-332MEC,"20%, check hot saturation",V1V8
+U1_1V8_4phase,L103,3.3uH,SW3 to V1V8,XGL7030-332MEC,"20%, check hot saturation",V1V8
+U1_1V8_4phase,C114,470u,Output bulk,T541X477M006AH6730,"6.3 V, 20%, 5 mohm max at 100 kHz",V1V8
+U1_1V8_4phase,C115,470u,Output bulk,T541X477M006AH6730,"6.3 V, 20%, 5 mohm max at 100 kHz",V1V8
+U1_1V8_4phase,C116,470u,Output bulk,T541X477M006AH6730,"6.3 V, 20%, 5 mohm max at 100 kHz",V1V8
+U1_1V8_4phase,C117,10u,HF bypass,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",V1V8
+U1_1V8_4phase,C118,10u,HF bypass,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",V1V8
+U1_1V8_4phase,R111,10k,Enable upper,Select to specification,"1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,R112,1.47k,Enable lower,Select to specification,"1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,R113,10k,Power-good pull-up,Select to specification,"1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,C111,47n,Soft start,Select to specification,16 V X7R 10%,V1V8
+U1_1V8_4phase,C119,6.2n,Soft start trim,Select to specification,16 V X7R 10%,V1V8
+U1_1V8_4phase,C112,330p,COMP shunt pole,Select to specification,"C0G 5% or stable dielectric, 16 V",V1V8
+U1_1V8_4phase,R114,2.32k,COMP lead,Select to specification,"1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,C113,91n,COMP series zero,Select to specification,"C0G 5% or stable dielectric, 16 V",V1V8
+U1_1V8_4phase,R115,124,Upper divider trim / FRA injection,Select to specification,"0.1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,R116,20k,Feedback upper,Select to specification,"0.1% thin film, 0.1 W min",V1V8
+U1_1V8_4phase,R117,10k,Feedback lower,Select to specification,"0.1% thin film, 0.1 W min",V1V8
+U2_1V0_0V9_2phase,U2,TPS7H4104-SP,Four-channel buck,5962R2320801PYE,PAP 64 + exposed pad,All outputs
+U2_1V0_0V9_2phase,C201,100u,Input bulk,T540D107M016AH6510,"16 V, 20%, 50 mohm max at 100 kHz",6V input
+U2_1V0_0V9_2phase,C202,10u,VIN 8,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U2_1V0_0V9_2phase,C203,10u,PVIN 63/64,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U2_1V0_0V9_2phase,C204,10u,PVIN 49/50,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U2_1V0_0V9_2phase,C205,10u,PVIN 17/18,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U2_1V0_0V9_2phase,C206,10u,PVIN 31/32,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",6V input
+U2_1V0_0V9_2phase,C207,470n,REFCAP only,Select to specification,16 V X7R 10%,6V input
+U2_1V0_0V9_2phase,R201,200k,RT frequency,Select to specification,"0.1% thin film, 0.1 W min",6V input
+U2_1V0_0V9_2phase,C208,470n,EN_SEQ AC bypass,Select to specification,16 V X7R 10%,6V input
+U2_1V0_0V9_2phase,R202,806k,Slope CH1,Select to specification,"0.1% thin film, 0.1 W min",V1V0
+U2_1V0_0V9_2phase,R205,806k,Slope CH4,Select to specification,"0.1% thin film, 0.1 W min",V1V0
+U2_1V0_0V9_2phase,R203,909k,Slope CH2,Select to specification,"0.1% thin film, 0.1 W min",V0V9
+U2_1V0_0V9_2phase,R204,909k,Slope CH3,Select to specification,"0.1% thin film, 0.1 W min",V0V9
+U2_1V0_0V9_2phase,L201,2.2uH,SW1 to V1V0,XGL7030-222MEC,"20%, check hot saturation",V1V0
+U2_1V0_0V9_2phase,L204,2.2uH,SW4 to V1V0,XGL7030-222MEC,"20%, check hot saturation",V1V0
+U2_1V0_0V9_2phase,L202,2.2uH,SW2 to V0V9,XGL7030-222MEC,"20%, check hot saturation",V0V9
+U2_1V0_0V9_2phase,L203,2.2uH,SW3 to V0V9,XGL7030-222MEC,"20%, check hot saturation",V0V9
+U2_1V0_0V9_2phase,C224,470u,Output bulk,T541X477M006AH6730,"6.3 V, 20%, 5 mohm max at 100 kHz",V1V0
+U2_1V0_0V9_2phase,C225,470u,Output bulk,T541X477M006AH6730,"6.3 V, 20%, 5 mohm max at 100 kHz",V1V0
+U2_1V0_0V9_2phase,C226,10u,HF bypass,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",V1V0
+U2_1V0_0V9_2phase,C227,10u,HF bypass,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",V1V0
+U2_1V0_0V9_2phase,R221,10k,Enable upper,Select to specification,"1% thin film, 0.1 W min",V1V0
+U2_1V0_0V9_2phase,R222,1.47k,Enable lower,Select to specification,"1% thin film, 0.1 W min",V1V0
+U2_1V0_0V9_2phase,R223,10k,Power-good pull-up,Select to specification,"1% thin film, 0.1 W min",V1V0
+U2_1V0_0V9_2phase,C221,24n,Soft start,Select to specification,16 V X7R 10%,V1V0
+U2_1V0_0V9_2phase,C229,2.6n,Soft start trim,Select to specification,16 V X7R 10%,V1V0
+U2_1V0_0V9_2phase,C222,180p,COMP shunt pole,Select to specification,"C0G 5% or stable dielectric, 16 V",V1V0
+U2_1V0_0V9_2phase,R224,3.57k,COMP lead,Select to specification,"1% thin film, 0.1 W min",V1V0
+U2_1V0_0V9_2phase,C223,91n,COMP series zero,Select to specification,"C0G 5% or stable dielectric, 16 V",V1V0
+U2_1V0_0V9_2phase,R225,86.6,Upper divider trim / FRA injection,Select to specification,"0.1% thin film, 0.1 W min",V1V0
+U2_1V0_0V9_2phase,R226,6.65k,Feedback upper,Select to specification,"0.1% thin film, 0.1 W min",V1V0
+U2_1V0_0V9_2phase,R227,10k,Feedback lower,Select to specification,"0.1% thin film, 0.1 W min",V1V0
+U2_1V0_0V9_2phase,C234,470u,Output bulk,T541X477M006AH6730,"6.3 V, 20%, 5 mohm max at 100 kHz",V0V9
+U2_1V0_0V9_2phase,C235,470u,Output bulk,T541X477M006AH6730,"6.3 V, 20%, 5 mohm max at 100 kHz",V0V9
+U2_1V0_0V9_2phase,C236,470u,Output bulk,T541X477M006AH6730,"6.3 V, 20%, 5 mohm max at 100 kHz",V0V9
+U2_1V0_0V9_2phase,C237,10u,HF bypass,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",V0V9
+U2_1V0_0V9_2phase,C238,10u,HF bypass,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",V0V9
+U2_1V0_0V9_2phase,R233,10k,Power-good pull-up,Select to specification,"1% thin film, 0.1 W min",V0V9
+U2_1V0_0V9_2phase,C231,24n,Soft start,Select to specification,16 V X7R 10%,V0V9
+U2_1V0_0V9_2phase,C239,2.6n,Soft start trim,Select to specification,16 V X7R 10%,V0V9
+U2_1V0_0V9_2phase,C232,120p,COMP shunt pole,Select to specification,"C0G 5% or stable dielectric, 16 V",V0V9
+U2_1V0_0V9_2phase,R234,4.87k,COMP lead,Select to specification,"1% thin film, 0.1 W min",V0V9
+U2_1V0_0V9_2phase,C233,68n,COMP series zero,Select to specification,"C0G 5% or stable dielectric, 16 V",V0V9
+U2_1V0_0V9_2phase,R235,73.2,Upper divider trim / FRA injection,Select to specification,"0.1% thin film, 0.1 W min",V0V9
+U2_1V0_0V9_2phase,R236,4.99k,Feedback upper,Select to specification,"0.1% thin film, 0.1 W min",V0V9
+U2_1V0_0V9_2phase,R237,10k,Feedback lower,Select to specification,"0.1% thin film, 0.1 W min",V0V9
