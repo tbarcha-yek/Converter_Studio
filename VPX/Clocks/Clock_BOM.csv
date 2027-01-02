@@ -1,59 +1,59 @@
 Sheet,Reference,Value,Function,Part,Specification,Net(s)
 Clock_S1,C901,1u,Local bypass,Select to specification,"50 V X7R 10%, 1206",12V_BUS
 Clock_S1,C902,100n,Local bypass,Select to specification,"50 V X7R 10%, 0603",12V_BUS
-Clock_S1,C903,1u,Local bypass,Select to specification,"16 V X7R 10%, 1206, verify >=1 uF local total effective",CLK_VCC_S1
+Clock_S1,C903,2.2u,Local bypass,Select to specification,"16 V X7R 10%, 1206, verify >=1 uF local total effective",CLK_VCC_S1
 Clock_S1,C904,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",CLK_VCC_S1
-Clock_S1,R901,10k,Pin-mode pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_VCC_S1 / SCL
-Clock_S1,R902,10k,Pin-mode pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_VCC_S1 / SDA
-Clock_S1,R903,10k,Ready pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_VCC_S1 / READY_S1
-Clock_S1,R904,12k7,Oscillator trim,Select to specification,"0.1% 15ppm/K 0603 thin film, 100 mW, 50 V min",TRIM / GND
+Clock_S1,R901,10k,Pin-mode pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_VCC_S1 / SCL
+Clock_S1,R902,10k,Pin-mode pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_VCC_S1 / SDA
+Clock_S1,R903,10k,Ready pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_VCC_S1 / READY_S1
+Clock_S1,R904,12k7,Oscillator trim,Select to specification,"0.1% 15ppm/K 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",TRIM / GND
 Clock_S1,U900,ISL74420SLH,Clock leader,ISL74420SLHMF,48 CQFP R48.C + EPAD mapped to 49,12V_BUS
-Clock_S1,R905,100,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",SRC0 / LINK0
+Clock_S1,R905,470,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",SRC0 / LINK0
 Clock_S1,C905,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",CLK_VCC_S1
 Clock_S1,U901,SN74LVC1T45-EP,SYNC receiver isolation,SN74LVC1T45MDCKREP,"DCK-6, enhanced plastic. Mission approval open",CLK_VCC_S1 / VCC_6V_IBC
 Clock_S1,C906,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",VCC_6V_IBC
-Clock_S1,R906,180,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",BUF0 / CLK_6V_IBC
-Clock_S1,R907,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_6V_IBC / GND
-Clock_S1,R908,100,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",SRC1 / LINK1
+Clock_S1,R906,240,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",BUF0 / CLK_6V_IBC
+Clock_S1,R907,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_6V_IBC / GND
+Clock_S1,R908,470,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",SRC1 / LINK1
 Clock_S1,C907,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",CLK_VCC_S1
 Clock_S1,U902,SN74LVC1T45-EP,SYNC receiver isolation,SN74LVC1T45MDCKREP,"DCK-6, enhanced plastic. Mission approval open",CLK_VCC_S1 / VCC_2V5
 Clock_S1,C908,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",VCC_2V5
-Clock_S1,R909,180,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",BUF1 / CLK_2V5
-Clock_S1,R910,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_2V5 / GND
-Clock_S1,R911,100,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",SRC2 / LINK2
+Clock_S1,R909,240,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",BUF1 / CLK_2V5
+Clock_S1,R910,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_2V5 / GND
+Clock_S1,R911,470,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",SRC2 / LINK2
 Clock_S1,C909,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",CLK_VCC_S1
 Clock_S1,U903,SN74LVC1T45-EP,SYNC receiver isolation,SN74LVC1T45MDCKREP,"DCK-6, enhanced plastic. Mission approval open",CLK_VCC_S1 / VCC_3V3
 Clock_S1,C910,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",VCC_3V3
-Clock_S1,R912,180,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",BUF2 / CLK_3V3
-Clock_S1,R913,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_3V3 / GND
-Clock_S1,R914,100,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",SRC3 / LINK3
+Clock_S1,R912,240,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",BUF2 / CLK_3V3
+Clock_S1,R913,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_3V3 / GND
+Clock_S1,R914,470,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",SRC3 / LINK3
 Clock_S1,C911,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",CLK_VCC_S1
 Clock_S1,U904,SN74LVC1T45-EP,SYNC receiver isolation,SN74LVC1T45MDCKREP,"DCK-6, enhanced plastic. Mission approval open",CLK_VCC_S1 / VCC_1V2
 Clock_S1,C912,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",VCC_1V2
-Clock_S1,R915,180,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",BUF3 / CLK_1V2
-Clock_S1,R916,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_1V2 / GND
+Clock_S1,R915,240,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",BUF3 / CLK_1V2
+Clock_S1,R916,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_1V2 / GND
 Clock_S2,C931,1u,Local bypass,Select to specification,"50 V X7R 10%, 1206",6V_IBC
 Clock_S2,C932,100n,Local bypass,Select to specification,"50 V X7R 10%, 0603",6V_IBC
-Clock_S2,C933,1u,Local bypass,Select to specification,"16 V X7R 10%, 1206, verify >=1 uF local total effective",CLK_VCC_S2
+Clock_S2,C933,2.2u,Local bypass,Select to specification,"16 V X7R 10%, 1206, verify >=1 uF local total effective",CLK_VCC_S2
 Clock_S2,C934,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",CLK_VCC_S2
-Clock_S2,R931,10k,Pin-mode pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_VCC_S2 / SCL
-Clock_S2,R932,10k,Pin-mode pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_VCC_S2 / SDA
-Clock_S2,R933,10k,Ready pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_VCC_S2 / READY_S2
-Clock_S2,R934,12k7,Oscillator trim,Select to specification,"0.1% 15ppm/K 0603 thin film, 100 mW, 50 V min",TRIM / GND
+Clock_S2,R931,10k,Pin-mode pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_VCC_S2 / SCL
+Clock_S2,R932,10k,Pin-mode pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_VCC_S2 / SDA
+Clock_S2,R933,10k,Ready pull-up,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_VCC_S2 / READY_S2
+Clock_S2,R934,12k7,Oscillator trim,Select to specification,"0.1% 15ppm/K 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",TRIM / GND
 Clock_S2,U930,ISL74420SLH,Clock leader,ISL74420SLHMF,48 CQFP R48.C + EPAD mapped to 49,6V_IBC
-Clock_S2,R935,100,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",SRC0 / LINK0
+Clock_S2,R935,470,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",SRC0 / LINK0
 Clock_S2,C935,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",CLK_VCC_S2
 Clock_S2,U931,SN74LVC1T45-EP,SYNC receiver isolation,SN74LVC1T45MDCKREP,"DCK-6, enhanced plastic. Mission approval open",CLK_VCC_S2 / VCC_0V8_A
 Clock_S2,C936,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",VCC_0V8_A
-Clock_S2,R936,180,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",BUF0 / CLK_0V8_A
-Clock_S2,R937,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_0V8_A / GND
-Clock_S2,R938,100,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",SRC1 / LINK1
+Clock_S2,R936,240,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",BUF0 / CLK_0V8_A
+Clock_S2,R937,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_0V8_A / GND
+Clock_S2,R938,470,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",SRC1 / LINK1
 Clock_S2,C937,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",CLK_VCC_S2
 Clock_S2,U932,SN74LVC1T45-EP,SYNC receiver isolation,SN74LVC1T45MDCKREP,"DCK-6, enhanced plastic. Mission approval open",CLK_VCC_S2 / VCC_0V8_B
 Clock_S2,C938,100n,Local bypass,Select to specification,"16 V X7R 10%, 0603",VCC_0V8_B
-Clock_S2,R939,180,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",BUF1 / CLK_0V8_B
-Clock_S2,R940,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",CLK_0V8_B / GND
-Clock_S2,R941,100,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",SRC2 / CLK_0V9_1V0
+Clock_S2,R939,240,Receiver damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",BUF1 / CLK_0V8_B
+Clock_S2,R940,10k,SYNC hold low,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",CLK_0V8_B / GND
+Clock_S2,R941,470,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",SRC2 / CLK_0V9_1V0
 Clock_S2,TP932,pad,Clock access,PCB land,"0.8 mm max diameter, no stub",CLK_0V9_1V0
-Clock_S2,R942,100,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min",SRC3 / CLK_1V8
+Clock_S2,R942,470,Source damping,Select to specification,"1% 0603 thin film, 100 mW, 50 V min, RM ER class or reviewed equivalent",SRC3 / CLK_1V8
 Clock_S2,TP933,pad,Clock access,PCB land,"0.8 mm max diameter, no stub",CLK_1V8

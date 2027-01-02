@@ -1,0 +1,2 @@
+Rail,Pout_W,Nom_W,Nom_bias_W,Efficiency_pct,Hot_balanced_W,Hot_bias_W,Stress_sum_W,Nom_path_W,Hot_path_W,Max_balanced_bias_W,Hot_eff_pct,Hot_Vin_V,Hot_bias_V,Hot_f_Hz,Driver_Tj_max_C
+0V8,48,8.113402301,1.293923824,85.54106155,12.76689954,2.287335815,16.39231409,6.819478477,10.47956373,2.287335815,78.990372,6.3,6.3,537000,93.39277031

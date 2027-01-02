@@ -1,0 +1,64 @@
+Scope,Consistency,Detail
+Coverage,PASS,"8 rails, 2752 stability cases and 914 complete pulses"
+6V_IBC model,PASS,"6 V divider setpoint, 16.5 A, 8.25 A change, 2.0 us"
+6V_IBC coverage,PASS,"320 loop cases, 49 pulses"
+6V_IBC results,PASS,Bank ripple and step summary checked. Bus step waived.
+6V_IBC stability traceability,PASS,0 without phase crossover. NC excluded from numeric gain minimum.
+6V_IBC nominal traces,PASS,"Curve gain at crossover 0.0000000 dB. Exported span minus solver extrema -0.000000 mV, tolerance 0.010 mV."
+6V_IBC report,PASS,First page matches ripple and pulse extrema
+3V3 model,PASS,"3.3 V divider setpoint, 16 A, 8 A change, 2.0 us"
+3V3 coverage,PASS,"160 loop cases, 49 pulses"
+3V3 results,PASS,Bank ripple and step summary checked. Bus step waived.
+3V3 stability traceability,PASS,0 without phase crossover. NC excluded from numeric gain minimum.
+3V3 nominal traces,PASS,"Curve gain at crossover -0.0000000 dB. Exported span minus solver extrema 0.005387 mV, tolerance 0.010 mV."
+3V3 report,PASS,First page matches ripple and pulse extrema
+2V5 model,PASS,"2.5 V divider setpoint, 11 A, 5.5 A change, 2.0 us"
+2V5 coverage,PASS,"160 loop cases, 49 pulses"
+2V5 results,PASS,Bank ripple and step summary checked. Bus step waived.
+2V5 stability traceability,PASS,92 without phase crossover. NC excluded from numeric gain minimum.
+2V5 nominal traces,PASS,"Curve gain at crossover 0.0000000 dB. Exported span minus solver extrema -0.000000 mV, tolerance 0.010 mV."
+2V5 report,PASS,First page matches ripple and pulse extrema
+1V2 model,PASS,"1.2 V divider setpoint, 15 A, 7.5 A change, 2.0 us"
+1V2 coverage,PASS,"160 loop cases, 49 pulses"
+1V2 results,PASS,Bank ripple and step summary checked. Bus step waived.
+1V2 stability traceability,PASS,209 without phase crossover. NC excluded from numeric gain minimum.
+1V2 nominal traces,PASS,"Curve gain at crossover 0.0000000 dB. Exported span minus solver extrema 0.008958 mV, tolerance 0.010 mV."
+1V2 report,PASS,First page matches ripple and pulse extrema
+0V8 model,PASS,"0.8 V divider setpoint, 60 A, 20 A change, 0.4 us"
+0V8 coverage,PASS,"1184 loop cases, 423 pulses"
+0V8 results,PASS,Bank ripple and step summary checked. Bus step waived.
+0V8 stability traceability,PASS,0 without phase crossover. NC excluded from numeric gain minimum.
+0V8 nominal traces,PASS,"Curve gain at crossover -0.0000000 dB. Exported span minus solver extrema 0.000000 mV, tolerance 0.010 mV."
+0V8 report,PASS,First page matches ripple and pulse extrema
+1V8 model,PASS,"1.805874 V divider setpoint, 8 A, 4 A change, 2.0 us"
+1V8 coverage,PASS,"256 loop cases, 97 pulses"
+1V8 results,PASS,Bank ripple and step summary checked. Bus step waived.
+1V8 stability traceability,PASS,252 without phase crossover. NC excluded from numeric gain minimum.
+1V8 nominal traces,PASS,"Curve gain at crossover -0.0000000 dB. Exported span minus solver extrema 0.000075 mV, tolerance 0.010 mV."
+1V8 report,PASS,First page matches ripple and pulse extrema
+1V0 model,PASS,"1.003326 V divider setpoint, 3 A, 1.5 A change, 2.0 us"
+1V0 coverage,PASS,"256 loop cases, 101 pulses"
+1V0 results,PASS,Bank ripple and step summary checked. Bus step waived.
+1V0 stability traceability,PASS,102 without phase crossover. NC excluded from numeric gain minimum.
+1V0 nominal traces,PASS,"Curve gain at crossover 0.0000000 dB. Exported span minus solver extrema 0.000000 mV, tolerance 0.010 mV."
+1V0 report,PASS,First page matches ripple and pulse extrema
+0V9 model,PASS,"0.9030087 V divider setpoint, 4 A, 2 A change, 2.0 us"
+0V9 coverage,PASS,"256 loop cases, 97 pulses"
+0V9 results,PASS,Bank ripple and step summary checked. Bus step waived.
+0V9 stability traceability,PASS,309 without phase crossover. NC excluded from numeric gain minimum.
+0V9 nominal traces,PASS,"Curve gain at crossover -0.0000000 dB. Exported span minus solver extrema 0.000000 mV, tolerance 0.010 mV."
+0V9 report,PASS,First page matches ripple and pulse extrema
+Core current range,PASS,All 6 start and target pairs represented at 400 ns
+Light-load span,PASS,"20 pH below 48 mVpp, 40 pH above, in overlay only"
+1.2 V gain test,PASS,"209 doubled-gain checks, gain margin remains open"
+Core capacitors,PASS,"12 polymer, 0 output MLCC"
+1.0 V capacitors,PASS,Two 470 uF T541 capacitors
+KiCad ERC,PASS,7 power and 2 clock projects
+Connections,PASS,1614 power pins and 232 clock endpoints
+Power and clock screens,PASS,38 power metrics over screen and 6 clock holds retained
+Deck count,PASS,21 POP and 9 startup pairs. Native engine unrun.
+Audit,PASS,"42 pages, 39 bookmarks"
+Architecture,PASS,20 A step and 50 A/us
+Offline links,PASS,66 linked targets
+Offline parts,PASS,616 positions
+References,PASS,Ledger and local Markdown links

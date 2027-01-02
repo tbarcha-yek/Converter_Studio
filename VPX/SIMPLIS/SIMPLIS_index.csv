@@ -1,0 +1,31 @@
+Schematic,Netlist,Rails,POP source,Top-level elements,Analyses,Static checks,Simulator
+Renesas/Equivalent/0V8_Equivalent.sxsch,Renesas/Equivalent/0V8_Equivalent.net,0V8,CK_0,154,"POP, AC, step",PASS,UNRUN
+Renesas/Equivalent/1V2_Equivalent.sxsch,Renesas/Equivalent/1V2_Equivalent.net,1V2,CK_0,90,"POP, AC, step",PASS,UNRUN
+Renesas/Equivalent/2V5_Equivalent.sxsch,Renesas/Equivalent/2V5_Equivalent.net,2V5,CK_0,90,"POP, AC, step",PASS,UNRUN
+Renesas/Equivalent/3V3_Equivalent.sxsch,Renesas/Equivalent/3V3_Equivalent.net,3V3,CK_0,90,"POP, AC, step",PASS,UNRUN
+Renesas/Equivalent/6V_IBC_Equivalent.sxsch,Renesas/Equivalent/6V_IBC_Equivalent.net,6V_IBC,CK_0,90,"POP, AC, step",PASS,UNRUN
+Renesas/POP/0V8_POP_AC.sxsch,Renesas/POP/0V8_POP_AC.net,0V8,CKP,180,"POP, AC, step",PASS,UNRUN
+Renesas/POP/1V2_POP_AC.sxsch,Renesas/POP/1V2_POP_AC.net,1V2,CKP,104,"POP, AC, step",PASS,UNRUN
+Renesas/POP/2V5_POP_AC.sxsch,Renesas/POP/2V5_POP_AC.net,2V5,CKP,104,"POP, AC, step",PASS,UNRUN
+Renesas/POP/3V3_POP_AC.sxsch,Renesas/POP/3V3_POP_AC.net,3V3,CKP,104,"POP, AC, step",PASS,UNRUN
+Renesas/POP/6V_IBC_POP_AC.sxsch,Renesas/POP/6V_IBC_POP_AC.net,6V_IBC,CKP,103,"POP, AC, step",PASS,UNRUN
+Renesas/Startup/0V8_Startup.sxsch,Renesas/Startup/0V8_Startup.net,0V8,off for startup,176,enable,PASS,UNRUN
+Renesas/Startup/1V2_Startup.sxsch,Renesas/Startup/1V2_Startup.net,1V2,off for startup,100,enable,PASS,UNRUN
+Renesas/Startup/2V5_Startup.sxsch,Renesas/Startup/2V5_Startup.net,2V5,off for startup,100,enable,PASS,UNRUN
+Renesas/Startup/3V3_Startup.sxsch,Renesas/Startup/3V3_Startup.net,3V3,off for startup,100,enable,PASS,UNRUN
+Renesas/Startup/6V_IBC_Startup.sxsch,Renesas/Startup/6V_IBC_Startup.net,6V_IBC,off for startup,99,enable,PASS,UNRUN
+TI/Equivalent/TPS7H4104_0V9_Equivalent.sxsch,TI/Equivalent/TPS7H4104_0V9_Equivalent.net,TPS7H4104_0V9,CK_0,64,"POP, AC, step",PASS,UNRUN
+TI/Equivalent/TPS7H4104_1V0_Equivalent.sxsch,TI/Equivalent/TPS7H4104_1V0_Equivalent.net,TPS7H4104_1V0,CK_0,64,"POP, AC, step",PASS,UNRUN
+TI/Equivalent/TPS7H4104_1V8_Equivalent.sxsch,TI/Equivalent/TPS7H4104_1V8_Equivalent.net,TPS7H4104_1V8,CK_0,106,"POP, AC, step",PASS,UNRUN
+TI/Locked_POP/U1_1V8_PhaseTrial_Locked_POP.sxsch,TI/Locked_POP/U1_1V8_PhaseTrial_Locked_POP.net,TPS7H4104_1V8,SW1,63,"POP, step",PASS,UNRUN
+TI/Locked_POP/U1_1V8_TI_RevA_Locked_POP.sxsch,TI/Locked_POP/U1_1V8_TI_RevA_Locked_POP.net,TPS7H4104_1V8,SW1,63,"POP, step",PASS,UNRUN
+TI/Locked_POP/U2_1V0_0V9_PhaseTrial_Locked_POP.sxsch,TI/Locked_POP/U2_1V0_0V9_PhaseTrial_Locked_POP.net,TPS7H4104_1V0 + TPS7H4104_0V9,SW1,90,"POP, step",PASS,UNRUN
+TI/Locked_POP/U2_1V0_0V9_TI_RevA_Locked_POP.sxsch,TI/Locked_POP/U2_1V0_0V9_TI_RevA_Locked_POP.net,TPS7H4104_1V0 + TPS7H4104_0V9,SW1,90,"POP, step",PASS,UNRUN
+TI/POP/U1_1V8_PhaseTrial_POP.sxsch,TI/POP/U1_1V8_PhaseTrial_POP.net,TPS7H4104_1V8,SW1,63,"POP, step",PASS,UNRUN
+TI/POP/U1_1V8_TI_RevA_POP.sxsch,TI/POP/U1_1V8_TI_RevA_POP.net,TPS7H4104_1V8,SW1,63,"POP, step",PASS,UNRUN
+TI/POP/U2_1V0_0V9_PhaseTrial_POP.sxsch,TI/POP/U2_1V0_0V9_PhaseTrial_POP.net,TPS7H4104_1V0 + TPS7H4104_0V9,SW1,90,"POP, step",PASS,UNRUN
+TI/POP/U2_1V0_0V9_TI_RevA_POP.sxsch,TI/POP/U2_1V0_0V9_TI_RevA_POP.net,TPS7H4104_1V0 + TPS7H4104_0V9,SW1,90,"POP, step",PASS,UNRUN
+TI/Startup/U1_1V8_PhaseTrial_Startup.sxsch,TI/Startup/U1_1V8_PhaseTrial_Startup.net,TPS7H4104_1V8,off for startup,63,enable + steps,PASS,UNRUN
+TI/Startup/U1_1V8_TI_RevA_Startup.sxsch,TI/Startup/U1_1V8_TI_RevA_Startup.net,TPS7H4104_1V8,off for startup,63,enable + steps,PASS,UNRUN
+TI/Startup/U2_1V0_0V9_PhaseTrial_Startup.sxsch,TI/Startup/U2_1V0_0V9_PhaseTrial_Startup.net,TPS7H4104_1V0 + TPS7H4104_0V9,off for startup,90,enable + steps,PASS,UNRUN
+TI/Startup/U2_1V0_0V9_TI_RevA_Startup.sxsch,TI/Startup/U2_1V0_0V9_TI_RevA_Startup.net,TPS7H4104_1V0 + TPS7H4104_0V9,off for startup,90,enable + steps,PASS,UNRUN

@@ -1,0 +1,26 @@
+scope,test,status
+6V_IBC,KiCad ERC,PASS
+6V_IBC,reference set and count 81,PASS
+6V_IBC,Value and selected MPN per KiCad symbol,PASS
+3V3,KiCad ERC,PASS
+3V3,reference set and count 81,PASS
+3V3,Value and selected MPN per KiCad symbol,PASS
+2V5,KiCad ERC,PASS
+2V5,reference set and count 80,PASS
+2V5,Value and selected MPN per KiCad symbol,PASS
+1V2,KiCad ERC,PASS
+1V2,reference set and count 83,PASS
+1V2,Value and selected MPN per KiCad symbol,PASS
+0V8,KiCad ERC,PASS
+0V8,reference set and count 155,PASS
+0V8,Value and selected MPN per KiCad symbol,PASS
+U1,KiCad ERC,PASS
+U1,reference set and count 32,PASS
+U1,Value and selected MPN per KiCad symbol,PASS
+U2,KiCad ERC,PASS
+U2,reference set and count 46,PASS
+U2,Value and selected MPN per KiCad symbol,PASS
+Regulators,Every reference in derating ledger,PASS
+Clocks,58 positions represented,PASS
+Power,Final rail sum excludes bus and future LDO output,PASS
+SIMPLIS,30 schematic pairs with 21 active POP analyses,PASS

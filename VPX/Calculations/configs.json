@@ -1,7 +1,7 @@
 [
   {
     "id": "TPS7H4104_1V8",
-    "Css": 5.3200000000000007e-8,
+    "Css": 5.3200000000000007e-08,
     "name": "TPS7H4104-SP 1V8 CH1,2,4,3 - PCM equivalent",
     "Vo": 1.8,
     "N": 4,
@@ -12,28 +12,28 @@
     "Vg2": 6.3,
     "Iom": 0,
     "dI": 4,
-    "tI": 0.000001,
+    "tI": 2e-06,
     "dV": 0.108,
     "dR": 0.036000000000000004,
     "fx": 20000,
-    "L": 0.0000032999999999999997,
-    "RL": 0.0104,
+    "L": 3.2999999999999997e-06,
+    "RL": 0.015,
     "RSC": 649000,
-    "RS": 2320,
-    "CS": 9.100000000000001e-8,
+    "RS": 2000,
+    "CS": 1.0000000000000001e-07,
     "CP": 3.3e-10,
     "Cone": 0.00047,
     "Rone": 0.005,
-    "nC": 3,
+    "nC": 2,
     "Rtop": 20124,
     "Rbot": 10000,
     "Vref": 0.59948,
     "sync": true,
     "own": {
       "ncer": 2,
-      "Ccer1": 0.00001,
+      "Ccer1": 9e-06,
       "Rcer1": 0.003,
-      "Lcer1": 0
+      "Lcer1": 5.5e-10
     },
     "controller": {
       "clock": "sync",
@@ -41,9 +41,9 @@
     },
     "parts": {
       "feedback": "20124 / 10000 ohm - one shared Type II",
-      "inductor": "XGL7030-332MEC",
-      "outputCapacitor": "T541X477M006AH6730",
-      "ceramicCapacitors": "2 x 10 uF, 3 mOhm each"
+      "inductor": "AE465PGA332MSH",
+      "outputCapacitor": "T541X477K006AH6730",
+      "ceramicCapacitors": "2 x 10 uF, 9 uF effective, 3 mOhm each"
     },
     "view": {
       "sim": {
@@ -52,11 +52,32 @@
         "phase": "raw",
         "plane": "divider"
       }
-    }
+    },
+    "Lone": 1.5e-09,
+    "coil": [
+      "AE465PGA332MSH",
+      3.3,
+      15,
+      16.6,
+      4,
+      20,
+      5.1,
+      6.5,
+      0.64,
+      5.8,
+      5.4
+    ],
+    "poly": [
+      "T541X477K006AH6730",
+      470,
+      6.3,
+      5,
+      7.348
+    ]
   },
   {
     "id": "TPS7H4104_1V0",
-    "Css": 2.6600000000000003e-8,
+    "Css": 2.6600000000000003e-08,
     "name": "TPS7H4104-SP 1V0 CH1,4 - PCM equivalent",
     "Vo": 1,
     "N": 2,
@@ -67,16 +88,16 @@
     "Vg2": 6.3,
     "Iom": 0,
     "dI": 1.5,
-    "tI": 0.000001,
+    "tI": 2e-06,
     "dV": 0.06,
     "dR": 0.02,
     "fx": 20000,
-    "L": 0.0000022,
-    "RL": 0.0073,
+    "L": 3.2999999999999997e-06,
+    "RL": 0.015,
     "RSC": 806000,
-    "RS": 3570,
-    "CS": 9.100000000000001e-8,
-    "CP": 1.8e-10,
+    "RS": 4020,
+    "CS": 9.100000000000001e-08,
+    "CP": 2.7e-10,
     "Cone": 0.00047,
     "Rone": 0.005,
     "nC": 2,
@@ -86,9 +107,9 @@
     "sync": true,
     "own": {
       "ncer": 2,
-      "Ccer1": 0.00001,
+      "Ccer1": 9e-06,
       "Rcer1": 0.003,
-      "Lcer1": 0
+      "Lcer1": 5.5e-10
     },
     "controller": {
       "clock": "sync",
@@ -96,9 +117,9 @@
     },
     "parts": {
       "feedback": "6736.6 / 10000 ohm - one shared Type II",
-      "inductor": "XGL7030-222MEC",
-      "outputCapacitor": "T541X477M006AH6730",
-      "ceramicCapacitors": "2 x 10 uF, 3 mOhm each"
+      "inductor": "AE465PGA332MSH",
+      "outputCapacitor": "T541X477K006AH6730",
+      "ceramicCapacitors": "2 x 10 uF, 9 uF effective, 3 mOhm each"
     },
     "view": {
       "sim": {
@@ -107,11 +128,32 @@
         "phase": "raw",
         "plane": "divider"
       }
-    }
+    },
+    "Lone": 1.5e-09,
+    "coil": [
+      "AE465PGA332MSH",
+      3.3,
+      15,
+      16.6,
+      4,
+      20,
+      5.1,
+      6.5,
+      0.64,
+      5.8,
+      5.4
+    ],
+    "poly": [
+      "T541X477K006AH6730",
+      470,
+      6.3,
+      5,
+      7.348
+    ]
   },
   {
     "id": "TPS7H4104_0V9",
-    "Css": 2.6600000000000003e-8,
+    "Css": 2.6600000000000003e-08,
     "name": "TPS7H4104-SP 0V9 CH2,3 - PCM equivalent",
     "Vo": 0.9,
     "N": 2,
@@ -122,28 +164,28 @@
     "Vg2": 6.3,
     "Iom": 0,
     "dI": 2,
-    "tI": 0.000001,
+    "tI": 2e-06,
     "dV": 0.054,
     "dR": 0.018000000000000002,
     "fx": 20000,
-    "L": 0.0000022,
-    "RL": 0.0073,
+    "L": 2.2e-06,
+    "RL": 0.0101,
     "RSC": 909000,
-    "RS": 4870,
-    "CS": 6.8e-8,
+    "RS": 4530,
+    "CS": 7.500000000000001e-08,
     "CP": 1.2e-10,
-    "Cone": 0.00047,
+    "Cone": 0.0006799999999999999,
     "Rone": 0.005,
-    "nC": 3,
+    "nC": 2,
     "Rtop": 5063.2,
     "Rbot": 10000,
     "Vref": 0.59948,
     "sync": true,
     "own": {
       "ncer": 2,
-      "Ccer1": 0.00001,
+      "Ccer1": 9e-06,
       "Rcer1": 0.003,
-      "Lcer1": 0
+      "Lcer1": 5.5e-10
     },
     "controller": {
       "clock": "sync",
@@ -151,9 +193,9 @@
     },
     "parts": {
       "feedback": "5063.2 / 10000 ohm - one shared Type II",
-      "inductor": "XGL7030-222MEC",
-      "outputCapacitor": "T541X477M006AH6730",
-      "ceramicCapacitors": "2 x 10 uF, 3 mOhm each"
+      "inductor": "AE465PGA222MSH",
+      "outputCapacitor": "T541X687K004AH6730",
+      "ceramicCapacitors": "2 x 10 uF, 9 uF effective, 3 mOhm each"
     },
     "view": {
       "sim": {
@@ -162,6 +204,27 @@
         "phase": "raw",
         "plane": "divider"
       }
-    }
+    },
+    "Lone": 1.5e-09,
+    "coil": [
+      "AE465PGA222MSH",
+      2.2,
+      10.1,
+      11.5,
+      4.7,
+      20,
+      6,
+      8.3,
+      0.64,
+      5.8,
+      5.4
+    ],
+    "poly": [
+      "T541X687K004AH6730",
+      680,
+      4,
+      5,
+      7.348
+    ]
   }
 ]

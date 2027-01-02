@@ -1,59 +1,161 @@
-﻿Rail,Ref,Role,Value,MPN,Volt_V,Irms_A,Peak_A,Nom_W,Screen_W,Limit,Use_pct,Disposition,Note
-S1 clocks,C901,Local bypass,1u,Select to specification,12,,,,,50 V,24,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,C902,Local bypass,100n,Select to specification,12,,,,,50 V,24,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,C903,Local bypass,1u,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,C904,Local bypass,100n,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,R901,Pin-mode pull-up,10k,Select to specification,3.6,0.00036363636,0.00036363636,,0.0013090909,100 mW before derating,1.3090909,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S1 clocks,R902,Pin-mode pull-up,10k,Select to specification,3.6,0.00036363636,0.00036363636,,0.0013090909,100 mW before derating,1.3090909,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S1 clocks,R903,Ready pull-up,10k,Select to specification,3.6,0.00036363636,0.00036363636,,0.0013090909,100 mW before derating,1.3090909,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S1 clocks,R904,Oscillator trim,12k7,Select to specification,3.6,0.000284175,0.000284175,,0.00102303,100 mW before derating,1.02303,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. Trim bound uses 0.1% and 15 ppm/K over 100 K.
-S1 clocks,U900,Clock leader,ISL74420SLH,ISL74420SLHMF,12,,,0.264,0.456,PVIN 3–18 V,66.666667,Screen,"Whole input allocation including local 3.3 V loads. 22 mA typical at 12 V projected to 6 V. 38 mA screening budget, not a guaranteed maximum. Do not sum with A-side loads."
-S1 clocks,R905,Source damping,100,Select to specification,3.6,0.0012982506,0.036363636,0.00013068,0.00016686,100 mW before derating,0.16686,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S1 clocks,C905,Local bypass,100n,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,U901,SYNC receiver isolation,SN74LVC1T45-EP,SN74LVC1T45MDCKREP,5.5,,0.030864198,0.00097676,0.0014404262,B supply 1.65–5.5 V,100,Review,"Capacitive power incl load, overlaps series resistor. 4/21 pF Cpd proxy, 15 pF load. A supply 3.0–3.6 V. Verify rail edges, radiation approval and mixed-rail current."
-S1 clocks,C906,Local bypass,100n,Select to specification,5.5,,,,,16 V,34.375,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,R906,Receiver damping,180,Select to specification,5.5,0.001747806,0.030864198,0.0003975,0.00054436996,100 mW before derating,0.54436996,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S1 clocks,R907,SYNC hold low,10k,Select to specification,5.5,0.00055555556,0.00055555556,0.00125,0.0030555556,100 mW before derating,3.0555556,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S1 clocks,R908,Source damping,100,Select to specification,3.6,0.0012982506,0.036363636,0.00013068,0.00016686,100 mW before derating,0.16686,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S1 clocks,C907,Local bypass,100n,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,U902,SYNC receiver isolation,SN74LVC1T45-EP,SN74LVC1T45MDCKREP,5.5,,0.030864198,0.00097676,0.0014404262,B supply 1.65–5.5 V,100,Review,"Capacitive power incl load, overlaps series resistor. 4/21 pF Cpd proxy, 15 pF load. A supply 3.0–3.6 V. Verify rail edges, radiation approval and mixed-rail current."
-S1 clocks,C908,Local bypass,100n,Select to specification,5.5,,,,,16 V,34.375,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,R909,Receiver damping,180,Select to specification,5.5,0.001747806,0.030864198,0.0003975,0.00054436996,100 mW before derating,0.54436996,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S1 clocks,R910,SYNC hold low,10k,Select to specification,5.5,0.00055555556,0.00055555556,0.00125,0.0030555556,100 mW before derating,3.0555556,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S1 clocks,R911,Source damping,100,Select to specification,3.6,0.0012982506,0.036363636,0.00013068,0.00016686,100 mW before derating,0.16686,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S1 clocks,C909,Local bypass,100n,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,U903,SYNC receiver isolation,SN74LVC1T45-EP,SN74LVC1T45MDCKREP,5.5,,0.030864198,0.00097676,0.0014404262,B supply 1.65–5.5 V,100,Review,"Capacitive power incl load, overlaps series resistor. 4/21 pF Cpd proxy, 15 pF load. A supply 3.0–3.6 V. Verify rail edges, radiation approval and mixed-rail current."
-S1 clocks,C910,Local bypass,100n,Select to specification,5.5,,,,,16 V,34.375,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,R912,Receiver damping,180,Select to specification,5.5,0.001747806,0.030864198,0.0003975,0.00054436996,100 mW before derating,0.54436996,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S1 clocks,R913,SYNC hold low,10k,Select to specification,5.5,0.00055555556,0.00055555556,0.00125,0.0030555556,100 mW before derating,3.0555556,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S1 clocks,R914,Source damping,100,Select to specification,3.6,0.0012982506,0.036363636,0.00013068,0.00016686,100 mW before derating,0.16686,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S1 clocks,C911,Local bypass,100n,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,U904,SYNC receiver isolation,SN74LVC1T45-EP,SN74LVC1T45MDCKREP,5.5,,0.030864198,0.00097676,0.0014404262,B supply 1.65–5.5 V,100,Review,"Capacitive power incl load, overlaps series resistor. 4/21 pF Cpd proxy, 15 pF load. A supply 3.0–3.6 V. Verify rail edges, radiation approval and mixed-rail current."
-S1 clocks,C912,Local bypass,100n,Select to specification,5.5,,,,,16 V,34.375,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S1 clocks,R915,Receiver damping,180,Select to specification,5.5,0.001747806,0.030864198,0.0003975,0.00054436996,100 mW before derating,0.54436996,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S1 clocks,R916,SYNC hold low,10k,Select to specification,5.5,0.00055555556,0.00055555556,0.00125,0.0030555556,100 mW before derating,3.0555556,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S2 clocks,C931,Local bypass,1u,Select to specification,6.3,,,,,50 V,12.6,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S2 clocks,C932,Local bypass,100n,Select to specification,6.3,,,,,50 V,12.6,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S2 clocks,C933,Local bypass,1u,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S2 clocks,C934,Local bypass,100n,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S2 clocks,R931,Pin-mode pull-up,10k,Select to specification,3.6,0.00036363636,0.00036363636,,0.0013090909,100 mW before derating,1.3090909,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S2 clocks,R932,Pin-mode pull-up,10k,Select to specification,3.6,0.00036363636,0.00036363636,,0.0013090909,100 mW before derating,1.3090909,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S2 clocks,R933,Ready pull-up,10k,Select to specification,3.6,0.00036363636,0.00036363636,,0.0013090909,100 mW before derating,1.3090909,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S2 clocks,R934,Oscillator trim,12k7,Select to specification,3.6,0.000284175,0.000284175,,0.00102303,100 mW before derating,1.02303,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. Trim bound uses 0.1% and 15 ppm/K over 100 K.
-S2 clocks,U930,Clock leader,ISL74420SLH,ISL74420SLHMF,6.3,,,0.132,0.2394,PVIN 3–18 V,35,Screen,"Whole input allocation including local 3.3 V loads. 22 mA typical at 12 V projected to 6 V. 38 mA screening budget, not a guaranteed maximum. Do not sum with A-side loads."
-S2 clocks,R935,Source damping,100,Select to specification,3.6,0.0012982506,0.036363636,0.00013068,0.00016686,100 mW before derating,0.16686,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S2 clocks,C935,Local bypass,100n,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S2 clocks,U931,SYNC receiver isolation,SN74LVC1T45-EP,SN74LVC1T45MDCKREP,5.5,,0.030864198,0.00097676,0.0014404262,B supply 1.65–5.5 V,100,Review,"Capacitive power incl load, overlaps series resistor. 4/21 pF Cpd proxy, 15 pF load. A supply 3.0–3.6 V. Verify rail edges, radiation approval and mixed-rail current."
-S2 clocks,C936,Local bypass,100n,Select to specification,5.5,,,,,16 V,34.375,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S2 clocks,R936,Receiver damping,180,Select to specification,5.5,0.001747806,0.030864198,0.0003975,0.00054436996,100 mW before derating,0.54436996,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S2 clocks,R937,SYNC hold low,10k,Select to specification,5.5,0.00055555556,0.00055555556,0.00125,0.0030555556,100 mW before derating,3.0555556,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S2 clocks,R938,Source damping,100,Select to specification,3.6,0.0012982506,0.036363636,0.00013068,0.00016686,100 mW before derating,0.16686,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S2 clocks,C937,Local bypass,100n,Select to specification,3.6,,,,,16 V,22.5,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S2 clocks,U932,SYNC receiver isolation,SN74LVC1T45-EP,SN74LVC1T45MDCKREP,5.5,,0.030864198,0.00097676,0.0014404262,B supply 1.65–5.5 V,100,Review,"Capacitive power incl load, overlaps series resistor. 4/21 pF Cpd proxy, 15 pF load. A supply 3.0–3.6 V. Verify rail edges, radiation approval and mixed-rail current."
-S2 clocks,C938,Local bypass,100n,Select to specification,5.5,,,,,16 V,34.375,Review,"DC stress only. Local pulse current, DC bias retention and Irms² ESR heat require impedance model or measurement."
-S2 clocks,R939,Receiver damping,180,Select to specification,5.5,0.001747806,0.030864198,0.0003975,0.00054436996,100 mW before derating,0.54436996,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S2 clocks,R940,SYNC hold low,10k,Select to specification,5.5,0.00055555556,0.00055555556,0.00125,0.0030555556,100 mW before derating,3.0555556,Screen,Conservative continuous full-rail bias bound. Check selected part derating at temperature. 
-S2 clocks,R941,Source damping,100,Select to specification,3.6,0.0012982506,0.036363636,0.00013068,0.00016686,100 mW before derating,0.16686,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S2 clocks,TP932,Clock access,pad,PCB land,3.6,,,,,,,N/A,Bare PCB probe land. Include parasitics in clock load.
-S2 clocks,R942,Source damping,100,Select to specification,3.6,0.0012982506,0.036363636,0.00013068,0.00016686,100 mW before derating,0.16686,Screen,"Conservative full C V² f charged to resistor, plus B-side DC. Peak V/R ignores driver resistance. Verify pulse rating, edge rate and trace ringing."
-S2 clocks,TP933,Clock access,pad,PCB land,3.6,,,,,,,N/A,Bare PCB probe land. Include parasitics in clock load.
+Sheet,Ref,Value,Role,Rule,Quantity,Estimate,Allowed_or_proxy,Percent,Status,Note
+Clock_S1,C901,1u,Local bypass,C1 T4,DC_V,12,30.0,40.0,OPEN,Verify effective capacitance and DC plus peak AC. C1 style and part number open.
+Clock_S1,C901,1u,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,C902,100n,Local bypass,C1 T4,DC_V,12,30.0,40.0,OPEN,Verify effective capacitance and DC plus peak AC. C1 style and part number open.
+Clock_S1,C902,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,C903,2.2u,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C903,2.2u,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,C904,100n,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C904,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,R901,10k,Pin-mode pull-up,R2 T4 RM,Load_mW,1.309091,47.5,2.755981,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S1,R901,10k,Pin-mode pull-up,R2 T4 RM,DC_or_RMS_V,3.6,21.685248,16.601147,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R902,10k,Pin-mode pull-up,R2 T4 RM,Load_mW,1.309091,47.5,2.755981,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S1,R902,10k,Pin-mode pull-up,R2 T4 RM,DC_or_RMS_V,3.6,21.685248,16.601147,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R903,10k,Ready pull-up,R2 T4 RM,Load_mW,1.309091,47.5,2.755981,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S1,R903,10k,Ready pull-up,R2 T4 RM,DC_or_RMS_V,3.6,21.685248,16.601147,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R904,12k7,Oscillator trim,R2 T4 RM,Load_mW,1.02303,47.5,2.153747,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S1,R904,12k7,Oscillator trim,R2 T4 RM,DC_or_RMS_V,3.6,24.530428,14.675651,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,U900,ISL74420SLH,Clock leader,M3 T4 linear,PVIN_V,12,16.0,75.0,MODEL,Use the stricter linear supply factor for the mixed-function leader. Include actual bus transients at closeout.
+Clock_S1,U900,ISL74420SLH,Clock leader,M3 T4 linear,VCCEXT_V,3.6,5.2,69.230769,MODEL,Local VCC tied to VCCEXT. Check pin tracking.
+Clock_S1,U900,ISL74420SLH,Clock leader,M3 T4 linear,Tj_C,90.944,110,82.676364,OPEN,Absolute Tj as rating proxy. No separate operating Tj maximum identified. Test-board thermal impedance only.
+Clock_S1,U900,ISL74420SLH,Clock leader,M3 T4 linear,Budget_W,0.456,,,OPEN,Need rated PD at installed conditions for 0.75 factor. Includes pull-ups and A-side taps.
+Clock_S1,U900,ISL74420SLH,Clock leader,M3 T4,CLKOUT_MHz,1.072917,38.4,2.794054,OPEN,48 MHz undivided output option used as a comparison. Fixed oscillator is internal. Verify applicability.
+Clock_S1,R905,470,Source damping,R2 T4 RM,Load_mW,0.64156,47.5,1.350653,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S1,R905,470,Source damping,R2 T4 RM,DC_or_RMS_V,0.551859,4.70125,11.738563,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R905,470,Source damping,R2 T4 note 2,Pulse_V,3.6,,,OPEN,Verify pulse curve and board ringing. First-order peak power 27.85 mW.
+Clock_S1,R905,470,Source damping,M3/M4 T4,Source_peak_mA,7.736944,8,96.711799,OPEN,"V/Rmin, no allowance for inductive overshoot. 0.8 times 10 mA static test point is a comparison only."
+Clock_S1,C905,100n,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C905,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,U901,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCA_V,3.6,4.4,81.818182,MODEL,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 4.90 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S1,U901,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCB_V,5.3,5.25,100.952381,HOLD,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 5.75 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S1,U901,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Tj_C,,95,,OPEN,95 C ceiling. Also verify 0.8 times specified operating Tj. No Tj rating in SCES768.
+Clock_S1,U901,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Clock_MHz,1.072917,,,OPEN,"Need rated maximum toggle frequency for 0.8 rule. Confirm mixed-supply propagation, off-state, TID, SEE and PEM approval."
+Clock_S1,C906,100n,Local bypass,C1 T4,DC_V,5.5,9.6,57.291667,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C906,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,R906,240,Receiver damping,R2 T4 RM,Load_mW,0.565592,47.5,1.190719,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S1,R906,240,Receiver damping,R2 T4 RM,DC_or_RMS_V,0.370269,3.359464,11.02168,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R906,240,Receiver damping,R2 T4 note 2,Pulse_V,5.5,,,OPEN,Verify pulse curve and board ringing. First-order peak power 127.31 mW.
+Clock_S1,R906,240,Receiver damping,M3/M4 T4,Source_peak_mA,23.148148,25.6,90.422454,MODEL,"V/Rmin, no allowance for inductive overshoot. 0.8 times 32 mA B-side rating."
+Clock_S1,R907,10k,SYNC hold low,R2 T4 RM,Load_mW,3.055556,47.5,6.432749,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S1,R907,10k,SYNC hold low,R2 T4 RM,DC_or_RMS_V,5.5,21.685248,25.362864,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R908,470,Source damping,R2 T4 RM,Load_mW,0.64156,47.5,1.350653,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S1,R908,470,Source damping,R2 T4 RM,DC_or_RMS_V,0.551859,4.70125,11.738563,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R908,470,Source damping,R2 T4 note 2,Pulse_V,3.6,,,OPEN,Verify pulse curve and board ringing. First-order peak power 27.85 mW.
+Clock_S1,R908,470,Source damping,M3/M4 T4,Source_peak_mA,7.736944,8,96.711799,OPEN,"V/Rmin, no allowance for inductive overshoot. 0.8 times 10 mA static test point is a comparison only."
+Clock_S1,C907,100n,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C907,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,U902,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCA_V,3.6,4.4,81.818182,MODEL,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 4.90 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S1,U902,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCB_V,5.3,5.25,100.952381,HOLD,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 5.75 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S1,U902,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Tj_C,,95,,OPEN,95 C ceiling. Also verify 0.8 times specified operating Tj. No Tj rating in SCES768.
+Clock_S1,U902,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Clock_MHz,1.072917,,,OPEN,"Need rated maximum toggle frequency for 0.8 rule. Confirm mixed-supply propagation, off-state, TID, SEE and PEM approval."
+Clock_S1,C908,100n,Local bypass,C1 T4,DC_V,5.5,9.6,57.291667,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C908,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,R909,240,Receiver damping,R2 T4 RM,Load_mW,0.565592,47.5,1.190719,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S1,R909,240,Receiver damping,R2 T4 RM,DC_or_RMS_V,0.370269,3.359464,11.02168,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R909,240,Receiver damping,R2 T4 note 2,Pulse_V,5.5,,,OPEN,Verify pulse curve and board ringing. First-order peak power 127.31 mW.
+Clock_S1,R909,240,Receiver damping,M3/M4 T4,Source_peak_mA,23.148148,25.6,90.422454,MODEL,"V/Rmin, no allowance for inductive overshoot. 0.8 times 32 mA B-side rating."
+Clock_S1,R910,10k,SYNC hold low,R2 T4 RM,Load_mW,3.055556,47.5,6.432749,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S1,R910,10k,SYNC hold low,R2 T4 RM,DC_or_RMS_V,5.5,21.685248,25.362864,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R911,470,Source damping,R2 T4 RM,Load_mW,0.64156,47.5,1.350653,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S1,R911,470,Source damping,R2 T4 RM,DC_or_RMS_V,0.551859,4.70125,11.738563,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R911,470,Source damping,R2 T4 note 2,Pulse_V,3.6,,,OPEN,Verify pulse curve and board ringing. First-order peak power 27.85 mW.
+Clock_S1,R911,470,Source damping,M3/M4 T4,Source_peak_mA,7.736944,8,96.711799,OPEN,"V/Rmin, no allowance for inductive overshoot. 0.8 times 10 mA static test point is a comparison only."
+Clock_S1,C909,100n,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C909,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,U903,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCA_V,3.6,4.4,81.818182,MODEL,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 4.90 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S1,U903,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCB_V,5.3,5.25,100.952381,HOLD,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 5.75 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S1,U903,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Tj_C,,95,,OPEN,95 C ceiling. Also verify 0.8 times specified operating Tj. No Tj rating in SCES768.
+Clock_S1,U903,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Clock_MHz,1.072917,,,OPEN,"Need rated maximum toggle frequency for 0.8 rule. Confirm mixed-supply propagation, off-state, TID, SEE and PEM approval."
+Clock_S1,C910,100n,Local bypass,C1 T4,DC_V,5.5,9.6,57.291667,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C910,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,R912,240,Receiver damping,R2 T4 RM,Load_mW,0.565592,47.5,1.190719,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S1,R912,240,Receiver damping,R2 T4 RM,DC_or_RMS_V,0.370269,3.359464,11.02168,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R912,240,Receiver damping,R2 T4 note 2,Pulse_V,5.5,,,OPEN,Verify pulse curve and board ringing. First-order peak power 127.31 mW.
+Clock_S1,R912,240,Receiver damping,M3/M4 T4,Source_peak_mA,23.148148,25.6,90.422454,MODEL,"V/Rmin, no allowance for inductive overshoot. 0.8 times 32 mA B-side rating."
+Clock_S1,R913,10k,SYNC hold low,R2 T4 RM,Load_mW,3.055556,47.5,6.432749,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S1,R913,10k,SYNC hold low,R2 T4 RM,DC_or_RMS_V,5.5,21.685248,25.362864,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R914,470,Source damping,R2 T4 RM,Load_mW,0.64156,47.5,1.350653,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S1,R914,470,Source damping,R2 T4 RM,DC_or_RMS_V,0.551859,4.70125,11.738563,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R914,470,Source damping,R2 T4 note 2,Pulse_V,3.6,,,OPEN,Verify pulse curve and board ringing. First-order peak power 27.85 mW.
+Clock_S1,R914,470,Source damping,M3/M4 T4,Source_peak_mA,7.736944,8,96.711799,OPEN,"V/Rmin, no allowance for inductive overshoot. 0.8 times 10 mA static test point is a comparison only."
+Clock_S1,C911,100n,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C911,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,U904,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCA_V,3.6,4.4,81.818182,MODEL,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 4.90 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S1,U904,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCB_V,5.3,5.25,100.952381,HOLD,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 5.75 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S1,U904,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Tj_C,,95,,OPEN,95 C ceiling. Also verify 0.8 times specified operating Tj. No Tj rating in SCES768.
+Clock_S1,U904,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Clock_MHz,1.072917,,,OPEN,"Need rated maximum toggle frequency for 0.8 rule. Confirm mixed-supply propagation, off-state, TID, SEE and PEM approval."
+Clock_S1,C912,100n,Local bypass,C1 T4,DC_V,5.5,9.6,57.291667,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S1,C912,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S1,R915,240,Receiver damping,R2 T4 RM,Load_mW,0.565592,47.5,1.190719,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S1,R915,240,Receiver damping,R2 T4 RM,DC_or_RMS_V,0.370269,3.359464,11.02168,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S1,R915,240,Receiver damping,R2 T4 note 2,Pulse_V,5.5,,,OPEN,Verify pulse curve and board ringing. First-order peak power 127.31 mW.
+Clock_S1,R915,240,Receiver damping,M3/M4 T4,Source_peak_mA,23.148148,25.6,90.422454,MODEL,"V/Rmin, no allowance for inductive overshoot. 0.8 times 32 mA B-side rating."
+Clock_S1,R916,10k,SYNC hold low,R2 T4 RM,Load_mW,3.055556,47.5,6.432749,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S1,R916,10k,SYNC hold low,R2 T4 RM,DC_or_RMS_V,5.5,21.685248,25.362864,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,C931,1u,Local bypass,C1 T4,DC_V,6.3,30.0,21.0,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S2,C931,1u,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S2,C932,100n,Local bypass,C1 T4,DC_V,6.3,30.0,21.0,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S2,C932,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S2,C933,2.2u,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S2,C933,2.2u,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S2,C934,100n,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S2,C934,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S2,R931,10k,Pin-mode pull-up,R2 T4 RM,Load_mW,1.309091,47.5,2.755981,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S2,R931,10k,Pin-mode pull-up,R2 T4 RM,DC_or_RMS_V,3.6,21.685248,16.601147,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R932,10k,Pin-mode pull-up,R2 T4 RM,Load_mW,1.309091,47.5,2.755981,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S2,R932,10k,Pin-mode pull-up,R2 T4 RM,DC_or_RMS_V,3.6,21.685248,16.601147,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R933,10k,Ready pull-up,R2 T4 RM,Load_mW,1.309091,47.5,2.755981,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S2,R933,10k,Ready pull-up,R2 T4 RM,DC_or_RMS_V,3.6,21.685248,16.601147,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R934,12k7,Oscillator trim,R2 T4 RM,Load_mW,1.02303,47.5,2.153747,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S2,R934,12k7,Oscillator trim,R2 T4 RM,DC_or_RMS_V,3.6,24.530428,14.675651,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,U930,ISL74420SLH,Clock leader,M3 T4 linear,PVIN_V,6.3,16.0,39.375,MODEL,Use the stricter linear supply factor for the mixed-function leader. Include actual bus transients at closeout.
+Clock_S2,U930,ISL74420SLH,Clock leader,M3 T4 linear,VCCEXT_V,3.6,5.2,69.230769,MODEL,Local VCC tied to VCCEXT. Check pin tracking.
+Clock_S2,U930,ISL74420SLH,Clock leader,M3 T4 linear,Tj_C,85.7456,110,77.950545,OPEN,Absolute Tj as rating proxy. No separate operating Tj maximum identified. Test-board thermal impedance only.
+Clock_S2,U930,ISL74420SLH,Clock leader,M3 T4 linear,Budget_W,0.2394,,,OPEN,Need rated PD at installed conditions for 0.75 factor. Includes pull-ups and A-side taps.
+Clock_S2,U930,ISL74420SLH,Clock leader,M3 T4,CLKOUT_MHz,1.072917,38.4,2.794054,OPEN,48 MHz undivided output option used as a comparison. Fixed oscillator is internal. Verify applicability.
+Clock_S2,R935,470,Source damping,R2 T4 RM,Load_mW,0.64156,47.5,1.350653,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S2,R935,470,Source damping,R2 T4 RM,DC_or_RMS_V,0.551859,4.70125,11.738563,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R935,470,Source damping,R2 T4 note 2,Pulse_V,3.6,,,OPEN,Verify pulse curve and board ringing. First-order peak power 27.85 mW.
+Clock_S2,R935,470,Source damping,M3/M4 T4,Source_peak_mA,7.736944,8,96.711799,OPEN,"V/Rmin, no allowance for inductive overshoot. 0.8 times 10 mA static test point is a comparison only."
+Clock_S2,C935,100n,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S2,C935,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S2,U931,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCA_V,3.6,4.4,81.818182,MODEL,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 4.90 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S2,U931,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCB_V,5.3,5.25,100.952381,HOLD,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 5.75 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S2,U931,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Tj_C,,95,,OPEN,95 C ceiling. Also verify 0.8 times specified operating Tj. No Tj rating in SCES768.
+Clock_S2,U931,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Clock_MHz,1.072917,,,OPEN,"Need rated maximum toggle frequency for 0.8 rule. Confirm mixed-supply propagation, off-state, TID, SEE and PEM approval."
+Clock_S2,C936,100n,Local bypass,C1 T4,DC_V,5.5,9.6,57.291667,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S2,C936,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S2,R936,240,Receiver damping,R2 T4 RM,Load_mW,0.565592,47.5,1.190719,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S2,R936,240,Receiver damping,R2 T4 RM,DC_or_RMS_V,0.370269,3.359464,11.02168,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R936,240,Receiver damping,R2 T4 note 2,Pulse_V,5.5,,,OPEN,Verify pulse curve and board ringing. First-order peak power 127.31 mW.
+Clock_S2,R936,240,Receiver damping,M3/M4 T4,Source_peak_mA,23.148148,25.6,90.422454,MODEL,"V/Rmin, no allowance for inductive overshoot. 0.8 times 32 mA B-side rating."
+Clock_S2,R937,10k,SYNC hold low,R2 T4 RM,Load_mW,3.055556,47.5,6.432749,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S2,R937,10k,SYNC hold low,R2 T4 RM,DC_or_RMS_V,5.5,21.685248,25.362864,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R938,470,Source damping,R2 T4 RM,Load_mW,0.64156,47.5,1.350653,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S2,R938,470,Source damping,R2 T4 RM,DC_or_RMS_V,0.551859,4.70125,11.738563,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R938,470,Source damping,R2 T4 note 2,Pulse_V,3.6,,,OPEN,Verify pulse curve and board ringing. First-order peak power 27.85 mW.
+Clock_S2,R938,470,Source damping,M3/M4 T4,Source_peak_mA,7.736944,8,96.711799,OPEN,"V/Rmin, no allowance for inductive overshoot. 0.8 times 10 mA static test point is a comparison only."
+Clock_S2,C937,100n,Local bypass,C1 T4,DC_V,3.6,9.6,37.5,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S2,C937,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S2,U932,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCA_V,3.6,4.4,81.818182,MODEL,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 4.90 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S2,U932,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,VCCB_V,5.3,5.25,100.952381,HOLD,"Use 5.5 V recommended max conservatively. If 6.5 V abs max is accepted, limit becomes 5.75 V before recommended limit. VCCB uses the ISL73847SEH LDO upper test value. Confirm range, startup and overshoot."
+Clock_S2,U932,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Tj_C,,95,,OPEN,95 C ceiling. Also verify 0.8 times specified operating Tj. No Tj rating in SCES768.
+Clock_S2,U932,SN74LVC1T45-EP,SYNC receiver isolation,M4 T4 digital,Clock_MHz,1.072917,,,OPEN,"Need rated maximum toggle frequency for 0.8 rule. Confirm mixed-supply propagation, off-state, TID, SEE and PEM approval."
+Clock_S2,C938,100n,Local bypass,C1 T4,DC_V,5.5,9.6,57.291667,OPEN,"Verify effective capacitance and DC plus peak AC. C1 style and part number open. CCR, CKR or CDR would require at least 100 V under note 2."
+Clock_S2,C938,100n,Local bypass,C1 T4,Ta_C,80,110,72.727273,MODEL,Ceramic analog. Replace with local temperature.
+Clock_S2,R939,240,Receiver damping,R2 T4 RM,Load_mW,0.565592,47.5,1.190719,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S2,R939,240,Receiver damping,R2 T4 RM,DC_or_RMS_V,0.370269,3.359464,11.02168,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R939,240,Receiver damping,R2 T4 note 2,Pulse_V,5.5,,,OPEN,Verify pulse curve and board ringing. First-order peak power 127.31 mW.
+Clock_S2,R939,240,Receiver damping,M3/M4 T4,Source_peak_mA,23.148148,25.6,90.422454,MODEL,"V/Rmin, no allowance for inductive overshoot. 0.8 times 32 mA B-side rating."
+Clock_S2,R940,10k,SYNC hold low,R2 T4 RM,Load_mW,3.055556,47.5,6.432749,MODEL,"0.1 W minimum, 70 to 118 C slope. Continuous full bias."
+Clock_S2,R940,10k,SYNC hold low,R2 T4 RM,DC_or_RMS_V,5.5,21.685248,25.362864,MODEL,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R941,470,Source damping,R2 T4 RM,Load_mW,0.64156,47.5,1.350653,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S2,R941,470,Source damping,R2 T4 RM,DC_or_RMS_V,0.551859,4.70125,11.738563,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R941,470,Source damping,R2 T4 note 2,Pulse_V,3.6,,,OPEN,Verify pulse curve and board ringing. First-order peak power 27.85 mW.
+Clock_S2,R941,470,Source damping,M3/M4 T4,Source_peak_mA,7.736944,8,96.711799,OPEN,"V/Rmin, no allowance for inductive overshoot. 0.8 times 10 mA static test point is a comparison only."
+Clock_S2,TP932,pad,Clock access,PCB pad,Voltage_V,3.6,,,N/A,Probe parasitics count against launch load budget.
+Clock_S2,R942,470,Source damping,R2 T4 RM,Load_mW,0.64156,47.5,1.350653,OPEN,"0.1 W minimum, 70 to 118 C slope. CV^2 f plus DC allocation. Confirm repetitive pulses with vendor."
+Clock_S2,R942,470,Source damping,R2 T4 RM,DC_or_RMS_V,0.551859,4.70125,11.738563,OPEN,Continuous or regular AC check. Does not cover pulse rating.
+Clock_S2,R942,470,Source damping,R2 T4 note 2,Pulse_V,3.6,,,OPEN,Verify pulse curve and board ringing. First-order peak power 27.85 mW.
+Clock_S2,R942,470,Source damping,M3/M4 T4,Source_peak_mA,7.736944,8,96.711799,OPEN,"V/Rmin, no allowance for inductive overshoot. 0.8 times 10 mA static test point is a comparison only."
+Clock_S2,TP933,pad,Clock access,PCB pad,Voltage_V,3.6,,,N/A,Probe parasitics count against launch load budget.

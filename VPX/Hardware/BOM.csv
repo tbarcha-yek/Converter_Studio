@@ -1,0 +1,559 @@
+Assembly,Rail,Ref,Qty,Role,Value,MPN,Specification,Package,Phase,W_mm,H_mm,Area_mm2
+6V_IBC,6V_IBC,U101,1,Controller,ISL73847SEHMF,ISL73847SEHMF,"CDFP K24.A, lid at GND",CDFP24,A,26.0,17.0,442.0
+6V_IBC,6V_IBC,C101,1,Controller bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,A,5.6,3.6,20.16
+6V_IBC,6V_IBC,C102,1,Controller bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,C103,1,VCC bypass,1u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+6V_IBC,6V_IBC,R101,1,FS,137k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,R102,1,SLOPE,75k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,C104,1,SLOPE filter,100p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,R103,1,SYNC output,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,C105,1,Soft start,100n,Select to specification,"16 V min, stable C0G or equivalent, 2% at bias",1206,A,5.4,2.6,14.04
+6V_IBC,6V_IBC,C106,1,Reference,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+6V_IBC,6V_IBC,R104,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,R105,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,R106,1,PG pullup,10k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,R107,1,FLT pullup,4.99k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,R108,1,EN default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,R109,1,IMON,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,C107,1,IMON filter,10n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+6V_IBC,6V_IBC,R110,1,Feedback top,54k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+6V_IBC,6V_IBC,R111,1,Feedback bottom,6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+6V_IBC,6V_IBC,R112,1,Kelvin return,0R,Select to specification,"0 ohm link at load ground, <=20 mohm",0603,,3.0,1.8,5.4
+6V_IBC,6V_IBC,R113,1,COMP R,2.21k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+6V_IBC,6V_IBC,C108,1,COMP C,22n,Select to specification,"16 V min, stable C0G or equivalent, 5%",1206,,5.4,2.6,14.04
+6V_IBC,6V_IBC,C109,1,COMP pole,390p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,,3.0,1.8,5.4
+6V_IBC,6V_IBC,C110,1,Input bulk,100u,Select to specification,"25 V Al polymer, 20%, ESR <=20 mohm, qualify type and ripple",Radial 10x13,,11.6,11.6,134.56
+6V_IBC,6V_IBC,C111,1,Output bulk,100u,T541X107K025AH6720,"25 V, polymer 10%, 35 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+6V_IBC,6V_IBC,C112,1,Output bulk,100u,T541X107K025AH6720,"25 V, polymer 10%, 35 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+6V_IBC,6V_IBC,C113,1,Output bulk,100u,T541X107K025AH6720,"25 V, polymer 10%, 35 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+6V_IBC,6V_IBC,C115,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+6V_IBC,6V_IBC,C116,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+6V_IBC,6V_IBC,C117,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+6V_IBC,6V_IBC,C118,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+6V_IBC,6V_IBC,U111,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,1,9.4,9.4,88.36
+6V_IBC,6V_IBC,R114,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+6V_IBC,6V_IBC,R115,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+6V_IBC,6V_IBC,R116,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+6V_IBC,6V_IBC,R117,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+6V_IBC,6V_IBC,Q101,1,High side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,1,4.4,4.4,19.36
+6V_IBC,6V_IBC,Q102,1,Low side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,1,4.4,4.4,19.36
+6V_IBC,6V_IBC,L101,1,Phase inductor,2.2uH,AE524PYA222MSH,"20%, Group A, DCR max 6.6 mohm, verify differential L",AE524PYA,1,8.5,8,68.0
+6V_IBC,6V_IBC,R118,1,Shunt,5m,VMP-R005-0.5-PMT,"DLA 25005-0R005DT, 0.5%, 1.5 W, Kelvin, confirm ESL",2 term,1,7.0,4.0,28.0
+6V_IBC,6V_IBC,R119,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+6V_IBC,6V_IBC,C119,1,ISEN C,6n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,1,3.6,2.1,7.56
+6V_IBC,6V_IBC,C120,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+6V_IBC,6V_IBC,C121,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+6V_IBC,6V_IBC,C122,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+6V_IBC,6V_IBC,C123,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+6V_IBC,6V_IBC,C124,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+6V_IBC,6V_IBC,C125,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+6V_IBC,6V_IBC,C126,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,1,3.6,2.1,7.56
+6V_IBC,6V_IBC,C127,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,1,5.4,2.6,14.04
+6V_IBC,6V_IBC,R120,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+6V_IBC,6V_IBC,R121,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+6V_IBC,6V_IBC,C128,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,1,3.6,2.1,7.56
+6V_IBC,6V_IBC,R122,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+6V_IBC,6V_IBC,R123,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+6V_IBC,6V_IBC,C129,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,1,3.0,1.8,5.4
+6V_IBC,6V_IBC,U112,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,2,9.4,9.4,88.36
+6V_IBC,6V_IBC,R124,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+6V_IBC,6V_IBC,R125,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+6V_IBC,6V_IBC,R126,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+6V_IBC,6V_IBC,R127,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+6V_IBC,6V_IBC,Q103,1,High side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,2,4.4,4.4,19.36
+6V_IBC,6V_IBC,Q104,1,Low side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,2,4.4,4.4,19.36
+6V_IBC,6V_IBC,L102,1,Phase inductor,2.2uH,AE524PYA222MSH,"20%, Group A, DCR max 6.6 mohm, verify differential L",AE524PYA,2,8.5,8,68.0
+6V_IBC,6V_IBC,R128,1,Shunt,5m,VMP-R005-0.5-PMT,"DLA 25005-0R005DT, 0.5%, 1.5 W, Kelvin, confirm ESL",2 term,2,7.0,4.0,28.0
+6V_IBC,6V_IBC,R129,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+6V_IBC,6V_IBC,C130,1,ISEN C,6n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,2,3.6,2.1,7.56
+6V_IBC,6V_IBC,C131,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+6V_IBC,6V_IBC,C132,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+6V_IBC,6V_IBC,C133,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+6V_IBC,6V_IBC,C134,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+6V_IBC,6V_IBC,C135,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+6V_IBC,6V_IBC,C136,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+6V_IBC,6V_IBC,C137,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,2,3.6,2.1,7.56
+6V_IBC,6V_IBC,C138,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,2,5.4,2.6,14.04
+6V_IBC,6V_IBC,R130,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+6V_IBC,6V_IBC,R131,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+6V_IBC,6V_IBC,C139,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,2,3.6,2.1,7.56
+6V_IBC,6V_IBC,R132,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+6V_IBC,6V_IBC,R133,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+6V_IBC,6V_IBC,C140,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,2,3.0,1.8,5.4
+3V3,3V3,U201,1,Controller,ISL73847SEHMF,ISL73847SEHMF,"CDFP K24.A, lid at GND",CDFP24,A,26.0,17.0,442.0
+3V3,3V3,C201,1,Controller bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,A,5.6,3.6,20.16
+3V3,3V3,C202,1,Controller bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,A,3.0,1.8,5.4
+3V3,3V3,C203,1,VCC bypass,1u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+3V3,3V3,R201,1,FS,137k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+3V3,3V3,R202,1,SLOPE,48.7k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+3V3,3V3,C204,1,SLOPE filter,100p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+3V3,3V3,R203,1,SYNC output,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+3V3,3V3,C205,1,Soft start,58.3n,Select to specification,"16 V min, stable C0G or equivalent, 2% at bias",1206,A,5.4,2.6,14.04
+3V3,3V3,C206,1,Reference,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+3V3,3V3,R204,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+3V3,3V3,R205,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+3V3,3V3,R206,1,PG pullup,10k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+3V3,3V3,R207,1,FLT pullup,4.99k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+3V3,3V3,R208,1,EN default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+3V3,3V3,R209,1,IMON,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+3V3,3V3,C207,1,IMON filter,10n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+3V3,3V3,R210,1,Feedback top,27k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+3V3,3V3,R211,1,Feedback bottom,6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+3V3,3V3,R212,1,Kelvin return,0R,Select to specification,"0 ohm link at load ground, <=20 mohm",0603,,3.0,1.8,5.4
+3V3,3V3,R213,1,COMP R,2.49k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+3V3,3V3,C208,1,COMP C,22n,Select to specification,"16 V min, stable C0G or equivalent, 5%",1206,,5.4,2.6,14.04
+3V3,3V3,C209,1,COMP pole,470p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,,3.0,1.8,5.4
+3V3,3V3,C210,1,Input bulk,100u,Select to specification,"25 V Al polymer, 20%, ESR <=20 mohm, qualify type and ripple",Radial 10x13,,11.6,11.6,134.56
+3V3,3V3,C211,1,Output bulk,330u,T541X337K016AH6720,"16 V, polymer 10%, 25 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+3V3,3V3,C212,1,Output bulk,330u,T541X337K016AH6720,"16 V, polymer 10%, 25 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+3V3,3V3,C213,1,Output bulk,330u,T541X337K016AH6720,"16 V, polymer 10%, 25 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+3V3,3V3,C214,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+3V3,3V3,C215,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+3V3,3V3,C216,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+3V3,3V3,C217,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+3V3,3V3,U211,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,1,9.4,9.4,88.36
+3V3,3V3,R214,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+3V3,3V3,R215,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+3V3,3V3,R216,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+3V3,3V3,R217,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+3V3,3V3,Q201,1,High side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,1,4.4,4.4,19.36
+3V3,3V3,Q202,1,Low side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,1,4.4,4.4,19.36
+3V3,3V3,L201,1,Phase inductor,1.5uH,AE526PGA152MSH,"20%, Group A, DCR max 3.8 mohm, verify differential L",AE526PGA,1,8.5,8,68.0
+3V3,3V3,R218,1,Shunt,4m,SMT-R004-1.0-PW,"ESCC 400102706R004F, 1%, 3 W, Kelvin, confirm ESL",2 term,1,8.4,5.6,47.04
+3V3,3V3,R219,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+3V3,3V3,C218,1,ISEN C,7.5n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,1,3.6,2.1,7.56
+3V3,3V3,C219,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+3V3,3V3,C220,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+3V3,3V3,C221,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+3V3,3V3,C222,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+3V3,3V3,C223,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+3V3,3V3,C224,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+3V3,3V3,C225,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,1,3.6,2.1,7.56
+3V3,3V3,C226,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,1,5.4,2.6,14.04
+3V3,3V3,R220,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+3V3,3V3,R221,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+3V3,3V3,C227,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,1,3.6,2.1,7.56
+3V3,3V3,R222,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+3V3,3V3,R223,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+3V3,3V3,C228,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,1,3.0,1.8,5.4
+3V3,3V3,U212,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,2,9.4,9.4,88.36
+3V3,3V3,R224,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+3V3,3V3,R225,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+3V3,3V3,R226,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+3V3,3V3,R227,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+3V3,3V3,Q203,1,High side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,2,4.4,4.4,19.36
+3V3,3V3,Q204,1,Low side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,2,4.4,4.4,19.36
+3V3,3V3,L202,1,Phase inductor,1.5uH,AE526PGA152MSH,"20%, Group A, DCR max 3.8 mohm, verify differential L",AE526PGA,2,8.5,8,68.0
+3V3,3V3,R228,1,Shunt,4m,SMT-R004-1.0-PW,"ESCC 400102706R004F, 1%, 3 W, Kelvin, confirm ESL",2 term,2,8.4,5.6,47.04
+3V3,3V3,R229,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+3V3,3V3,C229,1,ISEN C,7.5n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,2,3.6,2.1,7.56
+3V3,3V3,C230,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+3V3,3V3,C231,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+3V3,3V3,C232,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+3V3,3V3,C233,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+3V3,3V3,C234,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+3V3,3V3,C235,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+3V3,3V3,C236,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,2,3.6,2.1,7.56
+3V3,3V3,C237,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,2,5.4,2.6,14.04
+3V3,3V3,R230,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+3V3,3V3,R231,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+3V3,3V3,C238,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,2,3.6,2.1,7.56
+3V3,3V3,R232,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+3V3,3V3,R233,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+3V3,3V3,C239,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,2,3.0,1.8,5.4
+2V5,2V5,U301,1,Controller,ISL73847SEHMF,ISL73847SEHMF,"CDFP K24.A, lid at GND",CDFP24,A,26.0,17.0,442.0
+2V5,2V5,C301,1,Controller bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,A,5.6,3.6,20.16
+2V5,2V5,C302,1,Controller bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,A,3.0,1.8,5.4
+2V5,2V5,C303,1,VCC bypass,1u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+2V5,2V5,R301,1,FS,137k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+2V5,2V5,R302,1,SLOPE,54.9k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+2V5,2V5,C304,1,SLOPE filter,100p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+2V5,2V5,R303,1,SYNC output,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+2V5,2V5,C305,1,Soft start,58.3n,Select to specification,"16 V min, stable C0G or equivalent, 2% at bias",1206,A,5.4,2.6,14.04
+2V5,2V5,C306,1,Reference,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+2V5,2V5,R304,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+2V5,2V5,R305,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+2V5,2V5,R306,1,PG pullup,10k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+2V5,2V5,R307,1,FLT pullup,4.99k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+2V5,2V5,R308,1,EN default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+2V5,2V5,R309,1,IMON,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+2V5,2V5,C307,1,IMON filter,10n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+2V5,2V5,R310,1,Feedback top,19k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+2V5,2V5,R311,1,Feedback bottom,6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+2V5,2V5,R312,1,Kelvin return,0R,Select to specification,"0 ohm link at load ground, <=20 mohm",0603,,3.0,1.8,5.4
+2V5,2V5,R313,1,COMP R,4.7k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+2V5,2V5,C308,1,COMP C,12n,Select to specification,"16 V min, stable C0G or equivalent, 5%",1206,,5.4,2.6,14.04
+2V5,2V5,C309,1,COMP pole,82p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,,3.0,1.8,5.4
+2V5,2V5,C310,1,Input bulk,100u,Select to specification,"25 V Al polymer, 20%, ESR <=20 mohm, qualify type and ripple",Radial 10x13,,11.6,11.6,134.56
+2V5,2V5,C311,1,Output bulk,330u,T541X337K010AH6730,"10 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+2V5,2V5,C312,1,Output bulk,330u,T541X337K010AH6730,"10 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+2V5,2V5,C313,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+2V5,2V5,C314,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+2V5,2V5,C315,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+2V5,2V5,C316,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+2V5,2V5,U311,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,1,9.4,9.4,88.36
+2V5,2V5,R314,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+2V5,2V5,R315,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+2V5,2V5,R316,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+2V5,2V5,R317,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+2V5,2V5,Q301,1,High side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,1,4.4,4.4,19.36
+2V5,2V5,Q302,1,Low side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,1,4.4,4.4,19.36
+2V5,2V5,L301,1,Phase inductor,1.5uH,AE526PGA152MSH,"20%, Group A, DCR max 3.8 mohm, verify differential L",AE526PGA,1,8.5,8,68.0
+2V5,2V5,R318,1,Shunt,6m,303415-0R006-DBW,"VPG 16466-EN Level 1, 0.5%, 1 W, Kelvin, confirm ESL",4 term,1,8.36,4.68,39.125
+2V5,2V5,R319,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+2V5,2V5,C317,1,ISEN C,5n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,1,3.6,2.1,7.56
+2V5,2V5,C318,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+2V5,2V5,C319,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+2V5,2V5,C320,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+2V5,2V5,C321,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+2V5,2V5,C322,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+2V5,2V5,C323,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+2V5,2V5,C324,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,1,3.6,2.1,7.56
+2V5,2V5,C325,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,1,5.4,2.6,14.04
+2V5,2V5,R320,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+2V5,2V5,R321,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+2V5,2V5,C326,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,1,3.6,2.1,7.56
+2V5,2V5,R322,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+2V5,2V5,R323,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+2V5,2V5,C327,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,1,3.0,1.8,5.4
+2V5,2V5,U312,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,2,9.4,9.4,88.36
+2V5,2V5,R324,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+2V5,2V5,R325,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+2V5,2V5,R326,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+2V5,2V5,R327,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+2V5,2V5,Q303,1,High side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,2,4.4,4.4,19.36
+2V5,2V5,Q304,1,Low side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,2,4.4,4.4,19.36
+2V5,2V5,L302,1,Phase inductor,1.5uH,AE526PGA152MSH,"20%, Group A, DCR max 3.8 mohm, verify differential L",AE526PGA,2,8.5,8,68.0
+2V5,2V5,R328,1,Shunt,6m,303415-0R006-DBW,"VPG 16466-EN Level 1, 0.5%, 1 W, Kelvin, confirm ESL",4 term,2,8.36,4.68,39.125
+2V5,2V5,R329,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+2V5,2V5,C328,1,ISEN C,5n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,2,3.6,2.1,7.56
+2V5,2V5,C329,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+2V5,2V5,C330,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+2V5,2V5,C331,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+2V5,2V5,C332,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+2V5,2V5,C333,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+2V5,2V5,C334,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+2V5,2V5,C335,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,2,3.6,2.1,7.56
+2V5,2V5,C336,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,2,5.4,2.6,14.04
+2V5,2V5,R330,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+2V5,2V5,R331,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+2V5,2V5,C337,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,2,3.6,2.1,7.56
+2V5,2V5,R332,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+2V5,2V5,R333,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+2V5,2V5,C338,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,2,3.0,1.8,5.4
+1V2,1V2,U401,1,Controller,ISL73847SEHMF,ISL73847SEHMF,"CDFP K24.A, lid at GND",CDFP24,A,26.0,17.0,442.0
+1V2,1V2,C401,1,Controller bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,A,5.6,3.6,20.16
+1V2,1V2,C402,1,Controller bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,A,3.0,1.8,5.4
+1V2,1V2,C403,1,VCC bypass,1u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+1V2,1V2,R401,1,FS,137k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+1V2,1V2,R402,1,SLOPE,26.7k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+1V2,1V2,C404,1,SLOPE filter,100p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+1V2,1V2,R403,1,SYNC output,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+1V2,1V2,C405,1,Soft start,50n,Select to specification,"16 V min, stable C0G or equivalent, 2% at bias",1206,A,5.4,2.6,14.04
+1V2,1V2,C406,1,Reference,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+1V2,1V2,R404,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+1V2,1V2,R405,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+1V2,1V2,R406,1,PG pullup,10k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+1V2,1V2,R407,1,FLT pullup,4.99k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+1V2,1V2,R408,1,EN default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+1V2,1V2,R409,1,IMON,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+1V2,1V2,C407,1,IMON filter,10n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+1V2,1V2,R410,1,Feedback top,6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+1V2,1V2,R411,1,Feedback bottom,6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+1V2,1V2,R412,1,Kelvin return,0R,Select to specification,"0 ohm link at load ground, <=20 mohm",0603,,3.0,1.8,5.4
+1V2,1V2,R413,1,COMP R,4.32k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+1V2,1V2,C408,1,COMP C,15n,Select to specification,"16 V min, stable C0G or equivalent, 5%",1206,,5.4,2.6,14.04
+1V2,1V2,C409,1,COMP pole,100p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,,3.0,1.8,5.4
+1V2,1V2,C410,1,Input bulk,100u,Select to specification,"25 V Al polymer, 20%, ESR <=20 mohm, qualify type and ripple",Radial 10x13,,11.6,11.6,134.56
+1V2,1V2,C411,1,Output bulk,470u,T541X477K006AH6730,"6.3 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+1V2,1V2,C412,1,Output bulk,470u,T541X477K006AH6730,"6.3 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+1V2,1V2,C413,1,Output bulk,470u,T541X477K006AH6730,"6.3 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+1V2,1V2,C414,1,Output bulk,470u,T541X477K006AH6730,"6.3 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+1V2,1V2,C415,1,Output bulk,470u,T541X477K006AH6730,"6.3 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+1V2,1V2,C417,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+1V2,1V2,C418,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+1V2,1V2,C419,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+1V2,1V2,C420,1,Output MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,,5.6,3.6,20.16
+1V2,1V2,U411,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,1,9.4,9.4,88.36
+1V2,1V2,R414,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+1V2,1V2,R415,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+1V2,1V2,R416,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+1V2,1V2,R417,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+1V2,1V2,Q401,1,High side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,1,4.4,4.4,19.36
+1V2,1V2,Q402,1,Low side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,1,4.4,4.4,19.36
+1V2,1V2,L401,1,Phase inductor,1uH,AE526PGA102MSH,"20%, Group A, DCR max 2.9 mohm, verify differential L",AE526PGA,1,8.5,8,68.0
+1V2,1V2,R418,1,Shunt,4m,SMT-R004-1.0-PW,"ESCC 400102706R004F, 1%, 3 W, Kelvin, confirm ESL",2 term,1,8.4,5.6,47.04
+1V2,1V2,R419,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+1V2,1V2,C421,1,ISEN C,7.5n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,1,3.6,2.1,7.56
+1V2,1V2,C422,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+1V2,1V2,C423,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+1V2,1V2,C424,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+1V2,1V2,C425,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+1V2,1V2,C426,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+1V2,1V2,C427,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+1V2,1V2,C428,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,1,3.6,2.1,7.56
+1V2,1V2,C429,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,1,5.4,2.6,14.04
+1V2,1V2,R420,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+1V2,1V2,R421,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+1V2,1V2,C430,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,1,3.6,2.1,7.56
+1V2,1V2,R422,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+1V2,1V2,R423,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+1V2,1V2,C431,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,1,3.0,1.8,5.4
+1V2,1V2,U412,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,2,9.4,9.4,88.36
+1V2,1V2,R424,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+1V2,1V2,R425,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+1V2,1V2,R426,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+1V2,1V2,R427,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+1V2,1V2,Q403,1,High side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,2,4.4,4.4,19.36
+1V2,1V2,Q404,1,Low side,EPC7066PCSH,EPC7066PCSH,"25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating",PQFN3.3,2,4.4,4.4,19.36
+1V2,1V2,L402,1,Phase inductor,1uH,AE526PGA102MSH,"20%, Group A, DCR max 2.9 mohm, verify differential L",AE526PGA,2,8.5,8,68.0
+1V2,1V2,R428,1,Shunt,4m,SMT-R004-1.0-PW,"ESCC 400102706R004F, 1%, 3 W, Kelvin, confirm ESL",2 term,2,8.4,5.6,47.04
+1V2,1V2,R429,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+1V2,1V2,C432,1,ISEN C,7.5n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,2,3.6,2.1,7.56
+1V2,1V2,C433,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+1V2,1V2,C434,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+1V2,1V2,C435,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+1V2,1V2,C436,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+1V2,1V2,C437,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+1V2,1V2,C438,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+1V2,1V2,C439,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,2,3.6,2.1,7.56
+1V2,1V2,C440,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,2,5.4,2.6,14.04
+1V2,1V2,R430,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+1V2,1V2,R431,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+1V2,1V2,C441,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,2,3.6,2.1,7.56
+1V2,1V2,R432,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+1V2,1V2,R433,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+1V2,1V2,C442,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,2,3.0,1.8,5.4
+0V8,0V8,U501,1,Controller,ISL73847SEHMF,ISL73847SEHMF,"CDFP K24.A, lid at GND",CDFP24,A,26.0,17.0,442.0
+0V8,0V8,C501,1,Controller bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,A,5.6,3.6,20.16
+0V8,0V8,C502,1,Controller bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,A,3.0,1.8,5.4
+0V8,0V8,C503,1,VCC bypass,1u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+0V8,0V8,R501,1,FS,137k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+0V8,0V8,R502,1,SLOPE,54.9k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+0V8,0V8,C504,1,SLOPE filter,100p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+0V8,0V8,R503,1,SYNC output,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+0V8,0V8,C505,1,Soft start,83.3n,Select to specification,"16 V min, stable C0G or equivalent, 2% at bias",1206,A,5.4,2.6,14.04
+0V8,0V8,C506,1,Reference,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,A,3.6,2.1,7.56
+0V8,0V8,R504,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+0V8,0V8,R505,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+0V8,0V8,R506,1,PG pullup,10k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+0V8,0V8,R507,1,FLT pullup,4.99k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+0V8,0V8,R508,1,EN default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+0V8,0V8,R509,1,IMON,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,A,3.0,1.8,5.4
+0V8,0V8,C507,1,IMON filter,10n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,A,3.0,1.8,5.4
+0V8,0V8,U502,1,Controller,ISL73847SEHMF,ISL73847SEHMF,"CDFP K24.A, lid at GND",CDFP24,B,26.0,17.0,442.0
+0V8,0V8,C508,1,Controller bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,B,5.6,3.6,20.16
+0V8,0V8,C509,1,Controller bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,B,3.0,1.8,5.4
+0V8,0V8,C510,1,VCC bypass,1u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,B,3.6,2.1,7.56
+0V8,0V8,R510,1,FS,137k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,B,3.0,1.8,5.4
+0V8,0V8,R511,1,SLOPE,54.9k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,B,3.0,1.8,5.4
+0V8,0V8,C511,1,SLOPE filter,100p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,B,3.0,1.8,5.4
+0V8,0V8,R512,1,SYNC output,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,B,3.0,1.8,5.4
+0V8,0V8,C512,1,Soft start,83.3n,Select to specification,"16 V min, stable C0G or equivalent, 2% at bias",1206,B,5.4,2.6,14.04
+0V8,0V8,C513,1,Reference,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,B,3.6,2.1,7.56
+0V8,0V8,R513,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,B,3.0,1.8,5.4
+0V8,0V8,R514,1,PWM default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,B,3.0,1.8,5.4
+0V8,0V8,R515,1,PG pullup,10k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,B,3.0,1.8,5.4
+0V8,0V8,R516,0,FLT pullup,4.99k,Select to specification,DNI with R523 fitted. Optional separate pair test only.,0603,B,3.0,1.8,5.4
+0V8,0V8,R517,1,EN default,100k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,B,3.0,1.8,5.4
+0V8,0V8,R518,1,IMON,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,B,3.0,1.8,5.4
+0V8,0V8,C514,1,IMON filter,10n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,B,3.0,1.8,5.4
+0V8,0V8,R519,1,Feedback top,2k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+0V8,0V8,R520,1,Feedback bottom,6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+0V8,0V8,R521,1,Kelvin return,0R,Select to specification,"0 ohm link at load ground, <=20 mohm",0603,,3.0,1.8,5.4
+0V8,0V8,R522,1,COMP R,4.42k,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,,3.0,1.8,5.4
+0V8,0V8,C515,1,COMP C,10n,Select to specification,"16 V min, stable C0G or equivalent, 5%",1206,,5.4,2.6,14.04
+0V8,0V8,C516,1,COMP pole,510p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,,3.0,1.8,5.4
+0V8,0V8,R523,1,FLT option,0R,Select to specification,0 ohm link <=20 mohm. Common FLT using R507 only.,0603,,3.0,1.8,5.4
+0V8,0V8,R565,1,Reference link,0R,Select to specification,0 ohm link <=20 mohm. Verify reference sharing before qualification.,0603,,3.0,1.8,5.4
+0V8,0V8,C517,1,Input bulk,100u,T541X107K025AH6720,"25 V, polymer 10%, 35 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C518,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C519,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C520,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C521,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C522,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C523,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C524,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C525,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C526,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C527,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C528,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,C529,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+0V8,0V8,U511,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,1,9.4,9.4,88.36
+0V8,0V8,R524,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+0V8,0V8,R525,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+0V8,0V8,R526,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+0V8,0V8,R527,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,1,3.6,2.1,7.56
+0V8,0V8,Q501,1,High side,EPC7050PCSH,EPC7050PCSH,"18 V production sheet, design screen at 15 V. Resolve catalog discrepancy.",PQFN3.3,1,4.4,4.4,19.36
+0V8,0V8,Q502,1,Low side,EPC7050PCSH,EPC7050PCSH,"18 V production sheet, design screen at 15 V. Resolve catalog discrepancy.",PQFN3.3,1,4.4,4.4,19.36
+0V8,0V8,L501,1,Phase inductor,0.16uH,AE541PYA161MSH,"20%, Group A, DCR max 0.83 mohm, verify differential L",AE541PYA,1,9.6,9,86.4
+0V8,0V8,R528,1,Shunt,2m,303416-0R002-DBW,"VPG 16466-EN Level 1, 0.5%, 3 W, Kelvin, confirm ESL",4 term,1,11.42,10.91,124.592
+0V8,0V8,R529,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+0V8,0V8,C570,1,ISEN C,15n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,1,3.6,2.1,7.56
+0V8,0V8,C571,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+0V8,0V8,C572,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+0V8,0V8,C573,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+0V8,0V8,C574,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+0V8,0V8,C575,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,1,5.6,3.6,20.16
+0V8,0V8,C576,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,1,3.0,1.8,5.4
+0V8,0V8,C577,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,1,3.6,2.1,7.56
+0V8,0V8,C578,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,1,5.4,2.6,14.04
+0V8,0V8,R530,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+0V8,0V8,R531,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+0V8,0V8,C579,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,1,3.6,2.1,7.56
+0V8,0V8,R532,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+0V8,0V8,R533,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,1,3.0,1.8,5.4
+0V8,0V8,C580,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,1,3.0,1.8,5.4
+0V8,0V8,U512,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,2,9.4,9.4,88.36
+0V8,0V8,R534,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+0V8,0V8,R535,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+0V8,0V8,R536,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+0V8,0V8,R537,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,2,3.6,2.1,7.56
+0V8,0V8,Q503,1,High side,EPC7050PCSH,EPC7050PCSH,"18 V production sheet, design screen at 15 V. Resolve catalog discrepancy.",PQFN3.3,2,4.4,4.4,19.36
+0V8,0V8,Q504,1,Low side,EPC7050PCSH,EPC7050PCSH,"18 V production sheet, design screen at 15 V. Resolve catalog discrepancy.",PQFN3.3,2,4.4,4.4,19.36
+0V8,0V8,L502,1,Phase inductor,0.16uH,AE541PYA161MSH,"20%, Group A, DCR max 0.83 mohm, verify differential L",AE541PYA,2,9.6,9,86.4
+0V8,0V8,R538,1,Shunt,2m,303416-0R002-DBW,"VPG 16466-EN Level 1, 0.5%, 3 W, Kelvin, confirm ESL",4 term,2,11.42,10.91,124.592
+0V8,0V8,R539,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+0V8,0V8,C581,1,ISEN C,15n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,2,3.6,2.1,7.56
+0V8,0V8,C582,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+0V8,0V8,C583,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+0V8,0V8,C584,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+0V8,0V8,C585,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+0V8,0V8,C586,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,2,5.6,3.6,20.16
+0V8,0V8,C587,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,2,3.0,1.8,5.4
+0V8,0V8,C588,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,2,3.6,2.1,7.56
+0V8,0V8,C589,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,2,5.4,2.6,14.04
+0V8,0V8,R540,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+0V8,0V8,R541,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+0V8,0V8,C590,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,2,3.6,2.1,7.56
+0V8,0V8,R542,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+0V8,0V8,R543,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,2,3.0,1.8,5.4
+0V8,0V8,C591,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,2,3.0,1.8,5.4
+0V8,0V8,U513,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,3,9.4,9.4,88.36
+0V8,0V8,R544,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,3,3.6,2.1,7.56
+0V8,0V8,R545,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,3,3.6,2.1,7.56
+0V8,0V8,R546,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,3,3.6,2.1,7.56
+0V8,0V8,R547,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,3,3.6,2.1,7.56
+0V8,0V8,Q505,1,High side,EPC7050PCSH,EPC7050PCSH,"18 V production sheet, design screen at 15 V. Resolve catalog discrepancy.",PQFN3.3,3,4.4,4.4,19.36
+0V8,0V8,Q506,1,Low side,EPC7050PCSH,EPC7050PCSH,"18 V production sheet, design screen at 15 V. Resolve catalog discrepancy.",PQFN3.3,3,4.4,4.4,19.36
+0V8,0V8,L503,1,Phase inductor,0.16uH,AE541PYA161MSH,"20%, Group A, DCR max 0.83 mohm, verify differential L",AE541PYA,3,9.6,9,86.4
+0V8,0V8,R548,1,Shunt,2m,303416-0R002-DBW,"VPG 16466-EN Level 1, 0.5%, 3 W, Kelvin, confirm ESL",4 term,3,11.42,10.91,124.592
+0V8,0V8,R549,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,3,3.0,1.8,5.4
+0V8,0V8,C592,1,ISEN C,15n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,3,3.6,2.1,7.56
+0V8,0V8,C593,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,3,5.6,3.6,20.16
+0V8,0V8,C594,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,3,5.6,3.6,20.16
+0V8,0V8,C595,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,3,5.6,3.6,20.16
+0V8,0V8,C596,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,3,3.0,1.8,5.4
+0V8,0V8,C597,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,3,5.6,3.6,20.16
+0V8,0V8,C598,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,3,3.0,1.8,5.4
+0V8,0V8,C599,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,3,3.6,2.1,7.56
+0V8,0V8,C600,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,3,5.4,2.6,14.04
+0V8,0V8,R550,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,3,3.0,1.8,5.4
+0V8,0V8,R551,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,3,3.0,1.8,5.4
+0V8,0V8,C601,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,3,3.6,2.1,7.56
+0V8,0V8,R552,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,3,3.0,1.8,5.4
+0V8,0V8,R553,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,3,3.0,1.8,5.4
+0V8,0V8,C602,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,3,3.0,1.8,5.4
+0V8,0V8,U514,1,Driver,ISL73041SEHML,ISL73041SEHML,"J16.A, join all 4 exposed ground pads",CLCC16,4,9.4,9.4,88.36
+0V8,0V8,R554,1,UGH,1.8,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,4,3.6,2.1,7.56
+0V8,0V8,R555,1,UGL,0.68,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,4,3.6,2.1,7.56
+0V8,0V8,R556,1,LGH,0.75,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,4,3.6,2.1,7.56
+0V8,0V8,R557,1,LGL,0.33,Select to specification,"1%, non-inductive, pulse-rated, >=0.25 W",0805,4,3.6,2.1,7.56
+0V8,0V8,Q507,1,High side,EPC7050PCSH,EPC7050PCSH,"18 V production sheet, design screen at 15 V. Resolve catalog discrepancy.",PQFN3.3,4,4.4,4.4,19.36
+0V8,0V8,Q508,1,Low side,EPC7050PCSH,EPC7050PCSH,"18 V production sheet, design screen at 15 V. Resolve catalog discrepancy.",PQFN3.3,4,4.4,4.4,19.36
+0V8,0V8,L504,1,Phase inductor,0.16uH,AE541PYA161MSH,"20%, Group A, DCR max 0.83 mohm, verify differential L",AE541PYA,4,9.6,9,86.4
+0V8,0V8,R558,1,Shunt,2m,303416-0R002-DBW,"VPG 16466-EN Level 1, 0.5%, 3 W, Kelvin, confirm ESL",4 term,4,11.42,10.91,124.592
+0V8,0V8,R559,1,ISEN R,10,Select to specification,"1%, thin film, >=0.1 W, 50 ppm/K max",0603,4,3.0,1.8,5.4
+0V8,0V8,C603,1,ISEN C,15n,Select to specification,"16 V min, stable C0G or equivalent, 5%",0805,4,3.6,2.1,7.56
+0V8,0V8,C604,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,4,5.6,3.6,20.16
+0V8,0V8,C605,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,4,5.6,3.6,20.16
+0V8,0V8,C606,1,Input MLCC,10u,C3225X7R1E106K250AC,"25 V X7R, 10%, verify effective capacitance",1210,4,5.6,3.6,20.16
+0V8,0V8,C607,1,Input bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,4,3.0,1.8,5.4
+0V8,0V8,C608,1,Driver bias,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",1210,4,5.6,3.6,20.16
+0V8,0V8,C609,1,Driver bypass,100n,Select to specification,"25 V X7R, 10%, verify effective capacitance",0603,4,3.0,1.8,5.4
+0V8,0V8,C610,1,AVCC bypass,2.2u,Select to specification,"25 V X7R, 10%, verify effective capacitance",0805,4,3.6,2.1,7.56
+0V8,0V8,C611,1,PVCC bypass,4.7u,Select to specification,"25 V X7R 10%, verify effective C >= 10x fitted effective boot C",1206,4,5.4,2.6,14.04
+0V8,0V8,R560,1,PVCC top,31.6k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,4,3.0,1.8,5.4
+0V8,0V8,R561,1,PVCC bottom,10k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,4,3.0,1.8,5.4
+0V8,0V8,C612,1,Bootstrap,330n,Select to specification,"25 V X7R, 10%, verify >=250 nF effective at 5 V and temperature",0805,4,3.6,2.1,7.56
+0V8,0V8,R562,1,RDU,3.57k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,4,3.0,1.8,5.4
+0V8,0V8,R563,1,RDL,6.49k,Select to specification,"0.1%, thin film, >=0.1 W, 50 ppm/K max",0603,4,3.0,1.8,5.4
+0V8,0V8,C613,1,FLT filter,10p,Select to specification,"16 V min, stable C0G or equivalent, 5%",0603,4,3.0,1.8,5.4
+U1,1V8,U1,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,PAP 64 + exposed pad,See placement,,14.0,14.0,196.0
+U1,1V8,C101,1,Input bulk,100u,T541X107K025AH6720,"25 V, polymer 10%, 35 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+U1,1V8,C102,1,VIN 8,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,3.6,5.6,20.16
+U1,1V8,C103,1,PVIN 63/64,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U1,1V8,C104,1,PVIN 49/50,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U1,1V8,C105,1,PVIN 17/18,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U1,1V8,C106,1,PVIN 31/32,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U1,1V8,C107,1,REFCAP only,470n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U1,1V8,R101,1,RT frequency,200k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,C108,1,EN_SEQ AC bypass,470n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U1,1V8,R102,1,Slope CH1,649k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,R105,1,Slope CH4,649k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,R103,1,Slope CH2,649k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,R104,1,Slope CH3,649k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,L101,1,SW1 to V1V8,3.3uH,AE465PGA332MSH,"20%, Group A, DCR max 16.6 mohm, verify differential L",AE465PGA,,5.8,5.4,31.32
+U1,1V8,L104,1,SW4 to V1V8,3.3uH,AE465PGA332MSH,"20%, Group A, DCR max 16.6 mohm, verify differential L",AE465PGA,,5.8,5.4,31.32
+U1,1V8,L102,1,SW2 to V1V8,3.3uH,AE465PGA332MSH,"20%, Group A, DCR max 16.6 mohm, verify differential L",AE465PGA,,5.8,5.4,31.32
+U1,1V8,L103,1,SW3 to V1V8,3.3uH,AE465PGA332MSH,"20%, Group A, DCR max 16.6 mohm, verify differential L",AE465PGA,,5.8,5.4,31.32
+U1,1V8,C114,1,Output bulk,470u,T541X477K006AH6730,"6.3 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+U1,1V8,C115,1,Output bulk,470u,T541X477K006AH6730,"6.3 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+U1,1V8,C117,1,HF bypass,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U1,1V8,C118,1,HF bypass,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U1,1V8,R112,1,EN pull-down 1V8,10k,Select to specification,"1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,R113,1,Power-good pull-up,10k,Select to specification,"1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,C111,1,Soft start,47n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U1,1V8,C119,1,Soft start trim,6.2n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U1,1V8,C112,1,COMP shunt pole,330p,Select to specification,"C0G 5% or stable dielectric, 16 V",See placement,,3.6,2.1,7.56
+U1,1V8,R114,1,COMP lead,2k,Select to specification,"1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,C113,1,COMP series zero,100n,Select to specification,"C0G 5% or stable dielectric, 16 V",See placement,,5.6,3.6,20.16
+U1,1V8,R115,1,Upper divider trim / FRA injection,124,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,R116,1,Feedback upper,20k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U1,1V8,R117,1,Feedback lower,10k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,U2 shared,U2,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,PAP 64 + exposed pad,See placement,,14.0,14.0,196.0
+U2,U2 shared,C201,1,Input bulk,100u,T541X107K025AH6720,"25 V, polymer 10%, 35 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+U2,U2 shared,C202,1,VIN 8,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,3.6,5.6,20.16
+U2,U2 shared,C203,1,PVIN 63/64,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U2,U2 shared,C204,1,PVIN 49/50,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U2,U2 shared,C205,1,PVIN 17/18,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U2,U2 shared,C206,1,PVIN 31/32,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,5.6,3.6,20.16
+U2,U2 shared,C207,1,REFCAP only,470n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U2,U2 shared,R201,1,RT frequency,200k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,U2 shared,C208,1,EN_SEQ AC bypass,470n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U2,1V0,R202,1,Slope CH1,806k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,1V0,R205,1,Slope CH4,806k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,0V9,R203,1,Slope CH2,909k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,0V9,R204,1,Slope CH3,909k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,1V0,L201,1,SW1 to V1V0,3.3uH,AE465PGA332MSH,"20%, Group A, DCR max 16.6 mohm, verify differential L",AE465PGA,,5.8,5.4,31.32
+U2,1V0,L204,1,SW4 to V1V0,3.3uH,AE465PGA332MSH,"20%, Group A, DCR max 16.6 mohm, verify differential L",AE465PGA,,5.8,5.4,31.32
+U2,0V9,L202,1,SW2 to V0V9,2.2uH,AE465PGA222MSH,"20%, Group A, DCR max 11.5 mohm, verify differential L",AE465PGA,,5.8,5.4,31.32
+U2,0V9,L203,1,SW3 to V0V9,2.2uH,AE465PGA222MSH,"20%, Group A, DCR max 11.5 mohm, verify differential L",AE465PGA,,5.8,5.4,31.32
+U2,1V0,C224,1,Output bulk,470u,T541X477K006AH6730,"6.3 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+U2,1V0,C225,1,Output bulk,470u,T541X477K006AH6730,"6.3 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+U2,1V0,C226,1,HF bypass,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,3.6,5.6,20.16
+U2,1V0,C227,1,HF bypass,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,3.6,5.6,20.16
+U2,0V9,R221,1,EN pull-down 0V9,10k,Select to specification,"1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,1V0,R222,1,EN pull-down 1V0,10k,Select to specification,"1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,1V0,R223,1,Power-good pull-up,10k,Select to specification,"1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,1V0,C221,1,Soft start,24n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U2,1V0,C229,1,Soft start trim,2.6n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U2,1V0,C222,1,COMP shunt pole,270p,Select to specification,"C0G 5% or stable dielectric, 16 V",See placement,,3.6,2.1,7.56
+U2,1V0,R224,1,COMP lead,4.02k,Select to specification,"1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,1V0,C223,1,COMP series zero,91n,Select to specification,"C0G 5% or stable dielectric, 16 V",See placement,,5.6,3.6,20.16
+U2,1V0,R225,1,Upper divider trim / FRA injection,86.6,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,1V0,R226,1,Feedback upper,6.65k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,1V0,R227,1,Feedback lower,10k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,0V9,C234,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+U2,0V9,C235,1,Output bulk,680u,T541X687K004AH6730,"4 V, polymer 10%, 5 mohm max at 100 kHz",T541X,,10.5,5.8,60.9
+U2,0V9,C237,1,HF bypass,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,3.6,5.6,20.16
+U2,0V9,C238,1,HF bypass,10u,C3225X7R1E106K250AC,"25 V X7R 10%, check effective C at bias",See placement,,3.6,5.6,20.16
+U2,0V9,R233,1,Power-good pull-up,10k,Select to specification,"1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,0V9,C231,1,Soft start,24n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U2,0V9,C239,1,Soft start trim,2.6n,Select to specification,16 V X7R 10%,See placement,,3.6,2.1,7.56
+U2,0V9,C232,1,COMP shunt pole,120p,Select to specification,"C0G 5% or stable dielectric, 16 V",See placement,,3.6,2.1,7.56
+U2,0V9,R234,1,COMP lead,4.53k,Select to specification,"1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,0V9,C233,1,COMP series zero,75n,Select to specification,"C0G 5% or stable dielectric, 16 V",See placement,,5.6,3.6,20.16
+U2,0V9,R235,1,Upper divider trim / FRA injection,73.2,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,0V9,R236,1,Feedback upper,4.99k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56
+U2,0V9,R237,1,Feedback lower,10k,Select to specification,"0.1% thin film, 0.1 W min",See placement,,3.6,2.1,7.56

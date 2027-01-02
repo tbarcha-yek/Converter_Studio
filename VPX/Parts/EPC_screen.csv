@@ -1,0 +1,43 @@
+MPN,Grade,Catalog_status,EPC_base,MIL_PRF_19500_sheet,Vds_catalog_V,Id_or_Id1_catalog_A,Id2_catalog_A,Rds_catalog_mohm,Qg_catalog_nC,Package,X_catalog_mm,Y_catalog_mm,Area_body_est_mm2,Disposition
+FBG04N08ASH,Space,Active,FBG04N08ASH,,40,8,,28,2.8,FSMD-A,3.3,3.3,10.89,Insufficient derated current vs phase peaks
+EPC7002ASH,Space,Preferred,EPC7002ASH,,40,15,,28,3.4,FSMD-A,3.3,3.3,10.89,Equal body. High Rds and reduced derated current. Compare HS at light load
+FBG04N30BSH,Space,Active,FBG04N30BSH,,40,30,,11,11.4,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+EPC7001BSH,Space,Preferred,EPC7001BSH,,40,50,,11,12,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+EPC7019DSH,Space,Preferred,EPC7019DSH,,40,82,,5,27,FSMD-D,8,4.6,36.80,Larger body and higher on resistance
+EPC7065PCSH,Space,Preferred,EPC7065PCSH,,40,101,,0.5,26,PQFN-C,3.3,3.3,10.89,Hold preliminary release. Verify status before use
+EPC7065PCVH,TXV,Preferred,EPC7065PCVH,,40,101,,0.5,26,PQFN-C,3.3,3.3,10.89,Exclude TXV grade
+EPC7019GSH,Space,Preferred,EPC7019GSH,,40,90,,4.5,27,FSMD-G,8,5.6,44.80,Larger body and higher on resistance
+EPC7014UBSH,Space,Preferred,EPC7014UBSH,,60,1,,580,0.175,LCC3,3.2,2.7,8.64,Insufficient derated current vs phase peaks
+FBG10N05ASH,Space,Active,FBG10N05ASH,,100,5,,58,2.2,FSMD-A,3.3,3.3,10.89,Insufficient derated current vs phase peaks
+EPC7003ASH,Space,Preferred,EPC7003ASH,,100,10,,52,2.2,FSMD-A,3.3,3.3,10.89,Insufficient derated current vs phase peaks
+FBG10N30BSH,Space,Active,FBG10N30BSH,,100,30,,16,11,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+EPC7004BSH,Space,Preferred,EPC7004BSH,,100,46,,16,11,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+EPC7018DSH,Space,Preferred,EPC7018DSH,,100,67,,7.5,20,FSMD-D,8,4.6,36.80,Larger body and higher on resistance
+EPC7018GSH,Space,Preferred,EPC7018GSH,,100,80,,6,20,FSMD-G,8,5.6,44.80,Larger body and higher on resistance
+FBG20N04ASH,Space,Active,FBG20N04ASH,,200,4,,130,3,FSMD-A,3.3,3.3,10.89,Insufficient derated current vs phase peaks
+FBG20N18BSH,Space,Active,FBG20N18BSH,,200,18,,30,7,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+EPC7007BSH,Space,Preferred,EPC7007BSH,,200,24,,29,7,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+EPC7020GSH,Space,Preferred,EPC7020GSH,,200,51,,14.5,18,FSMD-G,8,5.6,44.80,Larger body and higher on resistance
+FBG30N04CSH,Space,Active,FBG30N04CSH,,300,4,,370,3,FSMD-C,4.4,4.4,19.36,Insufficient derated current vs phase peaks
+EPC7008CSH,Space,Preferred,EPC7008CSH,,300,6,,370,3,FSMD-C,4.3,4.3,18.49,Insufficient derated current vs phase peaks
+EPC7030MSH,Space,Preferred,EPC7030MSH,,300,50,,26,30,FSMD-M,9.1,6.4,58.24,Larger body and higher on resistance
+EPC7050PCSH,Space,Preferred,EPC7050PCSH,,15,101,,0.28,31,PQFN-C,3.3,3.3,10.89,Select 0V8 per production sheet. Catalog values conflict
+EPC7066PCSH,Space,Preferred,EPC7066PCSH,,25,101,,0.37,31,PQFN-C,3.3,3.3,10.89,Select all four 12 V power inputs per production sheet. Catalog values conflict
+JANSH2N7667UFBC,JANSH,QPL listing,FBG04N30BSH,/782,40,30,19,11,11.4,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+JANSH2N7668UFBC,JANSH,QPL listing,FBG10N30BSH,/782,100,30,18,16,11,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+JANSH2N7669UFBC,JANSH,QPL listing,FBG20N18BSH,/782,200,18,11,30,7,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+JANSH2N7671UFAC,JANSH,QPL listing,FBG10N05ASH,/783,100,5,3,58,2.2,FSMD-A,3.3,3.3,10.89,Insufficient derated current vs phase peaks
+JANSH2N7672UFAC,JANSH,QPL listing,FBG20N04ASH,/783,200,4,2.5,130,3,FSMD-A,3.3,3.3,10.89,Insufficient derated current vs phase peaks
+JANSH2N7685UFCC,JANSH,QPL listing,EPC7008CSH,/784,300,4,0.6,370,3,FSMD-C,4.3,4.3,18.49,Insufficient derated current vs phase peaks
+JANSH2N7674UBC,JANSH,QPL listing,EPC7014UBSH,/785,60,1,0.6,580,0.18,LCC3,3.2,2.7,8.64,Insufficient derated current vs phase peaks
+JANSH2N7675UFBC,JANSH,QPL listing,EPC7001BSH,/786,40,50,32,11,12,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+JANSH2N7676UFBC,JANSH,QPL listing,EPC7004BSH,/786,100,46,29,16,11,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+JANSH2N7677UFBC,JANSH,QPL listing,EPC7007BSH,/786,200,24,15,29,7,FSMD-B,5.6,3.8,21.28,Larger body and higher on resistance
+JANSH2N7678UFGC,JANSH,QPL listing,EPC7019GSH,/787,40,90,57,4.5,27,FSMD-G,8,5.6,44.80,Larger body and higher on resistance
+JANSH2N7679UFDC,JANSH,QPL listing,EPC7019DSH,/787,40,81,51,5,27,FSMD-D,8,4.6,36.80,Larger body and higher on resistance
+JANSH2N7680UFGC,JANSH,QPL listing,EPC7018GSH,/787,100,90,57,6,20,FSMD-G,8,5.6,44.80,Larger body and higher on resistance
+JANSH2N7686UFDC,JANSH,QPL listing,EPC7018DSH,/787,100,81,51,7.5,20,FSMD-D,8,4.6,36.80,Larger body and higher on resistance
+JANSH2N7681UFGC,JANSH,QPL listing,EPC7020GSH,/787,200,76,48,14.5,18,FSMD-G,8,5.6,44.80,Larger body and higher on resistance
+JANSH2N7682UFAC,JANSH,QPL listing,EPC7002ASH,/788,40,15,9,28,3.4,FSMD-A,3.3,3.3,10.89,Equal body. High Rds and reduced derated current. Compare HS at light load
+JANSH2N7683UFAC,JANSH,QPL listing,EPC7003ASH,/788,100,10,7,58,2.2,FSMD-A,3.3,3.3,10.89,Insufficient derated current vs phase peaks
+JANSH2N7684UFMC,JANSH,QPL listing,EPC7030MSH,/789,300,50,32,26,30,FSMD-M,9.1,6.4,58.24,Larger body and higher on resistance

@@ -1,0 +1,7 @@
+Model,Decks,Duty_pct,CLK_SW1_deg,CLK_SW2_deg,CLK_SW3_deg,CLK_SW4_deg,Compared_with_target
+TI_RevA,6,40,0,36.0,126.0,90,differs
+TI_RevA,6,50,0,45.0,135.0,90,differs
+TI_RevA,6,60,0,54.0,144.0,90,differs
+PhaseTrial,6,40,0,90,270,180,matches
+PhaseTrial,6,50,0,90,270,180,matches
+PhaseTrial,6,60,0,90,270,180,matches

@@ -1,0 +1,9 @@
+Pin,Status,External_ohm,Driver_R_typ_proxy_ohm,Driver_peak_typ_A,Target_80pct_typ_A,I_pk_proxy_A,I_pk_ignore_internal_R_A,I_pk_ignore_R_at_6V_A,Pulse_energy_est_nJ,Mean_W,Pder_80C_proxy_W,Action
+UGH,baseline,1.8,0.9,2,1.6,1.8368081,2.8675645,3.3670034,64.0575,0.034398878,0.1,"Verify gate pulse SOA, Miller turn-on and overlap"
+UGH,bench only,3.3,0.9,2,1.6,1.1975627,1.5641261,1.8365473,76.471744,0.041065327,0.1,"Verify gate pulse SOA, Miller turn-on and overlap"
+UGL,baseline,0.68,0.5,4,3.2,4.0135093,7.590612,8.912656,52.936406,0.02842685,0.1,"Verify gate pulse SOA, Miller turn-on and overlap"
+UGL,bench only,1.8,0.5,4,3.2,2.1452561,2.8675645,3.3670034,74.73375,0.040132024,0.1,"Verify gate pulse SOA, Miller turn-on and overlap"
+LGH,baseline,0.75,0.56,4,3.2,3.6434938,6.8821549,8.0808081,53.00266,0.028462428,0.1,"Verify gate pulse SOA, Miller turn-on and overlap"
+LGH,bench only,1.8,0.56,4,3.2,2.0925471,2.8675645,3.3670034,72.910976,0.039153194,0.1,"Verify gate pulse SOA, Miller turn-on and overlap"
+LGL,baseline,0.33,0.27,8,6.4,7.3345773,15.641261,18.365473,46.9755,0.025225843,0.1,"Verify gate pulse SOA, Miller turn-on and overlap"
+LGL,bench only,0.82,0.27,8,6.4,4.3239127,6.2946539,7.390983,68.662941,0.036871999,0.1,"Verify gate pulse SOA, Miller turn-on and overlap"

@@ -1,0 +1,1699 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>U2_1V0_0V9_2phase.kicad_sch</source>
+    <date>2027-01-02T08:58:28</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>TPS7H4104-SP   U2_1V0_0V9_2phase</title>
+        <company>Converter Studio    /    engineering candidate</company>
+        <rev>20</rev>
+        <date>2027-01-02</date>
+        <source>U2_1V0_0V9_2phase.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C201">
+      <value>100u</value>
+      <fields>
+        <field name="MPN">T541X107K025AH6720</field>
+        <field name="Function">Input bulk</field>
+        <field name="Spec">25 V, polymer 10%, 35 mohm max at 100 kHz</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="CP" description=""/>
+      <property name="MPN" value="T541X107K025AH6720"/>
+      <property name="Function" value="Input bulk"/>
+      <property name="Spec" value="25 V, polymer 10%, 35 mohm max at 100 kHz"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fafa9bf9-9776-4c85-a88d-e9abab7ad45c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C202">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">VIN 8</field>
+        <field name="Spec">25 V X7R 10%, check effective C at bias</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="VIN 8"/>
+      <property name="Spec" value="25 V X7R 10%, check effective C at bias"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cea617fa-1917-4671-a536-2edcabea3791</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C203">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">PVIN 63/64</field>
+        <field name="Spec">25 V X7R 10%, check effective C at bias</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="PVIN 63/64"/>
+      <property name="Spec" value="25 V X7R 10%, check effective C at bias"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1221c7c7-49f1-4b8e-befb-adafc2736494</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C204">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">PVIN 49/50</field>
+        <field name="Spec">25 V X7R 10%, check effective C at bias</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="PVIN 49/50"/>
+      <property name="Spec" value="25 V X7R 10%, check effective C at bias"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d13f143a-45ec-4815-976b-fe67d6f6795b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C205">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">PVIN 17/18</field>
+        <field name="Spec">25 V X7R 10%, check effective C at bias</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="PVIN 17/18"/>
+      <property name="Spec" value="25 V X7R 10%, check effective C at bias"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>efe9c7ef-7fc4-4b08-9f3a-a54e077b4c90</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C206">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">PVIN 31/32</field>
+        <field name="Spec">25 V X7R 10%, check effective C at bias</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="PVIN 31/32"/>
+      <property name="Spec" value="25 V X7R 10%, check effective C at bias"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f66321ce-0d64-4182-a9f8-787033c156b8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C207">
+      <value>470n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">REFCAP only</field>
+        <field name="Spec">16 V X7R 10%</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="REFCAP only"/>
+      <property name="Spec" value="16 V X7R 10%"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bca5f8fa-14ae-4086-985e-31e8af46b01f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C208">
+      <value>470n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">EN_SEQ AC bypass</field>
+        <field name="Spec">16 V X7R 10%</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="EN_SEQ AC bypass"/>
+      <property name="Spec" value="16 V X7R 10%"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>34613e52-557d-4648-b383-a2173c6418ed</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C221">
+      <value>24n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Soft start</field>
+        <field name="Spec">16 V X7R 10%</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Soft start"/>
+      <property name="Spec" value="16 V X7R 10%"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>291669e1-f5e2-47b7-8742-d2d36d07623e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C222">
+      <value>270p</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">COMP shunt pole</field>
+        <field name="Spec">C0G 5% or stable dielectric, 16 V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="COMP shunt pole"/>
+      <property name="Spec" value="C0G 5% or stable dielectric, 16 V"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2c3cc04b-02c1-4f82-9d59-dd7fc25c1ef3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C223">
+      <value>91n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">COMP series zero</field>
+        <field name="Spec">C0G 5% or stable dielectric, 16 V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="COMP series zero"/>
+      <property name="Spec" value="C0G 5% or stable dielectric, 16 V"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8e2af63-0e76-4e8d-a60b-44460a20a523</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C224">
+      <value>470u</value>
+      <fields>
+        <field name="MPN">T541X477K006AH6730</field>
+        <field name="Function">Output bulk</field>
+        <field name="Spec">6.3 V, polymer 10%, 5 mohm max at 100 kHz</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="CP" description=""/>
+      <property name="MPN" value="T541X477K006AH6730"/>
+      <property name="Function" value="Output bulk"/>
+      <property name="Spec" value="6.3 V, polymer 10%, 5 mohm max at 100 kHz"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ee538a78-de4f-4051-8d4f-bee290749074</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C225">
+      <value>470u</value>
+      <fields>
+        <field name="MPN">T541X477K006AH6730</field>
+        <field name="Function">Output bulk</field>
+        <field name="Spec">6.3 V, polymer 10%, 5 mohm max at 100 kHz</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="CP" description=""/>
+      <property name="MPN" value="T541X477K006AH6730"/>
+      <property name="Function" value="Output bulk"/>
+      <property name="Spec" value="6.3 V, polymer 10%, 5 mohm max at 100 kHz"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b8713e00-f337-499f-b52b-5dbe31ba87c1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C226">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">HF bypass</field>
+        <field name="Spec">25 V X7R 10%, check effective C at bias</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="HF bypass"/>
+      <property name="Spec" value="25 V X7R 10%, check effective C at bias"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0f702f7c-43e9-4e77-8ad8-b620a933dc22</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C227">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">HF bypass</field>
+        <field name="Spec">25 V X7R 10%, check effective C at bias</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="HF bypass"/>
+      <property name="Spec" value="25 V X7R 10%, check effective C at bias"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7bd873fb-d270-486e-8f21-7e41ed1f7c19</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C229">
+      <value>2.6n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Soft start trim</field>
+        <field name="Spec">16 V X7R 10%</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Soft start trim"/>
+      <property name="Spec" value="16 V X7R 10%"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>810c7454-85fc-4b8e-a6e4-812227ae4e93</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C231">
+      <value>24n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Soft start</field>
+        <field name="Spec">16 V X7R 10%</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Soft start"/>
+      <property name="Spec" value="16 V X7R 10%"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>45518ca9-db10-40a1-bb05-6524d68f71e3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C232">
+      <value>120p</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">COMP shunt pole</field>
+        <field name="Spec">C0G 5% or stable dielectric, 16 V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="COMP shunt pole"/>
+      <property name="Spec" value="C0G 5% or stable dielectric, 16 V"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a8a773c6-0f7d-4485-a590-47fb5324b500</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C233">
+      <value>75n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">COMP series zero</field>
+        <field name="Spec">C0G 5% or stable dielectric, 16 V</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="COMP series zero"/>
+      <property name="Spec" value="C0G 5% or stable dielectric, 16 V"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b21fa6a-0e37-43c0-872c-9c33ba75477e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C234">
+      <value>680u</value>
+      <fields>
+        <field name="MPN">T541X687K004AH6730</field>
+        <field name="Function">Output bulk</field>
+        <field name="Spec">4 V, polymer 10%, 5 mohm max at 100 kHz</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="CP" description=""/>
+      <property name="MPN" value="T541X687K004AH6730"/>
+      <property name="Function" value="Output bulk"/>
+      <property name="Spec" value="4 V, polymer 10%, 5 mohm max at 100 kHz"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5943234d-4a4b-4b60-8fcc-d95378b06e9c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C235">
+      <value>680u</value>
+      <fields>
+        <field name="MPN">T541X687K004AH6730</field>
+        <field name="Function">Output bulk</field>
+        <field name="Spec">4 V, polymer 10%, 5 mohm max at 100 kHz</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="CP" description=""/>
+      <property name="MPN" value="T541X687K004AH6730"/>
+      <property name="Function" value="Output bulk"/>
+      <property name="Spec" value="4 V, polymer 10%, 5 mohm max at 100 kHz"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3d815eb-9644-4cb9-9597-0480b955217f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C237">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">HF bypass</field>
+        <field name="Spec">25 V X7R 10%, check effective C at bias</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="HF bypass"/>
+      <property name="Spec" value="25 V X7R 10%, check effective C at bias"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef5cfce1-5184-4afe-8054-9d95fc793f5c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C238">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">HF bypass</field>
+        <field name="Spec">25 V X7R 10%, check effective C at bias</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="HF bypass"/>
+      <property name="Spec" value="25 V X7R 10%, check effective C at bias"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>33a61e93-6153-457e-a18f-0973e38d9f6b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C239">
+      <value>2.6n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Soft start trim</field>
+        <field name="Spec">16 V X7R 10%</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Soft start trim"/>
+      <property name="Spec" value="16 V X7R 10%"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a3972be-81c4-4e31-a6cc-191ddf3a1f1c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L201">
+      <value>3.3uH</value>
+      <fields>
+        <field name="MPN">AE465PGA332MSH</field>
+        <field name="Function">SW1 to V1V0</field>
+        <field name="Spec">20%, Group A, DCR max 16.6 mohm, verify differential L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="L" description=""/>
+      <property name="MPN" value="AE465PGA332MSH"/>
+      <property name="Function" value="SW1 to V1V0"/>
+      <property name="Spec" value="20%, Group A, DCR max 16.6 mohm, verify differential L"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7a77d141-31a2-43d2-b14e-57bc2fbfa115</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L202">
+      <value>2.2uH</value>
+      <fields>
+        <field name="MPN">AE465PGA222MSH</field>
+        <field name="Function">SW2 to V0V9</field>
+        <field name="Spec">20%, Group A, DCR max 11.5 mohm, verify differential L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="L" description=""/>
+      <property name="MPN" value="AE465PGA222MSH"/>
+      <property name="Function" value="SW2 to V0V9"/>
+      <property name="Spec" value="20%, Group A, DCR max 11.5 mohm, verify differential L"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d47bec34-6fef-464b-9a74-7fd4e91dcd85</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L203">
+      <value>2.2uH</value>
+      <fields>
+        <field name="MPN">AE465PGA222MSH</field>
+        <field name="Function">SW3 to V0V9</field>
+        <field name="Spec">20%, Group A, DCR max 11.5 mohm, verify differential L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="L" description=""/>
+      <property name="MPN" value="AE465PGA222MSH"/>
+      <property name="Function" value="SW3 to V0V9"/>
+      <property name="Spec" value="20%, Group A, DCR max 11.5 mohm, verify differential L"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ace1dc0-28ec-4ebd-bc3d-955883942f57</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L204">
+      <value>3.3uH</value>
+      <fields>
+        <field name="MPN">AE465PGA332MSH</field>
+        <field name="Function">SW4 to V1V0</field>
+        <field name="Spec">20%, Group A, DCR max 16.6 mohm, verify differential L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="L" description=""/>
+      <property name="MPN" value="AE465PGA332MSH"/>
+      <property name="Function" value="SW4 to V1V0"/>
+      <property name="Spec" value="20%, Group A, DCR max 16.6 mohm, verify differential L"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>681fbc36-dd81-437b-ac07-1be8f6aa8c20</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R201">
+      <value>200k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">RT frequency</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="RT frequency"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0976d465-6532-4339-9100-612f45fdb1df</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R202">
+      <value>806k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Slope CH1</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Slope CH1"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63d6ad1c-d9e5-408a-a3ee-d70d95adf9c5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R203">
+      <value>909k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Slope CH2</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Slope CH2"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bf0c7d08-588e-41fe-8829-45c94cdd1970</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R204">
+      <value>909k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Slope CH3</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Slope CH3"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa2f7e83-2a9f-441c-be9a-b0b7af3e0f24</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R205">
+      <value>806k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Slope CH4</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Slope CH4"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>49ba6c7a-f386-4730-ac5d-66da1665a78f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R221">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">EN pull-down 0V9</field>
+        <field name="Spec">1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="EN pull-down 0V9"/>
+      <property name="Spec" value="1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a098933-d168-4b29-92b9-e63f7b322bbd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R222">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">EN pull-down 1V0</field>
+        <field name="Spec">1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="EN pull-down 1V0"/>
+      <property name="Spec" value="1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8372334c-a4c5-469f-90c8-cc998dd74051</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R223">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Power-good pull-up</field>
+        <field name="Spec">1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Power-good pull-up"/>
+      <property name="Spec" value="1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>665d1d81-81c3-4031-92b6-af26c535b46d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R224">
+      <value>4.02k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">COMP lead</field>
+        <field name="Spec">1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="COMP lead"/>
+      <property name="Spec" value="1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e8e638db-3a3a-4565-abbe-ece6b4b3e694</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R225">
+      <value>86.6</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Upper divider trim / FRA injection</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Upper divider trim / FRA injection"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1f957d8-1c3b-4a6c-b3f6-6c975033b582</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R226">
+      <value>6.65k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Feedback upper</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Feedback upper"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24071637-fea2-4180-be6a-415a11af9915</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R227">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Feedback lower</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Feedback lower"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c62c7986-e40b-431e-a19b-d6f4342a21b5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R233">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Power-good pull-up</field>
+        <field name="Spec">1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Power-good pull-up"/>
+      <property name="Spec" value="1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b2226ead-3e55-4545-8c76-1c02789591f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R234">
+      <value>4.53k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">COMP lead</field>
+        <field name="Spec">1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="COMP lead"/>
+      <property name="Spec" value="1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2909a679-1e98-4478-80a8-97f237cd8ce7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R235">
+      <value>73.2</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Upper divider trim / FRA injection</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Upper divider trim / FRA injection"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe11f21b-065d-4c9f-87a1-6a233471cfd1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R236">
+      <value>4.99k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Feedback upper</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Feedback upper"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86b9d1d4-55a6-4eb6-88bf-449d8d1d8c39</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R237">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Feedback lower</field>
+        <field name="Spec">0.1% thin film, 0.1 W min</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Feedback lower"/>
+      <property name="Spec" value="0.1% thin film, 0.1 W min"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>94b2c3a5-db4b-4a96-a7f6-66b78145ca53</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>TPS7H4104-SP</value>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps7h4104-sp.pdf</datasheet>
+      <fields>
+        <field name="MPN">5962R2320801PYE</field>
+        <field name="Function">Four-channel buck</field>
+        <field name="Spec">PAP 64 + exposed pad</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps7h4104-sp.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioPOL" part="TPS7H4104-SP" description=""/>
+      <property name="MPN" value="5962R2320801PYE"/>
+      <property name="Function" value="Four-channel buck"/>
+      <property name="Spec" value="PAP 64 + exposed pad"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="U2_1V0_0V9_2phase.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f943ab75-954d-4643-8d1d-a5a4d80c3573</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="8"/>
+            <pin num="63"/>
+            <pin num="64"/>
+            <pin num="49"/>
+            <pin num="50"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="9"/>
+            <pin num="42"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="6"/>
+            <pin num="43"/>
+            <pin num="11"/>
+            <pin num="38"/>
+            <pin num="7"/>
+            <pin num="10"/>
+            <pin num="39"/>
+            <pin num="55"/>
+            <pin num="56"/>
+            <pin num="57"/>
+            <pin num="58"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="65"/>
+            <pin num="59"/>
+            <pin num="60"/>
+            <pin num="61"/>
+            <pin num="62"/>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="51"/>
+            <pin num="52"/>
+            <pin num="53"/>
+            <pin num="54"/>
+            <pin num="47"/>
+            <pin num="48"/>
+            <pin num="45"/>
+            <pin num="44"/>
+            <pin num="46"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="14"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="34"/>
+            <pin num="33"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="35"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="StudioPOL" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioPOL" part="CP">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioPOL" part="L">
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioPOL" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioPOL" part="RH">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioPOL" part="TPS7H4104-SP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS7H4104-SP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="PWRGD1" type="open_collector"/>
+        <pin num="2" name="EN1" type="input"/>
+        <pin num="3" name="VSNS1" type="input"/>
+        <pin num="4" name="SS_TR1" type="passive"/>
+        <pin num="5" name="COMP1" type="bidirectional"/>
+        <pin num="6" name="RSC1" type="passive"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="VIN" type="power_in"/>
+        <pin num="9" name="REFCAP" type="output"/>
+        <pin num="10" name="GND" type="power_in"/>
+        <pin num="11" name="RSC2" type="passive"/>
+        <pin num="12" name="COMP2" type="bidirectional"/>
+        <pin num="13" name="SS_TR2" type="passive"/>
+        <pin num="14" name="VSNS2" type="input"/>
+        <pin num="15" name="EN2" type="input"/>
+        <pin num="16" name="PWRGD2" type="open_collector"/>
+        <pin num="17" name="PVIN" type="power_in"/>
+        <pin num="18" name="PVIN" type="power_in"/>
+        <pin num="19" name="SW2" type="power_out"/>
+        <pin num="20" name="SW2" type="passive"/>
+        <pin num="21" name="SW2" type="passive"/>
+        <pin num="22" name="SW2" type="passive"/>
+        <pin num="23" name="PGND" type="power_in"/>
+        <pin num="24" name="PGND" type="power_in"/>
+        <pin num="25" name="PGND" type="power_in"/>
+        <pin num="26" name="PGND" type="power_in"/>
+        <pin num="27" name="SW3" type="power_out"/>
+        <pin num="28" name="SW3" type="passive"/>
+        <pin num="29" name="SW3" type="passive"/>
+        <pin num="30" name="SW3" type="passive"/>
+        <pin num="31" name="PVIN" type="power_in"/>
+        <pin num="32" name="PVIN" type="power_in"/>
+        <pin num="33" name="PWRGD3" type="open_collector"/>
+        <pin num="34" name="EN3" type="input"/>
+        <pin num="35" name="VSNS3" type="input"/>
+        <pin num="36" name="SS_TR3" type="passive"/>
+        <pin num="37" name="COMP3" type="bidirectional"/>
+        <pin num="38" name="RSC3" type="passive"/>
+        <pin num="39" name="GND" type="power_in"/>
+        <pin num="40" name="SYNC" type="input"/>
+        <pin num="41" name="EN_SEQ" type="input"/>
+        <pin num="42" name="RT" type="passive"/>
+        <pin num="43" name="RSC4" type="passive"/>
+        <pin num="44" name="COMP4" type="bidirectional"/>
+        <pin num="45" name="SS_TR4" type="passive"/>
+        <pin num="46" name="VSNS4" type="input"/>
+        <pin num="47" name="EN4" type="input"/>
+        <pin num="48" name="PWRGD4" type="open_collector"/>
+        <pin num="49" name="PVIN" type="power_in"/>
+        <pin num="50" name="PVIN" type="power_in"/>
+        <pin num="51" name="SW4" type="power_out"/>
+        <pin num="52" name="SW4" type="passive"/>
+        <pin num="53" name="SW4" type="passive"/>
+        <pin num="54" name="SW4" type="passive"/>
+        <pin num="55" name="PGND" type="power_in"/>
+        <pin num="56" name="PGND" type="power_in"/>
+        <pin num="57" name="PGND" type="power_in"/>
+        <pin num="58" name="PGND" type="power_in"/>
+        <pin num="59" name="SW1" type="power_out"/>
+        <pin num="60" name="SW1" type="passive"/>
+        <pin num="61" name="SW1" type="passive"/>
+        <pin num="62" name="SW1" type="passive"/>
+        <pin num="63" name="PVIN" type="power_in"/>
+        <pin num="64" name="PVIN" type="power_in"/>
+        <pin num="65" name="PAD" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="StudioPOL">
+      <uri>${KIPRJMOD}/StudioPOL.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/6V_IBC" class="Default">
+      <node ref="C201" pin="1" pintype="passive"/>
+      <node ref="C202" pin="1" pintype="passive"/>
+      <node ref="C203" pin="1" pintype="passive"/>
+      <node ref="C204" pin="1" pintype="passive"/>
+      <node ref="C205" pin="1" pintype="passive"/>
+      <node ref="C206" pin="1" pintype="passive"/>
+      <node ref="U2" pin="17" pinfunction="PVIN_17" pintype="power_in"/>
+      <node ref="U2" pin="18" pinfunction="PVIN_18" pintype="power_in"/>
+      <node ref="U2" pin="31" pinfunction="PVIN_31" pintype="power_in"/>
+      <node ref="U2" pin="32" pinfunction="PVIN_32" pintype="power_in"/>
+      <node ref="U2" pin="49" pinfunction="PVIN_49" pintype="power_in"/>
+      <node ref="U2" pin="50" pinfunction="PVIN_50" pintype="power_in"/>
+      <node ref="U2" pin="63" pinfunction="PVIN_63" pintype="power_in"/>
+      <node ref="U2" pin="64" pinfunction="PVIN_64" pintype="power_in"/>
+      <node ref="U2" pin="8" pinfunction="VIN_8" pintype="power_in"/>
+    </net>
+    <net code="2" name="/CLK_0V9_1V0" class="Default">
+      <node ref="U2" pin="40" pinfunction="SYNC_40" pintype="input"/>
+    </net>
+    <net code="3" name="/COMP_V0V9" class="Default">
+      <node ref="C232" pin="1" pintype="passive"/>
+      <node ref="R234" pin="1" pintype="passive"/>
+      <node ref="U2" pin="12" pinfunction="COMP2_12" pintype="bidirectional"/>
+      <node ref="U2" pin="37" pinfunction="COMP3_37" pintype="bidirectional"/>
+    </net>
+    <net code="4" name="/COMP_V1V0" class="Default">
+      <node ref="C222" pin="1" pintype="passive"/>
+      <node ref="R224" pin="1" pintype="passive"/>
+      <node ref="U2" pin="44" pinfunction="COMP4_44" pintype="bidirectional"/>
+      <node ref="U2" pin="5" pinfunction="COMP1_5" pintype="bidirectional"/>
+    </net>
+    <net code="5" name="/EN_0V9" class="Default">
+      <node ref="R221" pin="1" pintype="passive"/>
+      <node ref="U2" pin="15" pinfunction="EN2_15" pintype="input"/>
+      <node ref="U2" pin="34" pinfunction="EN3_34" pintype="input"/>
+    </net>
+    <net code="6" name="/EN_1V0" class="Default">
+      <node ref="R222" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="EN1_2" pintype="input"/>
+      <node ref="U2" pin="47" pinfunction="EN4_47" pintype="input"/>
+    </net>
+    <net code="7" name="/EN_SEQ" class="Default">
+      <node ref="C208" pin="1" pintype="passive"/>
+      <node ref="U2" pin="41" pinfunction="EN_SEQ_41" pintype="input"/>
+    </net>
+    <net code="8" name="/FB_V0V9" class="Default">
+      <node ref="R236" pin="2" pintype="passive"/>
+      <node ref="R237" pin="1" pintype="passive"/>
+      <node ref="U2" pin="14" pinfunction="VSNS2_14" pintype="input"/>
+      <node ref="U2" pin="35" pinfunction="VSNS3_35" pintype="input"/>
+    </net>
+    <net code="9" name="/FB_V1V0" class="Default">
+      <node ref="R226" pin="2" pintype="passive"/>
+      <node ref="R227" pin="1" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="VSNS1_3" pintype="input"/>
+      <node ref="U2" pin="46" pinfunction="VSNS4_46" pintype="input"/>
+    </net>
+    <net code="10" name="/GND" class="Default">
+      <node ref="C201" pin="2" pintype="passive"/>
+      <node ref="C202" pin="2" pintype="passive"/>
+      <node ref="C203" pin="2" pintype="passive"/>
+      <node ref="C204" pin="2" pintype="passive"/>
+      <node ref="C205" pin="2" pintype="passive"/>
+      <node ref="C206" pin="2" pintype="passive"/>
+      <node ref="C207" pin="2" pintype="passive"/>
+      <node ref="C208" pin="2" pintype="passive"/>
+      <node ref="C221" pin="2" pintype="passive"/>
+      <node ref="C222" pin="2" pintype="passive"/>
+      <node ref="C223" pin="2" pintype="passive"/>
+      <node ref="C224" pin="2" pintype="passive"/>
+      <node ref="C225" pin="2" pintype="passive"/>
+      <node ref="C226" pin="2" pintype="passive"/>
+      <node ref="C227" pin="2" pintype="passive"/>
+      <node ref="C229" pin="2" pintype="passive"/>
+      <node ref="C231" pin="2" pintype="passive"/>
+      <node ref="C232" pin="2" pintype="passive"/>
+      <node ref="C233" pin="2" pintype="passive"/>
+      <node ref="C234" pin="2" pintype="passive"/>
+      <node ref="C235" pin="2" pintype="passive"/>
+      <node ref="C237" pin="2" pintype="passive"/>
+      <node ref="C238" pin="2" pintype="passive"/>
+      <node ref="C239" pin="2" pintype="passive"/>
+      <node ref="R201" pin="1" pintype="passive"/>
+      <node ref="R202" pin="1" pintype="passive"/>
+      <node ref="R203" pin="1" pintype="passive"/>
+      <node ref="R204" pin="1" pintype="passive"/>
+      <node ref="R205" pin="1" pintype="passive"/>
+      <node ref="R221" pin="2" pintype="passive"/>
+      <node ref="R222" pin="2" pintype="passive"/>
+      <node ref="R227" pin="2" pintype="passive"/>
+      <node ref="R237" pin="2" pintype="passive"/>
+      <node ref="U2" pin="10" pinfunction="GND_10" pintype="power_in"/>
+      <node ref="U2" pin="23" pinfunction="PGND_23" pintype="power_in"/>
+      <node ref="U2" pin="24" pinfunction="PGND_24" pintype="power_in"/>
+      <node ref="U2" pin="25" pinfunction="PGND_25" pintype="power_in"/>
+      <node ref="U2" pin="26" pinfunction="PGND_26" pintype="power_in"/>
+      <node ref="U2" pin="39" pinfunction="GND_39" pintype="power_in"/>
+      <node ref="U2" pin="55" pinfunction="PGND_55" pintype="power_in"/>
+      <node ref="U2" pin="56" pinfunction="PGND_56" pintype="power_in"/>
+      <node ref="U2" pin="57" pinfunction="PGND_57" pintype="power_in"/>
+      <node ref="U2" pin="58" pinfunction="PGND_58" pintype="power_in"/>
+      <node ref="U2" pin="65" pinfunction="PAD_65" pintype="power_in"/>
+      <node ref="U2" pin="7" pinfunction="GND_7" pintype="power_in"/>
+    </net>
+    <net code="11" name="/PG_V0V9" class="Default">
+      <node ref="R233" pin="2" pintype="passive"/>
+      <node ref="U2" pin="16" pinfunction="PWRGD2_16" pintype="open_collector"/>
+      <node ref="U2" pin="33" pinfunction="PWRGD3_33" pintype="open_collector"/>
+    </net>
+    <net code="12" name="/PG_V1V0" class="Default">
+      <node ref="R223" pin="2" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="PWRGD1_1" pintype="open_collector"/>
+      <node ref="U2" pin="48" pinfunction="PWRGD4_48" pintype="open_collector"/>
+    </net>
+    <net code="13" name="/REFCAP" class="Default">
+      <node ref="C207" pin="1" pintype="passive"/>
+      <node ref="U2" pin="9" pinfunction="REFCAP_9" pintype="output"/>
+    </net>
+    <net code="14" name="/RSC1" class="Default">
+      <node ref="R202" pin="2" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="RSC1_6" pintype="passive"/>
+    </net>
+    <net code="15" name="/RSC2" class="Default">
+      <node ref="R203" pin="2" pintype="passive"/>
+      <node ref="U2" pin="11" pinfunction="RSC2_11" pintype="passive"/>
+    </net>
+    <net code="16" name="/RSC3" class="Default">
+      <node ref="R204" pin="2" pintype="passive"/>
+      <node ref="U2" pin="38" pinfunction="RSC3_38" pintype="passive"/>
+    </net>
+    <net code="17" name="/RSC4" class="Default">
+      <node ref="R205" pin="2" pintype="passive"/>
+      <node ref="U2" pin="43" pinfunction="RSC4_43" pintype="passive"/>
+    </net>
+    <net code="18" name="/SS_V0V9" class="Default">
+      <node ref="C231" pin="1" pintype="passive"/>
+      <node ref="C239" pin="1" pintype="passive"/>
+      <node ref="U2" pin="13" pinfunction="SS_TR2_13" pintype="passive"/>
+      <node ref="U2" pin="36" pinfunction="SS_TR3_36" pintype="passive"/>
+    </net>
+    <net code="19" name="/SS_V1V0" class="Default">
+      <node ref="C221" pin="1" pintype="passive"/>
+      <node ref="C229" pin="1" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="SS_TR1_4" pintype="passive"/>
+      <node ref="U2" pin="45" pinfunction="SS_TR4_45" pintype="passive"/>
+    </net>
+    <net code="20" name="/SW1" class="Default">
+      <node ref="L201" pin="1" pintype="passive"/>
+      <node ref="U2" pin="59" pinfunction="SW1_59" pintype="power_out"/>
+      <node ref="U2" pin="60" pinfunction="SW1_60" pintype="passive"/>
+      <node ref="U2" pin="61" pinfunction="SW1_61" pintype="passive"/>
+      <node ref="U2" pin="62" pinfunction="SW1_62" pintype="passive"/>
+    </net>
+    <net code="21" name="/SW2" class="Default">
+      <node ref="L202" pin="1" pintype="passive"/>
+      <node ref="U2" pin="19" pinfunction="SW2_19" pintype="power_out"/>
+      <node ref="U2" pin="20" pinfunction="SW2_20" pintype="passive"/>
+      <node ref="U2" pin="21" pinfunction="SW2_21" pintype="passive"/>
+      <node ref="U2" pin="22" pinfunction="SW2_22" pintype="passive"/>
+    </net>
+    <net code="22" name="/SW3" class="Default">
+      <node ref="L203" pin="1" pintype="passive"/>
+      <node ref="U2" pin="27" pinfunction="SW3_27" pintype="power_out"/>
+      <node ref="U2" pin="28" pinfunction="SW3_28" pintype="passive"/>
+      <node ref="U2" pin="29" pinfunction="SW3_29" pintype="passive"/>
+      <node ref="U2" pin="30" pinfunction="SW3_30" pintype="passive"/>
+    </net>
+    <net code="23" name="/SW4" class="Default">
+      <node ref="L204" pin="1" pintype="passive"/>
+      <node ref="U2" pin="51" pinfunction="SW4_51" pintype="power_out"/>
+      <node ref="U2" pin="52" pinfunction="SW4_52" pintype="passive"/>
+      <node ref="U2" pin="53" pinfunction="SW4_53" pintype="passive"/>
+      <node ref="U2" pin="54" pinfunction="SW4_54" pintype="passive"/>
+    </net>
+    <net code="24" name="/V0V9" class="Default">
+      <node ref="C234" pin="1" pintype="passive"/>
+      <node ref="C235" pin="1" pintype="passive"/>
+      <node ref="C237" pin="1" pintype="passive"/>
+      <node ref="C238" pin="1" pintype="passive"/>
+      <node ref="L202" pin="2" pintype="passive"/>
+      <node ref="L203" pin="2" pintype="passive"/>
+      <node ref="R233" pin="1" pintype="passive"/>
+      <node ref="R235" pin="1" pintype="passive"/>
+    </net>
+    <net code="25" name="/V1V0" class="Default">
+      <node ref="C224" pin="1" pintype="passive"/>
+      <node ref="C225" pin="1" pintype="passive"/>
+      <node ref="C226" pin="1" pintype="passive"/>
+      <node ref="C227" pin="1" pintype="passive"/>
+      <node ref="L201" pin="2" pintype="passive"/>
+      <node ref="L204" pin="2" pintype="passive"/>
+      <node ref="R223" pin="1" pintype="passive"/>
+      <node ref="R225" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="Net-(C223-Pad1)" class="Default">
+      <node ref="C223" pin="1" pintype="passive"/>
+      <node ref="R224" pin="2" pintype="passive"/>
+    </net>
+    <net code="27" name="Net-(C233-Pad1)" class="Default">
+      <node ref="C233" pin="1" pintype="passive"/>
+      <node ref="R234" pin="2" pintype="passive"/>
+    </net>
+    <net code="28" name="Net-(R225-Pad2)" class="Default">
+      <node ref="R225" pin="2" pintype="passive"/>
+      <node ref="R226" pin="1" pintype="passive"/>
+    </net>
+    <net code="29" name="Net-(R235-Pad2)" class="Default">
+      <node ref="R235" pin="2" pintype="passive"/>
+      <node ref="R236" pin="1" pintype="passive"/>
+    </net>
+    <net code="30" name="Net-(U2-RT)" class="Default">
+      <node ref="R201" pin="2" pintype="passive"/>
+      <node ref="U2" pin="42" pinfunction="RT_42" pintype="passive"/>
+    </net>
+  </nets>
+</export>

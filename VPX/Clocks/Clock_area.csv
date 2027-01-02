@@ -1,9 +1,9 @@
-﻿Island,Coverage,Width_mm,Height_mm,Area_mm2,Placement
-Stage 1 source,"U900, C901 to C904, R901 to R904, four 100 ohm launch resistors",34,30,1020,"26 x 26 mm unformed CQFP envelope on left with 8 x 30 mm service strip at right. Verify final lead form, thermal pad, termination positions and routing."
-6V_IBC,"U901, C905, C906, R906, R907",9,5,45,At receiving controller. 3 x 4 mm DCK island with two banks of 3 x 1.7 mm passive clearances.
-2V5,"U902, C907, C908, R909, R910",9,5,45,At receiving controller. 3 x 4 mm DCK island with two banks of 3 x 1.7 mm passive clearances.
-3V3,"U903, C909, C910, R912, R913",9,5,45,At receiving controller. 3 x 4 mm DCK island with two banks of 3 x 1.7 mm passive clearances.
-1V2,"U904, C911, C912, R915, R916",9,5,45,At receiving controller. 3 x 4 mm DCK island with two banks of 3 x 1.7 mm passive clearances.
-Stage 2 source,"U930, C931 to C934, R931 to R934, four 100 ohm launch resistors",34,30,1020,"26 x 26 mm unformed CQFP envelope on left with 8 x 30 mm service strip at right. Verify final lead form, thermal pad, termination positions and routing."
-0V8_A,"U931, C935, C936, R936, R937",9,5,45,At receiving controller. 3 x 4 mm DCK island with two banks of 3 x 1.7 mm passive clearances.
-0V8_B,"U932, C937, C938, R939, R940",9,5,45,At receiving controller. 3 x 4 mm DCK island with two banks of 3 x 1.7 mm passive clearances.
+Island,Coverage,Width_mm,Height_mm,Area_mm2,Placement
+Stage 1 source,"U900, C901 to C904, R901 to R904, four 470 ohm launch resistors",30,30,900,"26 x 26 mm CQFP zone with 2 mm left and right launch strips. Space for bypass, pull-ups and trim on the top strip. Validate formed leads, exposed pad, clearance and routes."
+6V_IBC,"U901, C905, C906, R906, R907",9,4.5,40.5,"3 x 4 mm DCK and two 3 x 4 mm passive strips. At the receiver. Check pad clearances, bypass vias and routing."
+2V5,"U902, C907, C908, R909, R910",9,4.5,40.5,"3 x 4 mm DCK and two 3 x 4 mm passive strips. At the receiver. Check pad clearances, bypass vias and routing."
+3V3,"U903, C909, C910, R912, R913",9,4.5,40.5,"3 x 4 mm DCK and two 3 x 4 mm passive strips. At the receiver. Check pad clearances, bypass vias and routing."
+1V2,"U904, C911, C912, R915, R916",9,4.5,40.5,"3 x 4 mm DCK and two 3 x 4 mm passive strips. At the receiver. Check pad clearances, bypass vias and routing."
+Stage 2 source,"U930, C931 to C934, R931 to R934, four 470 ohm launch resistors, TP932 and TP933",30,30,900,"26 x 26 mm CQFP zone with 2 mm left and right launch strips. Space for bypass, pull-ups and trim on the top strip. Validate formed leads, exposed pad, clearance and routes."
+0V8_A,"U931, C935, C936, R936, R937",9,4.5,40.5,"3 x 4 mm DCK and two 3 x 4 mm passive strips. At the receiver. Check pad clearances, bypass vias and routing."
+0V8_B,"U932, C937, C938, R939, R940",9,4.5,40.5,"3 x 4 mm DCK and two 3 x 4 mm passive strips. At the receiver. Check pad clearances, bypass vias and routing."

@@ -1,0 +1,2926 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>Buck_3V3.kicad_sch</source>
+    <date>2027-01-02T08:57:59</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>VPX    /    3V3    GaN synchronous buck</title>
+        <company>Converter Studio    /    engineering candidate</company>
+        <rev>19</rev>
+        <date>2027-01-01</date>
+        <source>Buck_3V3.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C201">
+      <value>2.2u</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Controller bias</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Controller bias"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67c19c84-5af2-4ab3-9f7c-b4ad01f35a99</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C202">
+      <value>100n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Controller bypass</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Controller bypass"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9a1a35d5-ab10-4178-8f46-9fe771a9446c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C203">
+      <value>1u</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">VCC bypass</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="VCC bypass"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>81c3a84b-4c7f-4b01-94b9-872acca8323c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C204">
+      <value>100p</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">SLOPE filter</field>
+        <field name="Spec">16 V min, stable C0G or equivalent, 5%</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="SLOPE filter"/>
+      <property name="Spec" value="16 V min, stable C0G or equivalent, 5%"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0f7ab2b3-b8bc-45c8-906a-82dcc6aba047</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C205">
+      <value>58.3n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Soft start</field>
+        <field name="Spec">16 V min, stable C0G or equivalent, 2% at bias</field>
+        <field name="Case">1206</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Soft start"/>
+      <property name="Spec" value="16 V min, stable C0G or equivalent, 2% at bias"/>
+      <property name="Case" value="1206"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>99e90fb6-85aa-44a0-9c83-033627b725c9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C206">
+      <value>100n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Reference</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Reference"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c23d7f7-f648-4058-b29b-1c1b502f1a77</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C207">
+      <value>10n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">IMON filter</field>
+        <field name="Spec">16 V min, stable C0G or equivalent, 5%</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="IMON filter"/>
+      <property name="Spec" value="16 V min, stable C0G or equivalent, 5%"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe81af0e-304b-450f-9b5b-d4eee8db89d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C208">
+      <value>22n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">COMP C</field>
+        <field name="Spec">16 V min, stable C0G or equivalent, 5%</field>
+        <field name="Case">1206</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="COMP C"/>
+      <property name="Spec" value="16 V min, stable C0G or equivalent, 5%"/>
+      <property name="Case" value="1206"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>815e63cf-8fa4-43af-8553-fecc1341bf80</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C209">
+      <value>470p</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">COMP pole</field>
+        <field name="Spec">16 V min, stable C0G or equivalent, 5%</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="COMP pole"/>
+      <property name="Spec" value="16 V min, stable C0G or equivalent, 5%"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc9bcef2-7477-446b-8af0-1d4a4d1ea952</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C210">
+      <value>100u</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Input bulk</field>
+        <field name="Spec">25 V Al polymer, 20%, ESR &lt;=20 mohm, qualify type and ripple</field>
+        <field name="Case">Radial 10x13</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="CP" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Input bulk"/>
+      <property name="Spec" value="25 V Al polymer, 20%, ESR &lt;=20 mohm, qualify type and ripple"/>
+      <property name="Case" value="Radial 10x13"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>70a87f3c-fc47-4c74-9ff2-8a8c663afd75</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C211">
+      <value>330u</value>
+      <fields>
+        <field name="MPN">T541X337K016AH6720</field>
+        <field name="Function">Output bulk</field>
+        <field name="Spec">16 V, polymer 10%, 25 mohm max at 100 kHz</field>
+        <field name="Case">T541X</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="CP" description=""/>
+      <property name="MPN" value="T541X337K016AH6720"/>
+      <property name="Function" value="Output bulk"/>
+      <property name="Spec" value="16 V, polymer 10%, 25 mohm max at 100 kHz"/>
+      <property name="Case" value="T541X"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1bc25468-0b7e-4b0c-acf9-6281f9734128</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C212">
+      <value>330u</value>
+      <fields>
+        <field name="MPN">T541X337K016AH6720</field>
+        <field name="Function">Output bulk</field>
+        <field name="Spec">16 V, polymer 10%, 25 mohm max at 100 kHz</field>
+        <field name="Case">T541X</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="CP" description=""/>
+      <property name="MPN" value="T541X337K016AH6720"/>
+      <property name="Function" value="Output bulk"/>
+      <property name="Spec" value="16 V, polymer 10%, 25 mohm max at 100 kHz"/>
+      <property name="Case" value="T541X"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3bd1add2-f6bd-418a-9c25-1a82dfade9b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C213">
+      <value>330u</value>
+      <fields>
+        <field name="MPN">T541X337K016AH6720</field>
+        <field name="Function">Output bulk</field>
+        <field name="Spec">16 V, polymer 10%, 25 mohm max at 100 kHz</field>
+        <field name="Case">T541X</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="CP" description=""/>
+      <property name="MPN" value="T541X337K016AH6720"/>
+      <property name="Function" value="Output bulk"/>
+      <property name="Spec" value="16 V, polymer 10%, 25 mohm max at 100 kHz"/>
+      <property name="Case" value="T541X"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>913e9e58-10c5-4456-b9e3-fcaf7b0f5c0d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C214">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Output MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Output MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>097e8fb4-a639-42b5-ad7e-968c6f196b3a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C215">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Output MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Output MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f4915719-a667-43cb-90ae-c0b48117f349</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C216">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Output MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Output MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c2dd438c-8df8-4e82-ad2c-fd91c2d9bcd5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C217">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Output MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Output MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15d5b043-2297-4b32-979f-b884a1e2c24f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C218">
+      <value>7.5n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">ISEN C</field>
+        <field name="Spec">16 V min, stable C0G or equivalent, 5%</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="ISEN C"/>
+      <property name="Spec" value="16 V min, stable C0G or equivalent, 5%"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb0f052c-6f93-479c-848b-79fe0249e54a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C219">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Input MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Input MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ec449cbe-8281-48f7-b298-2c16528b2b45</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C220">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Input MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Input MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53f0c152-4a31-42c5-b31b-c5d96a55f1f6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C221">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Input MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Input MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e59fdf5f-e336-436f-b5bc-776a53e07892</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C222">
+      <value>100n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Input bypass</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Input bypass"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8567fdac-935f-4874-9b35-8ff5acb3177e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C223">
+      <value>2.2u</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Driver bias</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Driver bias"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52b87441-8559-462c-a504-0764715f2682</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C224">
+      <value>100n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Driver bypass</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Driver bypass"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f73bf79a-4eb5-433d-ae94-06dbbc3c7367</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C225">
+      <value>2.2u</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">AVCC bypass</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="AVCC bypass"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0bed16ad-a362-41ff-a93f-e76de5f7fe4f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C226">
+      <value>4.7u</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">PVCC bypass</field>
+        <field name="Spec">25 V X7R 10%, verify effective C &gt;= 10x fitted effective boot C</field>
+        <field name="Case">1206</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="PVCC bypass"/>
+      <property name="Spec" value="25 V X7R 10%, verify effective C &gt;= 10x fitted effective boot C"/>
+      <property name="Case" value="1206"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8e3929f6-2ca4-43dc-9e90-6ecbfea86e0c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C227">
+      <value>330n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Bootstrap</field>
+        <field name="Spec">25 V X7R, 10%, verify &gt;=250 nF effective at 5 V and temperature</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Bootstrap"/>
+      <property name="Spec" value="25 V X7R, 10%, verify &gt;=250 nF effective at 5 V and temperature"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>babe0c25-64ef-40f3-a77a-44962878cd08</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C228">
+      <value>10p</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">FLT filter</field>
+        <field name="Spec">16 V min, stable C0G or equivalent, 5%</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="FLT filter"/>
+      <property name="Spec" value="16 V min, stable C0G or equivalent, 5%"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>774976af-09bc-4409-88bb-399e95fe9462</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C229">
+      <value>7.5n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">ISEN C</field>
+        <field name="Spec">16 V min, stable C0G or equivalent, 5%</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="ISEN C"/>
+      <property name="Spec" value="16 V min, stable C0G or equivalent, 5%"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8055d895-6cd5-499f-9284-ea5b9017e2d6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C230">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Input MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Input MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3ad5cc29-7a64-4e0f-9ce8-506951677eed</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C231">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Input MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Input MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>111cf138-352d-4c35-8a7c-8724fe5a9670</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C232">
+      <value>10u</value>
+      <fields>
+        <field name="MPN">C3225X7R1E106K250AC</field>
+        <field name="Function">Input MLCC</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="C3225X7R1E106K250AC"/>
+      <property name="Function" value="Input MLCC"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db6bd2ae-74b0-4a9a-a083-bf9bb4920644</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C233">
+      <value>100n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Input bypass</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Input bypass"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d2b134c-a5d5-40e1-b53d-a61b2b579fda</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C234">
+      <value>2.2u</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Driver bias</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">1210</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Driver bias"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="1210"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5143f9f9-93b8-47f7-887c-227e6e30e3bb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C235">
+      <value>100n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Driver bypass</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Driver bypass"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0b3d2cf0-12f4-494c-bfda-f0730bd78850</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C236">
+      <value>2.2u</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">AVCC bypass</field>
+        <field name="Spec">25 V X7R, 10%, verify effective capacitance</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="AVCC bypass"/>
+      <property name="Spec" value="25 V X7R, 10%, verify effective capacitance"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>005f6342-000d-4f10-a940-a99765fce390</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C237">
+      <value>4.7u</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">PVCC bypass</field>
+        <field name="Spec">25 V X7R 10%, verify effective C &gt;= 10x fitted effective boot C</field>
+        <field name="Case">1206</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="PVCC bypass"/>
+      <property name="Spec" value="25 V X7R 10%, verify effective C &gt;= 10x fitted effective boot C"/>
+      <property name="Case" value="1206"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4ad424da-da67-4ecd-a7e3-48ef35c3c094</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C238">
+      <value>330n</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Bootstrap</field>
+        <field name="Spec">25 V X7R, 10%, verify &gt;=250 nF effective at 5 V and temperature</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Bootstrap"/>
+      <property name="Spec" value="25 V X7R, 10%, verify &gt;=250 nF effective at 5 V and temperature"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7a431fc1-7dfa-4f75-b8cb-63da313bc402</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C239">
+      <value>10p</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">FLT filter</field>
+        <field name="Spec">16 V min, stable C0G or equivalent, 5%</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="C" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="FLT filter"/>
+      <property name="Spec" value="16 V min, stable C0G or equivalent, 5%"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05c6992b-d174-4950-9999-2a8ae7b535fb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L201">
+      <value>1.5uH</value>
+      <fields>
+        <field name="MPN">AE526PGA152MSH</field>
+        <field name="Function">Phase inductor</field>
+        <field name="Spec">20%, Group A, DCR max 3.8 mohm, verify differential L</field>
+        <field name="Case">AE526PGA</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="L" description=""/>
+      <property name="MPN" value="AE526PGA152MSH"/>
+      <property name="Function" value="Phase inductor"/>
+      <property name="Spec" value="20%, Group A, DCR max 3.8 mohm, verify differential L"/>
+      <property name="Case" value="AE526PGA"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9cd75630-6432-4f37-9845-6d16b7d9ddc5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L202">
+      <value>1.5uH</value>
+      <fields>
+        <field name="MPN">AE526PGA152MSH</field>
+        <field name="Function">Phase inductor</field>
+        <field name="Spec">20%, Group A, DCR max 3.8 mohm, verify differential L</field>
+        <field name="Case">AE526PGA</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="L" description=""/>
+      <property name="MPN" value="AE526PGA152MSH"/>
+      <property name="Function" value="Phase inductor"/>
+      <property name="Spec" value="20%, Group A, DCR max 3.8 mohm, verify differential L"/>
+      <property name="Case" value="AE526PGA"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f15ebe20-db0d-4848-9115-4773fdf54107</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q201">
+      <value>EPC7066PCSH</value>
+      <datasheet>https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf</datasheet>
+      <fields>
+        <field name="MPN">EPC7066PCSH</field>
+        <field name="Function">High side</field>
+        <field name="Spec">25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating</field>
+        <field name="Case">PQFN3.3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="EPC7066PCSH" description=""/>
+      <property name="MPN" value="EPC7066PCSH"/>
+      <property name="Function" value="High side"/>
+      <property name="Spec" value="25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating"/>
+      <property name="Case" value="PQFN3.3"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>18dcf4f9-410e-4e2e-af47-38e8387ad68c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q202">
+      <value>EPC7066PCSH</value>
+      <datasheet>https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf</datasheet>
+      <fields>
+        <field name="MPN">EPC7066PCSH</field>
+        <field name="Function">Low side</field>
+        <field name="Spec">25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating</field>
+        <field name="Case">PQFN3.3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="EPC7066PCSH" description=""/>
+      <property name="MPN" value="EPC7066PCSH"/>
+      <property name="Function" value="Low side"/>
+      <property name="Spec" value="25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating"/>
+      <property name="Case" value="PQFN3.3"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>26599f71-7e2a-4db7-ab58-76a2dd4df14d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q203">
+      <value>EPC7066PCSH</value>
+      <datasheet>https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf</datasheet>
+      <fields>
+        <field name="MPN">EPC7066PCSH</field>
+        <field name="Function">High side</field>
+        <field name="Spec">25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating</field>
+        <field name="Case">PQFN3.3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="EPC7066PCSH" description=""/>
+      <property name="MPN" value="EPC7066PCSH"/>
+      <property name="Function" value="High side"/>
+      <property name="Spec" value="25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating"/>
+      <property name="Case" value="PQFN3.3"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cacf1933-ce4f-4cd6-81a8-e2b6783d227f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q204">
+      <value>EPC7066PCSH</value>
+      <datasheet>https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf</datasheet>
+      <fields>
+        <field name="MPN">EPC7066PCSH</field>
+        <field name="Function">Low side</field>
+        <field name="Spec">25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating</field>
+        <field name="Case">PQFN3.3</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://epc.space/documents/datasheets/EPC7066PCSH-datasheet.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="EPC7066PCSH" description=""/>
+      <property name="MPN" value="EPC7066PCSH"/>
+      <property name="Function" value="Low side"/>
+      <property name="Spec" value="25 V, +6/-4 V gate, TJ -40 to 150 C, verify derating"/>
+      <property name="Case" value="PQFN3.3"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b0febe16-003e-4638-b2df-2b61dd17a87e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R201">
+      <value>137k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">FS</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="FS"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>29c384ae-64cf-4952-858e-94a055965fe5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R202">
+      <value>48.7k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">SLOPE</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="SLOPE"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d599a66e-c37b-4175-8ab2-d86db7c934e9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R203">
+      <value>100k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">SYNC output</field>
+        <field name="Spec">1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="SYNC output"/>
+      <property name="Spec" value="1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>481adf43-fb2d-4016-abda-93d0cef24789</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R204">
+      <value>100k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">PWM default</field>
+        <field name="Spec">1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="PWM default"/>
+      <property name="Spec" value="1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3ea4c0bc-77a8-4bd4-a2c7-0fcb235bcdec</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R205">
+      <value>100k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">PWM default</field>
+        <field name="Spec">1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="PWM default"/>
+      <property name="Spec" value="1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5d820e3f-2528-40ef-a445-34b6ca28b80c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R206">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">PG pullup</field>
+        <field name="Spec">1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="PG pullup"/>
+      <property name="Spec" value="1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f9a6c99-d717-4467-be88-a01ec26cf65c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R207">
+      <value>4.99k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">FLT pullup</field>
+        <field name="Spec">1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="FLT pullup"/>
+      <property name="Spec" value="1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1f123c35-4c11-4ad9-b2c7-374b902244f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R208">
+      <value>100k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">EN default</field>
+        <field name="Spec">1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="EN default"/>
+      <property name="Spec" value="1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>edfc5352-7b12-4169-b5dc-8566eadf4254</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R209">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">IMON</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="IMON"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>50f0a52d-5f45-4681-a704-248f0230e833</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R210">
+      <value>27k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Feedback top</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Feedback top"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>44c36fc9-fbc7-4846-92a0-2d892aa214d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R211">
+      <value>6k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Feedback bottom</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Feedback bottom"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>66136724-7439-4747-ab67-81f0e338c47f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R212">
+      <value>0R</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">Kelvin return</field>
+        <field name="Spec">0 ohm link at load ground, &lt;=20 mohm</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="Kelvin return"/>
+      <property name="Spec" value="0 ohm link at load ground, &lt;=20 mohm"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de1f9d98-e065-4b7d-9099-b7b495bfc9e7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R213">
+      <value>2.49k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">COMP R</field>
+        <field name="Spec">1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="COMP R"/>
+      <property name="Spec" value="1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>28c1652f-7c7e-4297-89d4-38a1ba4bc007</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R214">
+      <value>1.8</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">UGH</field>
+        <field name="Spec">1%, non-inductive, pulse-rated, &gt;=0.25 W</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="UGH"/>
+      <property name="Spec" value="1%, non-inductive, pulse-rated, &gt;=0.25 W"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0642c979-0513-47d4-8a50-17076593dadf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R215">
+      <value>0.68</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">UGL</field>
+        <field name="Spec">1%, non-inductive, pulse-rated, &gt;=0.25 W</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="UGL"/>
+      <property name="Spec" value="1%, non-inductive, pulse-rated, &gt;=0.25 W"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>466f7585-9ab4-4145-b8ce-c9848d4a9a74</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R216">
+      <value>0.75</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">LGH</field>
+        <field name="Spec">1%, non-inductive, pulse-rated, &gt;=0.25 W</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="LGH"/>
+      <property name="Spec" value="1%, non-inductive, pulse-rated, &gt;=0.25 W"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c19c4329-a987-4e55-975c-773ed954cf81</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R217">
+      <value>0.33</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">LGL</field>
+        <field name="Spec">1%, non-inductive, pulse-rated, &gt;=0.25 W</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="LGL"/>
+      <property name="Spec" value="1%, non-inductive, pulse-rated, &gt;=0.25 W"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>87127c14-c4e0-4c52-a582-5ad79d991849</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R218">
+      <value>4m</value>
+      <fields>
+        <field name="MPN">SMT-R004-1.0-PW</field>
+        <field name="Function">Shunt</field>
+        <field name="Spec">ESCC 400102706R004F, 1%, 3 W, Kelvin, confirm ESL</field>
+        <field name="Case">2 term</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="SMT-R004-1.0-PW"/>
+      <property name="Function" value="Shunt"/>
+      <property name="Spec" value="ESCC 400102706R004F, 1%, 3 W, Kelvin, confirm ESL"/>
+      <property name="Case" value="2 term"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>18af50d8-b9c6-46d5-b3a5-58e39cc3108c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R219">
+      <value>10</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">ISEN R</field>
+        <field name="Spec">1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="ISEN R"/>
+      <property name="Spec" value="1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4557aa0b-5dab-4ba8-9be2-26d18d3ed192</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R220">
+      <value>31.6k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">PVCC top</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="PVCC top"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f0f95bad-1fe0-48ab-8841-4f080fb64b46</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R221">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">PVCC bottom</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="PVCC bottom"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>adc00380-8935-4a89-bb6e-a3a853ed8cd8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R222">
+      <value>3.57k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">RDU</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="RDU"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9da36446-6fff-4f35-9d7c-b4ccc047bf1e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R223">
+      <value>6.49k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">RDL</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="RDL"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ecfb7557-6769-4c85-9b80-e74f97c43fb7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R224">
+      <value>1.8</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">UGH</field>
+        <field name="Spec">1%, non-inductive, pulse-rated, &gt;=0.25 W</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="UGH"/>
+      <property name="Spec" value="1%, non-inductive, pulse-rated, &gt;=0.25 W"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>678efc86-73fc-4dda-8b0c-92919336df36</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R225">
+      <value>0.68</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">UGL</field>
+        <field name="Spec">1%, non-inductive, pulse-rated, &gt;=0.25 W</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="UGL"/>
+      <property name="Spec" value="1%, non-inductive, pulse-rated, &gt;=0.25 W"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6f12fc08-ddf6-4aeb-99f1-1322ce4ab207</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R226">
+      <value>0.75</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">LGH</field>
+        <field name="Spec">1%, non-inductive, pulse-rated, &gt;=0.25 W</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="LGH"/>
+      <property name="Spec" value="1%, non-inductive, pulse-rated, &gt;=0.25 W"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c1d10142-982d-4203-bab6-5d9c98ce7813</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R227">
+      <value>0.33</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">LGL</field>
+        <field name="Spec">1%, non-inductive, pulse-rated, &gt;=0.25 W</field>
+        <field name="Case">0805</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="LGL"/>
+      <property name="Spec" value="1%, non-inductive, pulse-rated, &gt;=0.25 W"/>
+      <property name="Case" value="0805"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2a63417-fd7a-47d2-8ae4-c2e127b98110</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R228">
+      <value>4m</value>
+      <fields>
+        <field name="MPN">SMT-R004-1.0-PW</field>
+        <field name="Function">Shunt</field>
+        <field name="Spec">ESCC 400102706R004F, 1%, 3 W, Kelvin, confirm ESL</field>
+        <field name="Case">2 term</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="SMT-R004-1.0-PW"/>
+      <property name="Function" value="Shunt"/>
+      <property name="Spec" value="ESCC 400102706R004F, 1%, 3 W, Kelvin, confirm ESL"/>
+      <property name="Case" value="2 term"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7fdd1daf-88ee-4142-ba42-39625d064532</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R229">
+      <value>10</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">ISEN R</field>
+        <field name="Spec">1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="RH" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="ISEN R"/>
+      <property name="Spec" value="1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8d945155-eb37-4fab-9fab-1bfddc614c6b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R230">
+      <value>31.6k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">PVCC top</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="PVCC top"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4c7543f-b624-4347-8a35-2fc7c7819b21</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R231">
+      <value>10k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">PVCC bottom</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="PVCC bottom"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>271f1e72-527f-41ca-b42b-1528d4da2ca9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R232">
+      <value>3.57k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">RDU</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="RDU"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2218c813-d22e-4a92-a0a2-74d709e14e63</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R233">
+      <value>6.49k</value>
+      <fields>
+        <field name="MPN">Select to specification</field>
+        <field name="Function">RDL</field>
+        <field name="Spec">0.1%, thin film, &gt;=0.1 W, 50 ppm/K max</field>
+        <field name="Case">0603</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="R" description=""/>
+      <property name="MPN" value="Select to specification"/>
+      <property name="Function" value="RDL"/>
+      <property name="Spec" value="0.1%, thin film, &gt;=0.1 W, 50 ppm/K max"/>
+      <property name="Case" value="0603"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>67f9f28d-207b-47a0-8c48-ab6a485bcfad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U201">
+      <value>ISL73847SEHMF</value>
+      <datasheet>https://www.renesas.com/en/document/dst/isl73847seh-datasheet</datasheet>
+      <fields>
+        <field name="MPN">ISL73847SEHMF</field>
+        <field name="Function">Controller</field>
+        <field name="Spec">CDFP K24.A, lid at GND</field>
+        <field name="Case">CDFP24</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.renesas.com/en/document/dst/isl73847seh-datasheet</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="ISL73847SEH" description=""/>
+      <property name="MPN" value="ISL73847SEHMF"/>
+      <property name="Function" value="Controller"/>
+      <property name="Spec" value="CDFP K24.A, lid at GND"/>
+      <property name="Case" value="CDFP24"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f8c2a605-43bc-4bad-adbe-aa5fae87c660</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="23"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="6"/>
+            <pin num="19"/>
+            <pin num="7"/>
+            <pin num="14"/>
+            <pin num="17"/>
+            <pin num="20"/>
+            <pin num="24"/>
+            <pin num="22"/>
+            <pin num="21"/>
+            <pin num="13"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="18"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="12"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U211">
+      <value>ISL73041SEHML</value>
+      <datasheet>https://www.renesas.com/en/document/dst/isl73041seh-datasheet</datasheet>
+      <fields>
+        <field name="MPN">ISL73041SEHML</field>
+        <field name="Function">Driver</field>
+        <field name="Spec">J16.A, join all 4 exposed ground pads</field>
+        <field name="Case">CLCC16</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.renesas.com/en/document/dst/isl73041seh-datasheet</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="ISL73041SEH" description=""/>
+      <property name="MPN" value="ISL73041SEHML"/>
+      <property name="Function" value="Driver"/>
+      <property name="Spec" value="J16.A, join all 4 exposed ground pads"/>
+      <property name="Case" value="CLCC16"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7175ccf1-230f-4c6e-93ac-c5a1cc6329d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="1"/>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="EP1"/>
+            <pin num="EP2"/>
+            <pin num="16"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="EP3"/>
+            <pin num="EP4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U212">
+      <value>ISL73041SEHML</value>
+      <datasheet>https://www.renesas.com/en/document/dst/isl73041seh-datasheet</datasheet>
+      <fields>
+        <field name="MPN">ISL73041SEHML</field>
+        <field name="Function">Driver</field>
+        <field name="Spec">J16.A, join all 4 exposed ground pads</field>
+        <field name="Case">CLCC16</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.renesas.com/en/document/dst/isl73041seh-datasheet</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="StudioRen" part="ISL73041SEH" description=""/>
+      <property name="MPN" value="ISL73041SEHML"/>
+      <property name="Function" value="Driver"/>
+      <property name="Spec" value="J16.A, join all 4 exposed ground pads"/>
+      <property name="Case" value="CLCC16"/>
+      <property name="Sheetname" value="Root"/>
+      <property name="Sheetfile" value="Buck_3V3.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>38ed8e51-774b-4c39-a36a-c57b3389b635</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="1"/>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="EP1"/>
+            <pin num="EP2"/>
+            <pin num="16"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="10"/>
+            <pin num="EP3"/>
+            <pin num="EP4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="StudioRen" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioRen" part="CP">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioRen" part="EPC7066PCSH">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">EPC7066PCSH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="passive"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioRen" part="ISL73041SEH">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ISL73041SEH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="EN" type="input"/>
+        <pin num="2" name="PWM" type="input"/>
+        <pin num="3" name="~{FLT}" type="bidirectional"/>
+        <pin num="4" name="RDU" type="passive"/>
+        <pin num="5" name="RDL" type="passive"/>
+        <pin num="6" name="AVCC" type="power_out"/>
+        <pin num="7" name="VDD" type="power_in"/>
+        <pin num="8" name="FB" type="input"/>
+        <pin num="9" name="PVCC" type="power_out"/>
+        <pin num="10" name="PGND" type="power_in"/>
+        <pin num="11" name="LGL" type="output"/>
+        <pin num="12" name="LGH" type="output"/>
+        <pin num="13" name="PHS" type="passive"/>
+        <pin num="14" name="UGL" type="output"/>
+        <pin num="15" name="UGH" type="output"/>
+        <pin num="16" name="BOOT" type="passive"/>
+        <pin num="EP1" name="SGND" type="power_in"/>
+        <pin num="EP2" name="SGND" type="power_in"/>
+        <pin num="EP3" name="SGND" type="power_in"/>
+        <pin num="EP4" name="SGND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioRen" part="ISL73847SEH">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ISL73847SEH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VDD" type="power_in"/>
+        <pin num="2" name="SYNC-I" type="input"/>
+        <pin num="3" name="SYNC-O" type="output"/>
+        <pin num="4" name="VCC" type="power_out"/>
+        <pin num="5" name="VCC" type="passive"/>
+        <pin num="6" name="FS" type="passive"/>
+        <pin num="7" name="SS" type="passive"/>
+        <pin num="8" name="COMP" type="bidirectional"/>
+        <pin num="9" name="VREF" type="output"/>
+        <pin num="10" name="DROOP" type="passive"/>
+        <pin num="11" name="VFB-" type="input"/>
+        <pin num="12" name="VFB+" type="input"/>
+        <pin num="13" name="PWM2" type="output"/>
+        <pin num="14" name="PG" type="open_collector"/>
+        <pin num="15" name="ISEN2+" type="input"/>
+        <pin num="16" name="ISEN2-" type="input"/>
+        <pin num="17" name="IMON" type="output"/>
+        <pin num="18" name="~{FLT}" type="bidirectional"/>
+        <pin num="19" name="SLOPE" type="passive"/>
+        <pin num="20" name="GND" type="power_in"/>
+        <pin num="21" name="ISEN1-" type="input"/>
+        <pin num="22" name="ISEN1+" type="input"/>
+        <pin num="23" name="EN" type="input"/>
+        <pin num="24" name="PWM1" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioRen" part="L">
+      <fields>
+        <field name="Reference">L</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioRen" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="StudioRen" part="RH">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">RH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="StudioRen">
+      <uri>${KIPRJMOD}/StudioRen.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/3V3" class="Default">
+      <node ref="C211" pin="1" pintype="passive"/>
+      <node ref="C212" pin="1" pintype="passive"/>
+      <node ref="C213" pin="1" pintype="passive"/>
+      <node ref="C214" pin="1" pintype="passive"/>
+      <node ref="C215" pin="1" pintype="passive"/>
+      <node ref="C216" pin="1" pintype="passive"/>
+      <node ref="C217" pin="1" pintype="passive"/>
+      <node ref="C218" pin="2" pintype="passive"/>
+      <node ref="C229" pin="2" pintype="passive"/>
+      <node ref="R210" pin="1" pintype="passive"/>
+      <node ref="R218" pin="2" pintype="passive"/>
+      <node ref="R228" pin="2" pintype="passive"/>
+      <node ref="U201" pin="16" pinfunction="ISEN2-_16" pintype="input"/>
+      <node ref="U201" pin="21" pinfunction="ISEN1-_21" pintype="input"/>
+    </net>
+    <net code="2" name="/6V_IBC" class="Default">
+      <node ref="C201" pin="1" pintype="passive"/>
+      <node ref="C202" pin="1" pintype="passive"/>
+      <node ref="C223" pin="1" pintype="passive"/>
+      <node ref="C224" pin="1" pintype="passive"/>
+      <node ref="C234" pin="1" pintype="passive"/>
+      <node ref="C235" pin="1" pintype="passive"/>
+      <node ref="U201" pin="1" pinfunction="VDD_1" pintype="power_in"/>
+      <node ref="U211" pin="7" pinfunction="VDD_7" pintype="power_in"/>
+      <node ref="U212" pin="7" pinfunction="VDD_7" pintype="power_in"/>
+    </net>
+    <net code="3" name="/12V_BUS" class="Default">
+      <node ref="C210" pin="1" pintype="passive"/>
+      <node ref="C219" pin="1" pintype="passive"/>
+      <node ref="C220" pin="1" pintype="passive"/>
+      <node ref="C221" pin="1" pintype="passive"/>
+      <node ref="C222" pin="1" pintype="passive"/>
+      <node ref="C230" pin="1" pintype="passive"/>
+      <node ref="C231" pin="1" pintype="passive"/>
+      <node ref="C232" pin="1" pintype="passive"/>
+      <node ref="C233" pin="1" pintype="passive"/>
+      <node ref="Q201" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="Q203" pin="3" pinfunction="D_3" pintype="passive"/>
+    </net>
+    <net code="4" name="/AV1_3V3" class="Default">
+      <node ref="C225" pin="1" pintype="passive"/>
+      <node ref="U211" pin="1" pinfunction="EN_1" pintype="input"/>
+      <node ref="U211" pin="6" pinfunction="AVCC_6" pintype="power_out"/>
+    </net>
+    <net code="5" name="/AV2_3V3" class="Default">
+      <node ref="C236" pin="1" pintype="passive"/>
+      <node ref="U212" pin="1" pinfunction="EN_1" pintype="input"/>
+      <node ref="U212" pin="6" pinfunction="AVCC_6" pintype="power_out"/>
+    </net>
+    <net code="6" name="/BT1_3V3" class="Default">
+      <node ref="C227" pin="1" pintype="passive"/>
+      <node ref="U211" pin="16" pinfunction="BOOT_16" pintype="passive"/>
+    </net>
+    <net code="7" name="/BT2_3V3" class="Default">
+      <node ref="C238" pin="1" pintype="passive"/>
+      <node ref="U212" pin="16" pinfunction="BOOT_16" pintype="passive"/>
+    </net>
+    <net code="8" name="/CLK_3V3" class="Default">
+      <node ref="U201" pin="2" pinfunction="SYNC-I_2" pintype="input"/>
+    </net>
+    <net code="9" name="/COMP_3V3" class="Default">
+      <node ref="C209" pin="1" pintype="passive"/>
+      <node ref="R213" pin="1" pintype="passive"/>
+      <node ref="U201" pin="8" pinfunction="COMP_8" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="/CZ_3V3" class="Default">
+      <node ref="C208" pin="1" pintype="passive"/>
+      <node ref="R213" pin="2" pintype="passive"/>
+    </net>
+    <net code="11" name="/DL1_3V3" class="Default">
+      <node ref="R223" pin="1" pintype="passive"/>
+      <node ref="U211" pin="5" pinfunction="RDL_5" pintype="passive"/>
+    </net>
+    <net code="12" name="/DL2_3V3" class="Default">
+      <node ref="R233" pin="1" pintype="passive"/>
+      <node ref="U212" pin="5" pinfunction="RDL_5" pintype="passive"/>
+    </net>
+    <net code="13" name="/DRP_3V3" class="Default">
+      <node ref="C206" pin="1" pintype="passive"/>
+      <node ref="U201" pin="10" pinfunction="DROOP_10" pintype="passive"/>
+      <node ref="U201" pin="9" pinfunction="VREF_9" pintype="output"/>
+    </net>
+    <net code="14" name="/DU1_3V3" class="Default">
+      <node ref="R222" pin="1" pintype="passive"/>
+      <node ref="U211" pin="4" pinfunction="RDU_4" pintype="passive"/>
+    </net>
+    <net code="15" name="/DU2_3V3" class="Default">
+      <node ref="R232" pin="1" pintype="passive"/>
+      <node ref="U212" pin="4" pinfunction="RDU_4" pintype="passive"/>
+    </net>
+    <net code="16" name="/EN_3V3" class="Default">
+      <node ref="R208" pin="1" pintype="passive"/>
+      <node ref="U201" pin="23" pinfunction="EN_23" pintype="input"/>
+    </net>
+    <net code="17" name="/FB_3V3" class="Default">
+      <node ref="R210" pin="2" pintype="passive"/>
+      <node ref="R211" pin="1" pintype="passive"/>
+      <node ref="U201" pin="12" pinfunction="VFB+_12" pintype="input"/>
+    </net>
+    <net code="18" name="/FLT_3V3" class="Default">
+      <node ref="C228" pin="1" pintype="passive"/>
+      <node ref="C239" pin="1" pintype="passive"/>
+      <node ref="R207" pin="2" pintype="passive"/>
+      <node ref="U201" pin="18" pinfunction="~{FLT}_18" pintype="bidirectional"/>
+      <node ref="U211" pin="3" pinfunction="~{FLT}_3" pintype="bidirectional"/>
+      <node ref="U212" pin="3" pinfunction="~{FLT}_3" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="/FS_3V3" class="Default">
+      <node ref="R201" pin="1" pintype="passive"/>
+      <node ref="U201" pin="6" pinfunction="FS_6" pintype="passive"/>
+    </net>
+    <net code="20" name="/GD1_3V3" class="Default">
+      <node ref="R220" pin="2" pintype="passive"/>
+      <node ref="R221" pin="1" pintype="passive"/>
+      <node ref="U211" pin="8" pinfunction="FB_8" pintype="input"/>
+    </net>
+    <net code="21" name="/GD2_3V3" class="Default">
+      <node ref="R230" pin="2" pintype="passive"/>
+      <node ref="R231" pin="1" pintype="passive"/>
+      <node ref="U212" pin="8" pinfunction="FB_8" pintype="input"/>
+    </net>
+    <net code="22" name="/GH1_3V3" class="Default">
+      <node ref="Q201" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R214" pin="2" pintype="passive"/>
+      <node ref="R215" pin="2" pintype="passive"/>
+    </net>
+    <net code="23" name="/GH2_3V3" class="Default">
+      <node ref="Q203" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R224" pin="2" pintype="passive"/>
+      <node ref="R225" pin="2" pintype="passive"/>
+    </net>
+    <net code="24" name="/GL1_3V3" class="Default">
+      <node ref="Q202" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R216" pin="2" pintype="passive"/>
+      <node ref="R217" pin="2" pintype="passive"/>
+    </net>
+    <net code="25" name="/GL2_3V3" class="Default">
+      <node ref="Q204" pin="1" pinfunction="G_1" pintype="passive"/>
+      <node ref="R226" pin="2" pintype="passive"/>
+      <node ref="R227" pin="2" pintype="passive"/>
+    </net>
+    <net code="26" name="/GND" class="Default">
+      <node ref="C201" pin="2" pintype="passive"/>
+      <node ref="C202" pin="2" pintype="passive"/>
+      <node ref="C203" pin="2" pintype="passive"/>
+      <node ref="C204" pin="2" pintype="passive"/>
+      <node ref="C207" pin="2" pintype="passive"/>
+      <node ref="C208" pin="2" pintype="passive"/>
+      <node ref="C209" pin="2" pintype="passive"/>
+      <node ref="C210" pin="2" pintype="passive"/>
+      <node ref="C211" pin="2" pintype="passive"/>
+      <node ref="C212" pin="2" pintype="passive"/>
+      <node ref="C213" pin="2" pintype="passive"/>
+      <node ref="C214" pin="2" pintype="passive"/>
+      <node ref="C215" pin="2" pintype="passive"/>
+      <node ref="C216" pin="2" pintype="passive"/>
+      <node ref="C217" pin="2" pintype="passive"/>
+      <node ref="C219" pin="2" pintype="passive"/>
+      <node ref="C220" pin="2" pintype="passive"/>
+      <node ref="C221" pin="2" pintype="passive"/>
+      <node ref="C222" pin="2" pintype="passive"/>
+      <node ref="C223" pin="2" pintype="passive"/>
+      <node ref="C224" pin="2" pintype="passive"/>
+      <node ref="C225" pin="2" pintype="passive"/>
+      <node ref="C226" pin="2" pintype="passive"/>
+      <node ref="C228" pin="2" pintype="passive"/>
+      <node ref="C230" pin="2" pintype="passive"/>
+      <node ref="C231" pin="2" pintype="passive"/>
+      <node ref="C232" pin="2" pintype="passive"/>
+      <node ref="C233" pin="2" pintype="passive"/>
+      <node ref="C234" pin="2" pintype="passive"/>
+      <node ref="C235" pin="2" pintype="passive"/>
+      <node ref="C236" pin="2" pintype="passive"/>
+      <node ref="C237" pin="2" pintype="passive"/>
+      <node ref="C239" pin="2" pintype="passive"/>
+      <node ref="Q202" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q204" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="R201" pin="2" pintype="passive"/>
+      <node ref="R202" pin="2" pintype="passive"/>
+      <node ref="R203" pin="2" pintype="passive"/>
+      <node ref="R204" pin="2" pintype="passive"/>
+      <node ref="R205" pin="2" pintype="passive"/>
+      <node ref="R208" pin="2" pintype="passive"/>
+      <node ref="R209" pin="2" pintype="passive"/>
+      <node ref="R212" pin="2" pintype="passive"/>
+      <node ref="R221" pin="2" pintype="passive"/>
+      <node ref="R222" pin="2" pintype="passive"/>
+      <node ref="R223" pin="2" pintype="passive"/>
+      <node ref="R231" pin="2" pintype="passive"/>
+      <node ref="R232" pin="2" pintype="passive"/>
+      <node ref="R233" pin="2" pintype="passive"/>
+      <node ref="U201" pin="20" pinfunction="GND_20" pintype="power_in"/>
+      <node ref="U211" pin="10" pinfunction="PGND_10" pintype="power_in"/>
+      <node ref="U211" pin="EP1" pinfunction="SGND_EP1" pintype="power_in"/>
+      <node ref="U211" pin="EP2" pinfunction="SGND_EP2" pintype="power_in"/>
+      <node ref="U211" pin="EP3" pinfunction="SGND_EP3" pintype="power_in"/>
+      <node ref="U211" pin="EP4" pinfunction="SGND_EP4" pintype="power_in"/>
+      <node ref="U212" pin="10" pinfunction="PGND_10" pintype="power_in"/>
+      <node ref="U212" pin="EP1" pinfunction="SGND_EP1" pintype="power_in"/>
+      <node ref="U212" pin="EP2" pinfunction="SGND_EP2" pintype="power_in"/>
+      <node ref="U212" pin="EP3" pinfunction="SGND_EP3" pintype="power_in"/>
+      <node ref="U212" pin="EP4" pinfunction="SGND_EP4" pintype="power_in"/>
+    </net>
+    <net code="27" name="/IMON_TLM_3V3" class="Default">
+      <node ref="C207" pin="1" pintype="passive"/>
+      <node ref="R209" pin="1" pintype="passive"/>
+      <node ref="U201" pin="17" pinfunction="IMON_17" pintype="output"/>
+    </net>
+    <net code="28" name="/IS1_3V3" class="Default">
+      <node ref="C218" pin="1" pintype="passive"/>
+      <node ref="R219" pin="2" pintype="passive"/>
+      <node ref="U201" pin="22" pinfunction="ISEN1+_22" pintype="input"/>
+    </net>
+    <net code="29" name="/IS2_3V3" class="Default">
+      <node ref="C229" pin="1" pintype="passive"/>
+      <node ref="R229" pin="2" pintype="passive"/>
+      <node ref="U201" pin="15" pinfunction="ISEN2+_15" pintype="input"/>
+    </net>
+    <net code="30" name="/LGH1_3V3" class="Default">
+      <node ref="R216" pin="1" pintype="passive"/>
+      <node ref="U211" pin="12" pinfunction="LGH_12" pintype="output"/>
+    </net>
+    <net code="31" name="/LGH2_3V3" class="Default">
+      <node ref="R226" pin="1" pintype="passive"/>
+      <node ref="U212" pin="12" pinfunction="LGH_12" pintype="output"/>
+    </net>
+    <net code="32" name="/LGL1_3V3" class="Default">
+      <node ref="R217" pin="1" pintype="passive"/>
+      <node ref="U211" pin="11" pinfunction="LGL_11" pintype="output"/>
+    </net>
+    <net code="33" name="/LGL2_3V3" class="Default">
+      <node ref="R227" pin="1" pintype="passive"/>
+      <node ref="U212" pin="11" pinfunction="LGL_11" pintype="output"/>
+    </net>
+    <net code="34" name="/PG_3V3" class="Default">
+      <node ref="R206" pin="2" pintype="passive"/>
+      <node ref="U201" pin="14" pinfunction="PG_14" pintype="open_collector"/>
+    </net>
+    <net code="35" name="/PV1_3V3" class="Default">
+      <node ref="C226" pin="1" pintype="passive"/>
+      <node ref="R220" pin="1" pintype="passive"/>
+      <node ref="U211" pin="9" pinfunction="PVCC_9" pintype="power_out"/>
+    </net>
+    <net code="36" name="/PV2_3V3" class="Default">
+      <node ref="C237" pin="1" pintype="passive"/>
+      <node ref="R230" pin="1" pintype="passive"/>
+      <node ref="U212" pin="9" pinfunction="PVCC_9" pintype="power_out"/>
+    </net>
+    <net code="37" name="/PWM1_3V3" class="Default">
+      <node ref="R204" pin="1" pintype="passive"/>
+      <node ref="U201" pin="24" pinfunction="PWM1_24" pintype="output"/>
+      <node ref="U211" pin="2" pinfunction="PWM_2" pintype="input"/>
+    </net>
+    <net code="38" name="/PWM2_3V3" class="Default">
+      <node ref="R205" pin="1" pintype="passive"/>
+      <node ref="U201" pin="13" pinfunction="PWM2_13" pintype="output"/>
+      <node ref="U212" pin="2" pinfunction="PWM_2" pintype="input"/>
+    </net>
+    <net code="39" name="/SH1_3V3" class="Default">
+      <node ref="L201" pin="2" pintype="passive"/>
+      <node ref="R218" pin="1" pintype="passive"/>
+      <node ref="R219" pin="1" pintype="passive"/>
+    </net>
+    <net code="40" name="/SH2_3V3" class="Default">
+      <node ref="L202" pin="2" pintype="passive"/>
+      <node ref="R228" pin="1" pintype="passive"/>
+      <node ref="R229" pin="1" pintype="passive"/>
+    </net>
+    <net code="41" name="/SL_3V3" class="Default">
+      <node ref="C204" pin="1" pintype="passive"/>
+      <node ref="R202" pin="1" pintype="passive"/>
+      <node ref="U201" pin="19" pinfunction="SLOPE_19" pintype="passive"/>
+    </net>
+    <net code="42" name="/SNSN_3V3" class="Default">
+      <node ref="C205" pin="2" pintype="passive"/>
+      <node ref="C206" pin="2" pintype="passive"/>
+      <node ref="R211" pin="2" pintype="passive"/>
+      <node ref="R212" pin="1" pintype="passive"/>
+      <node ref="U201" pin="11" pinfunction="VFB-_11" pintype="input"/>
+    </net>
+    <net code="43" name="/SS_3V3" class="Default">
+      <node ref="C205" pin="1" pintype="passive"/>
+      <node ref="U201" pin="7" pinfunction="SS_7" pintype="passive"/>
+    </net>
+    <net code="44" name="/SW1_3V3" class="Default">
+      <node ref="C227" pin="2" pintype="passive"/>
+      <node ref="L201" pin="1" pintype="passive"/>
+      <node ref="Q201" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q202" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="U211" pin="13" pinfunction="PHS_13" pintype="passive"/>
+    </net>
+    <net code="45" name="/SW2_3V3" class="Default">
+      <node ref="C238" pin="2" pintype="passive"/>
+      <node ref="L202" pin="1" pintype="passive"/>
+      <node ref="Q203" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q204" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="U212" pin="13" pinfunction="PHS_13" pintype="passive"/>
+    </net>
+    <net code="46" name="/SYO_3V3" class="Default">
+      <node ref="R203" pin="1" pintype="passive"/>
+      <node ref="U201" pin="3" pinfunction="SYNC-O_3" pintype="output"/>
+    </net>
+    <net code="47" name="/UGH1_3V3" class="Default">
+      <node ref="R214" pin="1" pintype="passive"/>
+      <node ref="U211" pin="15" pinfunction="UGH_15" pintype="output"/>
+    </net>
+    <net code="48" name="/UGH2_3V3" class="Default">
+      <node ref="R224" pin="1" pintype="passive"/>
+      <node ref="U212" pin="15" pinfunction="UGH_15" pintype="output"/>
+    </net>
+    <net code="49" name="/UGL1_3V3" class="Default">
+      <node ref="R215" pin="1" pintype="passive"/>
+      <node ref="U211" pin="14" pinfunction="UGL_14" pintype="output"/>
+    </net>
+    <net code="50" name="/UGL2_3V3" class="Default">
+      <node ref="R225" pin="1" pintype="passive"/>
+      <node ref="U212" pin="14" pinfunction="UGL_14" pintype="output"/>
+    </net>
+    <net code="51" name="/VCC_3V3" class="Default">
+      <node ref="C203" pin="1" pintype="passive"/>
+      <node ref="R206" pin="1" pintype="passive"/>
+      <node ref="R207" pin="1" pintype="passive"/>
+      <node ref="U201" pin="4" pinfunction="VCC_4" pintype="power_out"/>
+      <node ref="U201" pin="5" pinfunction="VCC_5" pintype="passive"/>
+    </net>
+  </nets>
+</export>

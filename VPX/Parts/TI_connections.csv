@@ -1,0 +1,283 @@
+Assembly,Rail,Ref,Pin,Function,Expected_net,XML_net,Result,Value,MPN,Basis,Scope
+U1,1V8,U1,1,PWRGD1,PG_V1V8,PG_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Grouped open drains with one pull-up to this rail
+U1,1V8,U1,2,EN1,EN_1V8,EN_1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 8.3.4.1 and 9.3,External 3.3 V push-pull after supply valid
+U1,1V8,U1,3,VSNS1,FB_V1V8,FB_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common load-sense divider for the rail
+U1,1V8,U1,4,SS_TR1,SS_V1V8,SS_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,One shared soft-start bank per rail
+U1,1V8,U1,5,COMP1,COMP_V1V8,COMP_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common Type II network for this rail
+U1,1V8,U1,6,RSC1,RSC1,RSC1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.9.3,Separate slope setting for each channel
+U1,shared,U1,7,GND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Control return tied to power return
+U1,shared,U1,8,VIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Local control-supply bypass required
+U1,shared,U1,9,REFCAP,REFCAP,REFCAP,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,One local 470 nF capacitor only
+U1,shared,U1,10,GND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Control return tied to power return
+U1,1V8,U1,11,RSC2,RSC2,RSC2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.9.3,Separate slope setting for each channel
+U1,1V8,U1,12,COMP2,COMP_V1V8,COMP_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common Type II network for this rail
+U1,1V8,U1,13,SS_TR2,SS_V1V8,SS_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,One shared soft-start bank per rail
+U1,1V8,U1,14,VSNS2,FB_V1V8,FB_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common load-sense divider for the rail
+U1,1V8,U1,15,EN2,EN_1V8,EN_1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 8.3.4.1 and 9.3,External 3.3 V push-pull after supply valid
+U1,1V8,U1,16,PWRGD2,PG_V1V8,PG_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Grouped open drains with one pull-up to this rail
+U1,shared,U1,17,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U1,shared,U1,18,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U1,1V8,U1,19,SW2,SW2,SW2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,20,SW2,SW2,SW2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,21,SW2,SW2,SW2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,22,SW2,SW2,SW2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,shared,U1,23,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U1,shared,U1,24,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U1,shared,U1,25,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U1,shared,U1,26,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U1,1V8,U1,27,SW3,SW3,SW3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,28,SW3,SW3,SW3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,29,SW3,SW3,SW3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,30,SW3,SW3,SW3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,shared,U1,31,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U1,shared,U1,32,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U1,1V8,U1,33,PWRGD3,PG_V1V8,PG_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Grouped open drains with one pull-up to this rail
+U1,1V8,U1,34,EN3,EN_1V8,EN_1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 8.3.4.1 and 9.3,External 3.3 V push-pull after supply valid
+U1,1V8,U1,35,VSNS3,FB_V1V8,FB_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common load-sense divider for the rail
+U1,1V8,U1,36,SS_TR3,SS_V1V8,SS_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,One shared soft-start bank per rail
+U1,1V8,U1,37,COMP3,COMP_V1V8,COMP_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common Type II network for this rail
+U1,1V8,U1,38,RSC3,RSC3,RSC3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.9.3,Separate slope setting for each channel
+U1,shared,U1,39,GND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Control return tied to power return
+U1,shared,U1,40,SYNC,CLK_1V8,CLK_1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,External 1 MHz clock label only. Connect to Clock S2
+U1,shared,U1,41,EN_SEQ,EN_SEQ,EN_SEQ,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.4.2,Open at DC for individually commanded rails
+U1,shared,U1,42,RT,Net-(U1-RT),Net-(U1-RT),PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Local resistor sets the free-running frequency
+U1,1V8,U1,43,RSC4,RSC4,RSC4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.9.3,Separate slope setting for each channel
+U1,1V8,U1,44,COMP4,COMP_V1V8,COMP_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common Type II network for this rail
+U1,1V8,U1,45,SS_TR4,SS_V1V8,SS_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,One shared soft-start bank per rail
+U1,1V8,U1,46,VSNS4,FB_V1V8,FB_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common load-sense divider for the rail
+U1,1V8,U1,47,EN4,EN_1V8,EN_1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 8.3.4.1 and 9.3,External 3.3 V push-pull after supply valid
+U1,1V8,U1,48,PWRGD4,PG_V1V8,PG_V1V8,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Grouped open drains with one pull-up to this rail
+U1,shared,U1,49,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U1,shared,U1,50,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U1,1V8,U1,51,SW4,SW4,SW4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,52,SW4,SW4,SW4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,53,SW4,SW4,SW4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,54,SW4,SW4,SW4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,shared,U1,55,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U1,shared,U1,56,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U1,shared,U1,57,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U1,shared,U1,58,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U1,1V8,U1,59,SW1,SW1,SW1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,60,SW1,SW1,SW1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,61,SW1,SW1,SW1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,1V8,U1,62,SW1,SW1,SW1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U1,shared,U1,63,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U1,shared,U1,64,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U1,shared,U1,65,PAD,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 6.1 and Fig. 9-16,KiCad 65 represents the thermal land
+U1,shared,C101,1,Input bulk,6V_IBC,6V_IBC,PASS,100u,T541X107K025AH6720,SLVSH61E Table 5-1,Shared package input bulk
+U1,shared,C101,2,Input bulk,GND,GND,PASS,100u,T541X107K025AH6720,SLVSH61E Table 5-1,Shared package input bulk
+U1,shared,C102,1,VIN 8,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C102,2,VIN 8,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C103,1,PVIN 63/64,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C103,2,PVIN 63/64,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C104,1,PVIN 49/50,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C104,2,PVIN 49/50,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C105,1,PVIN 17/18,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C105,2,PVIN 17/18,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C106,1,PVIN 31/32,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C106,2,PVIN 31/32,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U1,shared,C107,1,REFCAP only,REFCAP,REFCAP,PASS,470n,Select to specification,SLVSH61E Table 5-1,Keep local to this IC
+U1,shared,C107,2,REFCAP only,GND,GND,PASS,470n,Select to specification,SLVSH61E Table 5-1,Keep local to this IC
+U1,shared,C108,1,EN_SEQ AC bypass,EN_SEQ,EN_SEQ,PASS,470n,Select to specification,SLVSH61E Table 5-1,Allow EN_SEQ bias settling before enabling
+U1,shared,C108,2,EN_SEQ AC bypass,GND,GND,PASS,470n,Select to specification,SLVSH61E Table 5-1,Allow EN_SEQ bias settling before enabling
+U1,1V8,C111,1,Soft start,SS_V1V8,SS_V1V8,PASS,47n,Select to specification,SLVSH61E 9.3,Shared ramp capacitor
+U1,1V8,C111,2,Soft start,GND,GND,PASS,47n,Select to specification,SLVSH61E 9.3,Shared ramp capacitor
+U1,1V8,C112,1,COMP shunt pole,COMP_V1V8,COMP_V1V8,PASS,330p,Select to specification,SLVSH61E 9.3,COMP shunt pole
+U1,1V8,C112,2,COMP shunt pole,GND,GND,PASS,330p,Select to specification,SLVSH61E 9.3,COMP shunt pole
+U1,1V8,C113,1,COMP series zero,Net-(C113-Pad1),Net-(C113-Pad1),PASS,100n,Select to specification,SLVSH61E 9.3,Series capacitance
+U1,1V8,C113,2,COMP series zero,GND,GND,PASS,100n,Select to specification,SLVSH61E 9.3,Series capacitance
+U1,1V8,C114,1,Output bulk,V1V8,V1V8,PASS,470u,T541X477K006AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U1,1V8,C114,2,Output bulk,GND,GND,PASS,470u,T541X477K006AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U1,1V8,C115,1,Output bulk,V1V8,V1V8,PASS,470u,T541X477K006AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U1,1V8,C115,2,Output bulk,GND,GND,PASS,470u,T541X477K006AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U1,1V8,C117,1,HF bypass,V1V8,V1V8,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U1,1V8,C117,2,HF bypass,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U1,1V8,C118,1,HF bypass,V1V8,V1V8,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U1,1V8,C118,2,HF bypass,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U1,1V8,C119,1,Soft start trim,SS_V1V8,SS_V1V8,PASS,6.2n,Select to specification,SLVSH61E 9.3,Parallel trim for summed charge current
+U1,1V8,C119,2,Soft start trim,GND,GND,PASS,6.2n,Select to specification,SLVSH61E 9.3,Parallel trim for summed charge current
+U1,1V8,L101,1,SW1 to V1V8,SW1,SW1,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U1,1V8,L101,2,SW1 to V1V8,V1V8,V1V8,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U1,1V8,L102,1,SW2 to V1V8,SW2,SW2,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U1,1V8,L102,2,SW2 to V1V8,V1V8,V1V8,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U1,1V8,L103,1,SW3 to V1V8,SW3,SW3,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U1,1V8,L103,2,SW3 to V1V8,V1V8,V1V8,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U1,1V8,L104,1,SW4 to V1V8,SW4,SW4,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U1,1V8,L104,2,SW4 to V1V8,V1V8,V1V8,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U1,shared,R101,1,RT frequency,GND,GND,PASS,200k,Select to specification,SLVSH61E Table 5-1,Check the oscillator with SYNC removed
+U1,shared,R101,2,RT frequency,Net-(U1-RT),Net-(U1-RT),PASS,200k,Select to specification,SLVSH61E Table 5-1,Check the oscillator with SYNC removed
+U1,1V8,R102,1,Slope CH1,GND,GND,PASS,649k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U1,1V8,R102,2,Slope CH1,RSC1,RSC1,PASS,649k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U1,1V8,R103,1,Slope CH2,GND,GND,PASS,649k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U1,1V8,R103,2,Slope CH2,RSC2,RSC2,PASS,649k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U1,1V8,R104,1,Slope CH3,GND,GND,PASS,649k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U1,1V8,R104,2,Slope CH3,RSC3,RSC3,PASS,649k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U1,1V8,R105,1,Slope CH4,GND,GND,PASS,649k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U1,1V8,R105,2,Slope CH4,RSC4,RSC4,PASS,649k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U1,1V8,R112,1,EN pull-down 1V8,EN_1V8,EN_1V8,PASS,10k,Select to specification,SLVSH61E 8.3.4.1,One pull-down per rail. No resistor to VIN
+U1,1V8,R112,2,EN pull-down 1V8,GND,GND,PASS,10k,Select to specification,SLVSH61E 8.3.4.1,One pull-down per rail. No resistor to VIN
+U1,1V8,R113,1,Power-good pull-up,V1V8,V1V8,PASS,10k,Select to specification,SLVSH61E 9.3,Check receiver thresholds against this rail
+U1,1V8,R113,2,Power-good pull-up,PG_V1V8,PG_V1V8,PASS,10k,Select to specification,SLVSH61E 9.3,Check receiver thresholds against this rail
+U1,1V8,R114,1,COMP lead,COMP_V1V8,COMP_V1V8,PASS,2k,Select to specification,SLVSH61E 9.3,Lead resistance
+U1,1V8,R114,2,COMP lead,Net-(C113-Pad1),Net-(C113-Pad1),PASS,2k,Select to specification,SLVSH61E 9.3,Lead resistance
+U1,1V8,R115,1,Upper divider trim / FRA injection,V1V8,V1V8,PASS,124,Select to specification,SLVSH61E Fig. 9-16,Upper divider trim
+U1,1V8,R115,2,Upper divider trim / FRA injection,Net-(R115-Pad2),Net-(R115-Pad2),PASS,124,Select to specification,SLVSH61E Fig. 9-16,Upper divider trim
+U1,1V8,R116,1,Feedback upper,Net-(R115-Pad2),Net-(R115-Pad2),PASS,20k,Select to specification,SLVSH61E Fig. 9-16,Series feedback upper
+U1,1V8,R116,2,Feedback upper,FB_V1V8,FB_V1V8,PASS,20k,Select to specification,SLVSH61E Fig. 9-16,Series feedback upper
+U1,1V8,R117,1,Feedback lower,FB_V1V8,FB_V1V8,PASS,10k,Select to specification,SLVSH61E Fig. 9-16,Feedback lower
+U1,1V8,R117,2,Feedback lower,GND,GND,PASS,10k,Select to specification,SLVSH61E Fig. 9-16,Feedback lower
+U2,1V0,U2,1,PWRGD1,PG_V1V0,PG_V1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Grouped open drains with one pull-up to this rail
+U2,1V0,U2,2,EN1,EN_1V0,EN_1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 8.3.4.1 and 9.3,External 3.3 V push-pull after supply valid
+U2,1V0,U2,3,VSNS1,FB_V1V0,FB_V1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common load-sense divider for the rail
+U2,1V0,U2,4,SS_TR1,SS_V1V0,SS_V1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,One shared soft-start bank per rail
+U2,1V0,U2,5,COMP1,COMP_V1V0,COMP_V1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common Type II network for this rail
+U2,1V0,U2,6,RSC1,RSC1,RSC1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.9.3,Separate slope setting for each channel
+U2,shared,U2,7,GND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Control return tied to power return
+U2,shared,U2,8,VIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Local control-supply bypass required
+U2,shared,U2,9,REFCAP,REFCAP,REFCAP,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,One local 470 nF capacitor only
+U2,shared,U2,10,GND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Control return tied to power return
+U2,0V9,U2,11,RSC2,RSC2,RSC2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.9.3,Separate slope setting for each channel
+U2,0V9,U2,12,COMP2,COMP_V0V9,COMP_V0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common Type II network for this rail
+U2,0V9,U2,13,SS_TR2,SS_V0V9,SS_V0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,One shared soft-start bank per rail
+U2,0V9,U2,14,VSNS2,FB_V0V9,FB_V0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common load-sense divider for the rail
+U2,0V9,U2,15,EN2,EN_0V9,EN_0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 8.3.4.1 and 9.3,External 3.3 V push-pull after supply valid
+U2,0V9,U2,16,PWRGD2,PG_V0V9,PG_V0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Grouped open drains with one pull-up to this rail
+U2,shared,U2,17,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U2,shared,U2,18,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U2,0V9,U2,19,SW2,SW2,SW2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,0V9,U2,20,SW2,SW2,SW2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,0V9,U2,21,SW2,SW2,SW2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,0V9,U2,22,SW2,SW2,SW2,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,shared,U2,23,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U2,shared,U2,24,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U2,shared,U2,25,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U2,shared,U2,26,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U2,0V9,U2,27,SW3,SW3,SW3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,0V9,U2,28,SW3,SW3,SW3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,0V9,U2,29,SW3,SW3,SW3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,0V9,U2,30,SW3,SW3,SW3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,shared,U2,31,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U2,shared,U2,32,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U2,0V9,U2,33,PWRGD3,PG_V0V9,PG_V0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Grouped open drains with one pull-up to this rail
+U2,0V9,U2,34,EN3,EN_0V9,EN_0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 8.3.4.1 and 9.3,External 3.3 V push-pull after supply valid
+U2,0V9,U2,35,VSNS3,FB_V0V9,FB_V0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common load-sense divider for the rail
+U2,0V9,U2,36,SS_TR3,SS_V0V9,SS_V0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,One shared soft-start bank per rail
+U2,0V9,U2,37,COMP3,COMP_V0V9,COMP_V0V9,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common Type II network for this rail
+U2,0V9,U2,38,RSC3,RSC3,RSC3,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.9.3,Separate slope setting for each channel
+U2,shared,U2,39,GND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Control return tied to power return
+U2,shared,U2,40,SYNC,CLK_0V9_1V0,CLK_0V9_1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,External 1 MHz clock label only. Connect to Clock S2
+U2,shared,U2,41,EN_SEQ,EN_SEQ,EN_SEQ,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.4.2,Open at DC for individually commanded rails
+U2,shared,U2,42,RT,Net-(U2-RT),Net-(U2-RT),PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Local resistor sets the free-running frequency
+U2,1V0,U2,43,RSC4,RSC4,RSC4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 8.3.9.3,Separate slope setting for each channel
+U2,1V0,U2,44,COMP4,COMP_V1V0,COMP_V1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common Type II network for this rail
+U2,1V0,U2,45,SS_TR4,SS_V1V0,SS_V1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,One shared soft-start bank per rail
+U2,1V0,U2,46,VSNS4,FB_V1V0,FB_V1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Common load-sense divider for the rail
+U2,1V0,U2,47,EN4,EN_1V0,EN_1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 8.3.4.1 and 9.3,External 3.3 V push-pull after supply valid
+U2,1V0,U2,48,PWRGD4,PG_V1V0,PG_V1V0,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Grouped open drains with one pull-up to this rail
+U2,shared,U2,49,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U2,shared,U2,50,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U2,1V0,U2,51,SW4,SW4,SW4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,1V0,U2,52,SW4,SW4,SW4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,1V0,U2,53,SW4,SW4,SW4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,1V0,U2,54,SW4,SW4,SW4,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,shared,U2,55,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U2,shared,U2,56,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U2,shared,U2,57,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U2,shared,U2,58,PGND,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Power return tied to control return
+U2,1V0,U2,59,SW1,SW1,SW1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,1V0,U2,60,SW1,SW1,SW1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,1V0,U2,61,SW1,SW1,SW1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,1V0,U2,62,SW1,SW1,SW1,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1 and 9.3,Four pins to one dedicated inductor
+U2,shared,U2,63,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U2,shared,U2,64,PVIN,6V_IBC,6V_IBC,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E Table 5-1,Route the assigned bypass at its PVIN pair
+U2,shared,U2,65,PAD,GND,GND,PASS,TPS7H4104-SP,5962R2320801PYE,SLVSH61E 6.1 and Fig. 9-16,KiCad 65 represents the thermal land
+U2,shared,C201,1,Input bulk,6V_IBC,6V_IBC,PASS,100u,T541X107K025AH6720,SLVSH61E Table 5-1,Shared package input bulk
+U2,shared,C201,2,Input bulk,GND,GND,PASS,100u,T541X107K025AH6720,SLVSH61E Table 5-1,Shared package input bulk
+U2,shared,C202,1,VIN 8,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C202,2,VIN 8,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C203,1,PVIN 63/64,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C203,2,PVIN 63/64,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C204,1,PVIN 49/50,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C204,2,PVIN 49/50,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C205,1,PVIN 17/18,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C205,2,PVIN 17/18,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C206,1,PVIN 31/32,6V_IBC,6V_IBC,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C206,2,PVIN 31/32,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Table 5-1,Pin proximity needs layout review
+U2,shared,C207,1,REFCAP only,REFCAP,REFCAP,PASS,470n,Select to specification,SLVSH61E Table 5-1,Keep local to this IC
+U2,shared,C207,2,REFCAP only,GND,GND,PASS,470n,Select to specification,SLVSH61E Table 5-1,Keep local to this IC
+U2,shared,C208,1,EN_SEQ AC bypass,EN_SEQ,EN_SEQ,PASS,470n,Select to specification,SLVSH61E Table 5-1,Allow EN_SEQ bias settling before enabling
+U2,shared,C208,2,EN_SEQ AC bypass,GND,GND,PASS,470n,Select to specification,SLVSH61E Table 5-1,Allow EN_SEQ bias settling before enabling
+U2,1V0,C221,1,Soft start,SS_V1V0,SS_V1V0,PASS,24n,Select to specification,SLVSH61E 9.3,Shared ramp capacitor
+U2,1V0,C221,2,Soft start,GND,GND,PASS,24n,Select to specification,SLVSH61E 9.3,Shared ramp capacitor
+U2,1V0,C222,1,COMP shunt pole,COMP_V1V0,COMP_V1V0,PASS,270p,Select to specification,SLVSH61E 9.3,COMP shunt pole
+U2,1V0,C222,2,COMP shunt pole,GND,GND,PASS,270p,Select to specification,SLVSH61E 9.3,COMP shunt pole
+U2,1V0,C223,1,COMP series zero,Net-(C223-Pad1),Net-(C223-Pad1),PASS,91n,Select to specification,SLVSH61E 9.3,Series capacitance
+U2,1V0,C223,2,COMP series zero,GND,GND,PASS,91n,Select to specification,SLVSH61E 9.3,Series capacitance
+U2,1V0,C224,1,Output bulk,V1V0,V1V0,PASS,470u,T541X477K006AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U2,1V0,C224,2,Output bulk,GND,GND,PASS,470u,T541X477K006AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U2,1V0,C225,1,Output bulk,V1V0,V1V0,PASS,470u,T541X477K006AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U2,1V0,C225,2,Output bulk,GND,GND,PASS,470u,T541X477K006AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U2,1V0,C226,1,HF bypass,V1V0,V1V0,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U2,1V0,C226,2,HF bypass,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U2,1V0,C227,1,HF bypass,V1V0,V1V0,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U2,1V0,C227,2,HF bypass,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U2,1V0,C229,1,Soft start trim,SS_V1V0,SS_V1V0,PASS,2.6n,Select to specification,SLVSH61E 9.3,Parallel trim for summed charge current
+U2,1V0,C229,2,Soft start trim,GND,GND,PASS,2.6n,Select to specification,SLVSH61E 9.3,Parallel trim for summed charge current
+U2,0V9,C231,1,Soft start,SS_V0V9,SS_V0V9,PASS,24n,Select to specification,SLVSH61E 9.3,Shared ramp capacitor
+U2,0V9,C231,2,Soft start,GND,GND,PASS,24n,Select to specification,SLVSH61E 9.3,Shared ramp capacitor
+U2,0V9,C232,1,COMP shunt pole,COMP_V0V9,COMP_V0V9,PASS,120p,Select to specification,SLVSH61E 9.3,COMP shunt pole
+U2,0V9,C232,2,COMP shunt pole,GND,GND,PASS,120p,Select to specification,SLVSH61E 9.3,COMP shunt pole
+U2,0V9,C233,1,COMP series zero,Net-(C233-Pad1),Net-(C233-Pad1),PASS,75n,Select to specification,SLVSH61E 9.3,Series capacitance
+U2,0V9,C233,2,COMP series zero,GND,GND,PASS,75n,Select to specification,SLVSH61E 9.3,Series capacitance
+U2,0V9,C234,1,Output bulk,V0V9,V0V9,PASS,680u,T541X687K004AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U2,0V9,C234,2,Output bulk,GND,GND,PASS,680u,T541X687K004AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U2,0V9,C235,1,Output bulk,V0V9,V0V9,PASS,680u,T541X687K004AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U2,0V9,C235,2,Output bulk,GND,GND,PASS,680u,T541X687K004AH6730,SLVSH61E Fig. 9-16,Positive terminal on rail
+U2,0V9,C237,1,HF bypass,V0V9,V0V9,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U2,0V9,C237,2,HF bypass,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U2,0V9,C238,1,HF bypass,V0V9,V0V9,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U2,0V9,C238,2,HF bypass,GND,GND,PASS,10u,C3225X7R1E106K250AC,SLVSH61E Fig. 9-16,Ceramic bypass on output
+U2,0V9,C239,1,Soft start trim,SS_V0V9,SS_V0V9,PASS,2.6n,Select to specification,SLVSH61E 9.3,Parallel trim for summed charge current
+U2,0V9,C239,2,Soft start trim,GND,GND,PASS,2.6n,Select to specification,SLVSH61E 9.3,Parallel trim for summed charge current
+U2,1V0,L201,1,SW1 to V1V0,SW1,SW1,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U2,1V0,L201,2,SW1 to V1V0,V1V0,V1V0,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U2,0V9,L202,1,SW2 to V0V9,SW2,SW2,PASS,2.2uH,AE465PGA222MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U2,0V9,L202,2,SW2 to V0V9,V0V9,V0V9,PASS,2.2uH,AE465PGA222MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U2,0V9,L203,1,SW3 to V0V9,SW3,SW3,PASS,2.2uH,AE465PGA222MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U2,0V9,L203,2,SW3 to V0V9,V0V9,V0V9,PASS,2.2uH,AE465PGA222MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U2,1V0,L204,1,SW4 to V1V0,SW4,SW4,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U2,1V0,L204,2,SW4 to V1V0,V1V0,V1V0,PASS,3.3uH,AE465PGA332MSH,SLVSH61E Fig. 9-16,Join phases after their inductors
+U2,shared,R201,1,RT frequency,GND,GND,PASS,200k,Select to specification,SLVSH61E Table 5-1,Check the oscillator with SYNC removed
+U2,shared,R201,2,RT frequency,Net-(U2-RT),Net-(U2-RT),PASS,200k,Select to specification,SLVSH61E Table 5-1,Check the oscillator with SYNC removed
+U2,1V0,R202,1,Slope CH1,GND,GND,PASS,806k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U2,1V0,R202,2,Slope CH1,RSC1,RSC1,PASS,806k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U2,0V9,R203,1,Slope CH2,GND,GND,PASS,909k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U2,0V9,R203,2,Slope CH2,RSC2,RSC2,PASS,909k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U2,0V9,R204,1,Slope CH3,GND,GND,PASS,909k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U2,0V9,R204,2,Slope CH3,RSC3,RSC3,PASS,909k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U2,1V0,R205,1,Slope CH4,GND,GND,PASS,806k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U2,1V0,R205,2,Slope CH4,RSC4,RSC4,PASS,806k,Select to specification,SLVSH61E 8.3.9.3,Per-channel slope resistor
+U2,0V9,R221,1,EN pull-down 0V9,EN_0V9,EN_0V9,PASS,10k,Select to specification,SLVSH61E 8.3.4.1,One pull-down per rail. No resistor to VIN
+U2,0V9,R221,2,EN pull-down 0V9,GND,GND,PASS,10k,Select to specification,SLVSH61E 8.3.4.1,One pull-down per rail. No resistor to VIN
+U2,1V0,R222,1,EN pull-down 1V0,EN_1V0,EN_1V0,PASS,10k,Select to specification,SLVSH61E 8.3.4.1,One pull-down per rail. No resistor to VIN
+U2,1V0,R222,2,EN pull-down 1V0,GND,GND,PASS,10k,Select to specification,SLVSH61E 8.3.4.1,One pull-down per rail. No resistor to VIN
+U2,1V0,R223,1,Power-good pull-up,V1V0,V1V0,PASS,10k,Select to specification,SLVSH61E 9.3,Check receiver thresholds against this rail
+U2,1V0,R223,2,Power-good pull-up,PG_V1V0,PG_V1V0,PASS,10k,Select to specification,SLVSH61E 9.3,Check receiver thresholds against this rail
+U2,1V0,R224,1,COMP lead,COMP_V1V0,COMP_V1V0,PASS,4.02k,Select to specification,SLVSH61E 9.3,Lead resistance
+U2,1V0,R224,2,COMP lead,Net-(C223-Pad1),Net-(C223-Pad1),PASS,4.02k,Select to specification,SLVSH61E 9.3,Lead resistance
+U2,1V0,R225,1,Upper divider trim / FRA injection,V1V0,V1V0,PASS,86.6,Select to specification,SLVSH61E Fig. 9-16,Upper divider trim
+U2,1V0,R225,2,Upper divider trim / FRA injection,Net-(R225-Pad2),Net-(R225-Pad2),PASS,86.6,Select to specification,SLVSH61E Fig. 9-16,Upper divider trim
+U2,1V0,R226,1,Feedback upper,Net-(R225-Pad2),Net-(R225-Pad2),PASS,6.65k,Select to specification,SLVSH61E Fig. 9-16,Series feedback upper
+U2,1V0,R226,2,Feedback upper,FB_V1V0,FB_V1V0,PASS,6.65k,Select to specification,SLVSH61E Fig. 9-16,Series feedback upper
+U2,1V0,R227,1,Feedback lower,FB_V1V0,FB_V1V0,PASS,10k,Select to specification,SLVSH61E Fig. 9-16,Feedback lower
+U2,1V0,R227,2,Feedback lower,GND,GND,PASS,10k,Select to specification,SLVSH61E Fig. 9-16,Feedback lower
+U2,0V9,R233,1,Power-good pull-up,V0V9,V0V9,PASS,10k,Select to specification,SLVSH61E 9.3,Check receiver thresholds against this rail
+U2,0V9,R233,2,Power-good pull-up,PG_V0V9,PG_V0V9,PASS,10k,Select to specification,SLVSH61E 9.3,Check receiver thresholds against this rail
+U2,0V9,R234,1,COMP lead,COMP_V0V9,COMP_V0V9,PASS,4.53k,Select to specification,SLVSH61E 9.3,Lead resistance
+U2,0V9,R234,2,COMP lead,Net-(C233-Pad1),Net-(C233-Pad1),PASS,4.53k,Select to specification,SLVSH61E 9.3,Lead resistance
+U2,0V9,R235,1,Upper divider trim / FRA injection,V0V9,V0V9,PASS,73.2,Select to specification,SLVSH61E Fig. 9-16,Upper divider trim
+U2,0V9,R235,2,Upper divider trim / FRA injection,Net-(R235-Pad2),Net-(R235-Pad2),PASS,73.2,Select to specification,SLVSH61E Fig. 9-16,Upper divider trim
+U2,0V9,R236,1,Feedback upper,Net-(R235-Pad2),Net-(R235-Pad2),PASS,4.99k,Select to specification,SLVSH61E Fig. 9-16,Series feedback upper
+U2,0V9,R236,2,Feedback upper,FB_V0V9,FB_V0V9,PASS,4.99k,Select to specification,SLVSH61E Fig. 9-16,Series feedback upper
+U2,0V9,R237,1,Feedback lower,FB_V0V9,FB_V0V9,PASS,10k,Select to specification,SLVSH61E Fig. 9-16,Feedback lower
+U2,0V9,R237,2,Feedback lower,GND,GND,PASS,10k,Select to specification,SLVSH61E Fig. 9-16,Feedback lower

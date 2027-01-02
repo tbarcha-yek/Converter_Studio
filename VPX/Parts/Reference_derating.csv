@@ -1,0 +1,769 @@
+Assembly,Rail,Ref,Qty,Role,Value,MPN,Table,Metric,Stress,Limit,Disposition,Review
+6V_IBC,6V_IBC,U101,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Bias V,12.0,16.0,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+6V_IBC,6V_IBC,U101,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Tj C,84.742784,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+6V_IBC,6V_IBC,U101,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,SYNC MHz,1.074,2.4,CONDITIONAL,Check actual trim and clock extremes.
+6V_IBC,6V_IBC,C101,1,Controller bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C102,1,Controller bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C103,1,VCC bypass,1u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,R101,1,FS,137k,Select to specification,R2,W proxy,0.0002092,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R102,1,SLOPE,75k,Select to specification,R2,W proxy,0.0003822,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,C104,1,SLOPE filter,100p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,R103,1,SYNC output,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,C105,1,Soft start,100n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C106,1,Reference,100n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,R104,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R105,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R106,1,PG pullup,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R107,1,FLT pullup,4.99k,Select to specification,R2,W proxy,0.0057441,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R108,1,EN default,100k,Select to specification,R2,W proxy,0.0002551,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R109,1,IMON,10k,Select to specification,R2,W proxy,0.0006378,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,C107,1,IMON filter,10n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,R110,1,Feedback top,54k,Select to specification,R2,W proxy,0.0006119,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R111,1,Feedback bottom,6k,Select to specification,R2,W proxy,6.54e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R112,1,Kelvin return,0R,Select to specification,R2 link,,,,OPEN,"Verify current, contact loss and fault transients."
+6V_IBC,6V_IBC,R113,1,COMP R,2.21k,Select to specification,R2,W proxy,0.0129698,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,C108,1,COMP C,22n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C109,1,COMP pole,390p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C110,1,Input bulk,100u,Select to specification,C1 unlisted,Voltage V,12,,OPEN,Al polymer to spec. Select approved technology and verify input ripple.
+6V_IBC,6V_IBC,C110,1,Input bulk,100u,Select to specification,Input,Input Arms,4.0115561,4.5,CONDITIONAL,No interleave credit. Common node 0.194 A. 12 V target 4.5 A at temperature is a procurement allocation.
+6V_IBC,6V_IBC,C111,1,Output bulk,100u,T541X107K025AH6720,C1 analogous,Vdc + peak V,6.290481,7.5,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+6V_IBC,6V_IBC,C111,1,Output bulk,100u,T541X107K025AH6720,T2077,Arms,0.0102179,1.9439,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+6V_IBC,6V_IBC,C112,1,Output bulk,100u,T541X107K025AH6720,C1 analogous,Vdc + peak V,6.290481,7.5,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+6V_IBC,6V_IBC,C112,1,Output bulk,100u,T541X107K025AH6720,T2077,Arms,0.0102179,1.9439,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+6V_IBC,6V_IBC,C113,1,Output bulk,100u,T541X107K025AH6720,C1 analogous,Vdc + peak V,6.290481,7.5,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+6V_IBC,6V_IBC,C113,1,Output bulk,100u,T541X107K025AH6720,T2077,Arms,0.0102179,1.9439,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+6V_IBC,6V_IBC,C115,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.290481,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C116,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.290481,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C117,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.290481,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C118,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.290481,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,U111,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,12.0,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+6V_IBC,6V_IBC,U111,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,109.8871637,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+6V_IBC,6V_IBC,U111,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+6V_IBC,6V_IBC,R114,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+6V_IBC,6V_IBC,R115,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+6V_IBC,6V_IBC,R116,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+6V_IBC,6V_IBC,R117,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+6V_IBC,6V_IBC,Q101,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,14.5,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+6V_IBC,6V_IBC,Q101,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+6V_IBC,6V_IBC,Q101,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,11.99895,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+6V_IBC,6V_IBC,Q101,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.9484573,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+6V_IBC,6V_IBC,Q102,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,12.0,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+6V_IBC,6V_IBC,Q102,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+6V_IBC,6V_IBC,Q102,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,11.99895,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+6V_IBC,6V_IBC,Q102,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,81.1710537,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+6V_IBC,6V_IBC,L101,1,Phase inductor,2.2uH,AE524PYA222MSH,M1,Hot spot proxy C,115.0722971,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+6V_IBC,6V_IBC,L101,1,Phase inductor,2.2uH,AE524PYA222MSH,AE,Peak A,11.99895,16.4,CONDITIONAL,"30% typical L drop, 25 C. Check differential L and fault peak."
+6V_IBC,6V_IBC,L101,1,Phase inductor,2.2uH,AE524PYA222MSH,M1,Minimum DWV V,12,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+6V_IBC,6V_IBC,R118,1,Shunt,5m,VMP-R005-0.5-PMT,R2,Dissipation W,0.4386329,0.6,CONDITIONAL,"80 C at part, check pulse energy."
+6V_IBC,6V_IBC,R118,1,Shunt,5m,VMP-R005-0.5-PMT,R2,Peak mV,60.89467,55.181519,EXCEEDS,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+6V_IBC,6V_IBC,R119,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+6V_IBC,6V_IBC,C119,1,ISEN C,6n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C120,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C121,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C122,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C123,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C124,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C125,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C126,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C127,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,R120,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R121,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,C128,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,R122,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R123,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,C129,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,U112,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,12.0,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+6V_IBC,6V_IBC,U112,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,109.8871637,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+6V_IBC,6V_IBC,U112,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+6V_IBC,6V_IBC,R124,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+6V_IBC,6V_IBC,R125,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+6V_IBC,6V_IBC,R126,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+6V_IBC,6V_IBC,R127,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+6V_IBC,6V_IBC,Q103,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,14.5,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+6V_IBC,6V_IBC,Q103,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+6V_IBC,6V_IBC,Q103,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,11.99895,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+6V_IBC,6V_IBC,Q103,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.9484573,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+6V_IBC,6V_IBC,Q104,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,12.0,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+6V_IBC,6V_IBC,Q104,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+6V_IBC,6V_IBC,Q104,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,11.99895,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+6V_IBC,6V_IBC,Q104,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,81.1710537,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+6V_IBC,6V_IBC,L102,1,Phase inductor,2.2uH,AE524PYA222MSH,M1,Hot spot proxy C,115.0722971,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+6V_IBC,6V_IBC,L102,1,Phase inductor,2.2uH,AE524PYA222MSH,AE,Peak A,11.99895,16.4,CONDITIONAL,"30% typical L drop, 25 C. Check differential L and fault peak."
+6V_IBC,6V_IBC,L102,1,Phase inductor,2.2uH,AE524PYA222MSH,M1,Minimum DWV V,12,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+6V_IBC,6V_IBC,R128,1,Shunt,5m,VMP-R005-0.5-PMT,R2,Dissipation W,0.4386329,0.6,CONDITIONAL,"80 C at part, check pulse energy."
+6V_IBC,6V_IBC,R128,1,Shunt,5m,VMP-R005-0.5-PMT,R2,Peak mV,60.89467,55.181519,EXCEEDS,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+6V_IBC,6V_IBC,R129,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+6V_IBC,6V_IBC,C130,1,ISEN C,6n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C131,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C132,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C133,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C134,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C135,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C136,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C137,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,C138,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,R130,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R131,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,C139,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+6V_IBC,6V_IBC,R132,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,R133,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+6V_IBC,6V_IBC,C140,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,U201,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Bias V,6.3,16.0,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+3V3,3V3,U201,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Tj C,82.4899616,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+3V3,3V3,U201,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,SYNC MHz,1.074,2.4,CONDITIONAL,Check actual trim and clock extremes.
+3V3,3V3,C201,1,Controller bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C202,1,Controller bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C203,1,VCC bypass,1u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,R201,1,FS,137k,Select to specification,R2,W proxy,0.0002092,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R202,1,SLOPE,48.7k,Select to specification,R2,W proxy,0.0005886,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,C204,1,SLOPE filter,100p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,R203,1,SYNC output,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,C205,1,Soft start,58.3n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C206,1,Reference,100n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,R204,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R205,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R206,1,PG pullup,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R207,1,FLT pullup,4.99k,Select to specification,R2,W proxy,0.0057441,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R208,1,EN default,100k,Select to specification,R2,W proxy,0.0002551,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R209,1,IMON,10k,Select to specification,R2,W proxy,0.0006378,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,C207,1,IMON filter,10n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,R210,1,Feedback top,27k,Select to specification,R2,W proxy,0.0003013,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R211,1,Feedback bottom,6k,Select to specification,R2,W proxy,6.54e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R212,1,Kelvin return,0R,Select to specification,R2 link,,,,OPEN,"Verify current, contact loss and fault transients."
+3V3,3V3,R213,1,COMP R,2.49k,Select to specification,R2,W proxy,0.0115114,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,C208,1,COMP C,22n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C209,1,COMP pole,470p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C210,1,Input bulk,100u,Select to specification,C1 unlisted,Voltage V,12,,OPEN,Al polymer to spec. Select approved technology and verify input ripple.
+3V3,3V3,C210,1,Input bulk,100u,Select to specification,Input,Input Arms,3.060022,4.5,CONDITIONAL,No interleave credit. Common node 0.577 A. 12 V target 4.5 A at temperature is a procurement allocation.
+3V3,3V3,C211,1,Output bulk,330u,T541X337K016AH6720,C1 analogous,Vdc + peak V,3.4234327,4.8,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+3V3,3V3,C211,1,Output bulk,330u,T541X337K016AH6720,T2077,Arms,0.1694225,2.3002,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+3V3,3V3,C212,1,Output bulk,330u,T541X337K016AH6720,C1 analogous,Vdc + peak V,3.4234327,4.8,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+3V3,3V3,C212,1,Output bulk,330u,T541X337K016AH6720,T2077,Arms,0.1694225,2.3002,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+3V3,3V3,C213,1,Output bulk,330u,T541X337K016AH6720,C1 analogous,Vdc + peak V,3.4234327,4.8,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+3V3,3V3,C213,1,Output bulk,330u,T541X337K016AH6720,T2077,Arms,0.1694225,2.3002,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+3V3,3V3,C214,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,3.4234327,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C215,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,3.4234327,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C216,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,3.4234327,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C217,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,3.4234327,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,U211,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+3V3,3V3,U211,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.22593,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+3V3,3V3,U211,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+3V3,3V3,R214,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+3V3,3V3,R215,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+3V3,3V3,R216,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+3V3,3V3,R217,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+3V3,3V3,Q201,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,14.5,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+3V3,3V3,Q201,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+3V3,3V3,Q201,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,12.546347,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+3V3,3V3,Q201,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.905669,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+3V3,3V3,Q202,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,12.0,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+3V3,3V3,Q202,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+3V3,3V3,Q202,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,12.546347,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+3V3,3V3,Q202,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,81.1665737,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+3V3,3V3,L201,1,Phase inductor,1.5uH,AE526PGA152MSH,M1,Hot spot proxy C,108.3591401,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+3V3,3V3,L201,1,Phase inductor,1.5uH,AE526PGA152MSH,AE,Peak A,12.546347,13.8,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+3V3,3V3,L201,1,Phase inductor,1.5uH,AE526PGA152MSH,M1,Minimum DWV V,17.4,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+3V3,3V3,R218,1,Shunt,4m,SMT-R004-1.0-PW,R2,Dissipation W,0.3573146,1.5,CONDITIONAL,"80 C at part, check pulse energy."
+3V3,3V3,R218,1,Shunt,4m,SMT-R004-1.0-PW,R2,Peak mV,51.440021,78.421936,CONDITIONAL,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+3V3,3V3,R219,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+3V3,3V3,C218,1,ISEN C,7.5n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C219,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C220,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C221,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C222,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C223,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C224,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C225,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C226,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,R220,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R221,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,C227,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,R222,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R223,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,C228,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,U212,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+3V3,3V3,U212,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.22593,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+3V3,3V3,U212,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+3V3,3V3,R224,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+3V3,3V3,R225,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+3V3,3V3,R226,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+3V3,3V3,R227,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+3V3,3V3,Q203,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,14.5,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+3V3,3V3,Q203,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+3V3,3V3,Q203,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,12.546347,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+3V3,3V3,Q203,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.905669,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+3V3,3V3,Q204,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,12.0,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+3V3,3V3,Q204,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+3V3,3V3,Q204,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,12.546347,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+3V3,3V3,Q204,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,81.1665737,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+3V3,3V3,L202,1,Phase inductor,1.5uH,AE526PGA152MSH,M1,Hot spot proxy C,108.3591401,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+3V3,3V3,L202,1,Phase inductor,1.5uH,AE526PGA152MSH,AE,Peak A,12.546347,13.8,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+3V3,3V3,L202,1,Phase inductor,1.5uH,AE526PGA152MSH,M1,Minimum DWV V,17.4,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+3V3,3V3,R228,1,Shunt,4m,SMT-R004-1.0-PW,R2,Dissipation W,0.3573146,1.5,CONDITIONAL,"80 C at part, check pulse energy."
+3V3,3V3,R228,1,Shunt,4m,SMT-R004-1.0-PW,R2,Peak mV,51.440021,78.421936,CONDITIONAL,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+3V3,3V3,R229,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+3V3,3V3,C229,1,ISEN C,7.5n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C230,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C231,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C232,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C233,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C234,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C235,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C236,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,C237,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,R230,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R231,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,C238,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+3V3,3V3,R232,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,R233,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+3V3,3V3,C239,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,U301,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Bias V,6.3,16.0,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+2V5,2V5,U301,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Tj C,82.4899616,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+2V5,2V5,U301,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,SYNC MHz,1.074,2.4,CONDITIONAL,Check actual trim and clock extremes.
+2V5,2V5,C301,1,Controller bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C302,1,Controller bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C303,1,VCC bypass,1u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,R301,1,FS,137k,Select to specification,R2,W proxy,0.0002092,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R302,1,SLOPE,54.9k,Select to specification,R2,W proxy,0.0005221,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,C304,1,SLOPE filter,100p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,R303,1,SYNC output,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,C305,1,Soft start,58.3n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C306,1,Reference,100n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,R304,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R305,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R306,1,PG pullup,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R307,1,FLT pullup,4.99k,Select to specification,R2,W proxy,0.0057441,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R308,1,EN default,100k,Select to specification,R2,W proxy,0.0002551,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R309,1,IMON,10k,Select to specification,R2,W proxy,0.0006378,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,C307,1,IMON filter,10n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,R310,1,Feedback top,19k,Select to specification,R2,W proxy,0.0002113,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R311,1,Feedback bottom,6k,Select to specification,R2,W proxy,6.54e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R312,1,Kelvin return,0R,Select to specification,R2 link,,,,OPEN,"Verify current, contact loss and fault transients."
+2V5,2V5,R313,1,COMP R,4.7k,Select to specification,R2,W proxy,0.0060986,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,C308,1,COMP C,12n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C309,1,COMP pole,82p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C310,1,Input bulk,100u,Select to specification,C1 unlisted,Voltage V,12,,OPEN,Al polymer to spec. Select approved technology and verify input ripple.
+2V5,2V5,C310,1,Input bulk,100u,Select to specification,Input,Input Arms,1.7204262,4.5,CONDITIONAL,No interleave credit. Common node 0.396 A. 12 V target 4.5 A at temperature is a procurement allocation.
+2V5,2V5,C311,1,Output bulk,330u,T541X337K010AH6730,C1 analogous,Vdc + peak V,2.5837474,3.0,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+2V5,2V5,C311,1,Output bulk,330u,T541X337K010AH6730,T2077,Arms,0.7060644,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+2V5,2V5,C312,1,Output bulk,330u,T541X337K010AH6730,C1 analogous,Vdc + peak V,2.5837474,3.0,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+2V5,2V5,C312,1,Output bulk,330u,T541X337K010AH6730,T2077,Arms,0.7060644,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+2V5,2V5,C313,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,2.5837474,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C314,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,2.5837474,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C315,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,2.5837474,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C316,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,2.5837474,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,U311,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+2V5,2V5,U311,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.3068158,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+2V5,2V5,U311,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+2V5,2V5,R314,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+2V5,2V5,R315,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+2V5,2V5,R316,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+2V5,2V5,R317,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+2V5,2V5,Q301,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,14.5,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+2V5,2V5,Q301,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+2V5,2V5,Q301,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,8.8899889,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+2V5,2V5,Q301,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.7317535,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+2V5,2V5,Q302,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,12.0,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+2V5,2V5,Q302,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+2V5,2V5,Q302,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,8.8899889,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+2V5,2V5,Q302,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.8218412,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+2V5,2V5,L301,1,Phase inductor,1.5uH,AE526PGA152MSH,M1,Hot spot proxy C,98.6691406,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+2V5,2V5,L301,1,Phase inductor,1.5uH,AE526PGA152MSH,AE,Peak A,8.8899889,13.8,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+2V5,2V5,L301,1,Phase inductor,1.5uH,AE526PGA152MSH,M1,Minimum DWV V,19.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+2V5,2V5,R318,1,Shunt,6m,303415-0R006-DBW,R2,Dissipation W,0.25185,0.4,CONDITIONAL,"80 C at part, check pulse energy."
+2V5,2V5,R318,1,Shunt,6m,303415-0R006-DBW,R2,Peak mV,54.406732,49.477268,EXCEEDS,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+2V5,2V5,R319,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+2V5,2V5,C317,1,ISEN C,5n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C318,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C319,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C320,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C321,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C322,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C323,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C324,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C325,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,R320,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R321,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,C326,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,R322,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R323,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,C327,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,U312,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+2V5,2V5,U312,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.3068158,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+2V5,2V5,U312,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+2V5,2V5,R324,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+2V5,2V5,R325,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+2V5,2V5,R326,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+2V5,2V5,R327,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+2V5,2V5,Q303,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,14.5,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+2V5,2V5,Q303,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+2V5,2V5,Q303,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,8.8899889,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+2V5,2V5,Q303,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.7317535,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+2V5,2V5,Q304,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,12.0,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+2V5,2V5,Q304,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+2V5,2V5,Q304,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,8.8899889,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+2V5,2V5,Q304,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.8218412,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+2V5,2V5,L302,1,Phase inductor,1.5uH,AE526PGA152MSH,M1,Hot spot proxy C,98.6691406,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+2V5,2V5,L302,1,Phase inductor,1.5uH,AE526PGA152MSH,AE,Peak A,8.8899889,13.8,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+2V5,2V5,L302,1,Phase inductor,1.5uH,AE526PGA152MSH,M1,Minimum DWV V,19.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+2V5,2V5,R328,1,Shunt,6m,303415-0R006-DBW,R2,Dissipation W,0.25185,0.4,CONDITIONAL,"80 C at part, check pulse energy."
+2V5,2V5,R328,1,Shunt,6m,303415-0R006-DBW,R2,Peak mV,54.406732,49.477268,EXCEEDS,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+2V5,2V5,R329,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+2V5,2V5,C328,1,ISEN C,5n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C329,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C330,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C331,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C332,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C333,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C334,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C335,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,C336,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,R330,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R331,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,C337,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+2V5,2V5,R332,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,R333,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+2V5,2V5,C338,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,U401,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Bias V,6.3,16.0,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+1V2,1V2,U401,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Tj C,82.4899616,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+1V2,1V2,U401,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,SYNC MHz,1.074,2.4,CONDITIONAL,Check actual trim and clock extremes.
+1V2,1V2,C401,1,Controller bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C402,1,Controller bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C403,1,VCC bypass,1u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,R401,1,FS,137k,Select to specification,R2,W proxy,0.0002092,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R402,1,SLOPE,26.7k,Select to specification,R2,W proxy,0.0010735,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,C404,1,SLOPE filter,100p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,R403,1,SYNC output,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,C405,1,Soft start,50n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C406,1,Reference,100n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,R404,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R405,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R406,1,PG pullup,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R407,1,FLT pullup,4.99k,Select to specification,R2,W proxy,0.0057441,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R408,1,EN default,100k,Select to specification,R2,W proxy,0.0002551,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R409,1,IMON,10k,Select to specification,R2,W proxy,0.0006378,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,C407,1,IMON filter,10n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,R410,1,Feedback top,6k,Select to specification,R2,W proxy,7.39e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R411,1,Feedback bottom,6k,Select to specification,R2,W proxy,6.54e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R412,1,Kelvin return,0R,Select to specification,R2 link,,,,OPEN,"Verify current, contact loss and fault transients."
+1V2,1V2,R413,1,COMP R,4.32k,Select to specification,R2,W proxy,0.006635,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,C408,1,COMP C,15n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C409,1,COMP pole,100p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C410,1,Input bulk,100u,Select to specification,C1 unlisted,Voltage V,12,,OPEN,Al polymer to spec. Select approved technology and verify input ripple.
+1V2,1V2,C410,1,Input bulk,100u,Select to specification,Input,Input Arms,1.2746086,4.5,CONDITIONAL,No interleave credit. Common node 0.348 A. 12 V target 4.5 A at temperature is a procurement allocation.
+1V2,1V2,C411,1,Output bulk,470u,T541X477K006AH6730,C1 analogous,Vdc + peak V,1.259322,1.89,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+1V2,1V2,C411,1,Output bulk,470u,T541X477K006AH6730,T2077,Arms,0.2650243,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+1V2,1V2,C412,1,Output bulk,470u,T541X477K006AH6730,C1 analogous,Vdc + peak V,1.259322,1.89,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+1V2,1V2,C412,1,Output bulk,470u,T541X477K006AH6730,T2077,Arms,0.2650243,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+1V2,1V2,C413,1,Output bulk,470u,T541X477K006AH6730,C1 analogous,Vdc + peak V,1.259322,1.89,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+1V2,1V2,C413,1,Output bulk,470u,T541X477K006AH6730,T2077,Arms,0.2650243,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+1V2,1V2,C414,1,Output bulk,470u,T541X477K006AH6730,C1 analogous,Vdc + peak V,1.259322,1.89,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+1V2,1V2,C414,1,Output bulk,470u,T541X477K006AH6730,T2077,Arms,0.2650243,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+1V2,1V2,C415,1,Output bulk,470u,T541X477K006AH6730,C1 analogous,Vdc + peak V,1.259322,1.89,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+1V2,1V2,C415,1,Output bulk,470u,T541X477K006AH6730,T2077,Arms,0.2650243,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+1V2,1V2,C417,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,1.259322,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C418,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,1.259322,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C419,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,1.259322,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C420,1,Output MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,1.259322,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,U411,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+1V2,1V2,U411,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.4358288,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+1V2,1V2,U411,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+1V2,1V2,R414,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+1V2,1V2,R415,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+1V2,1V2,R416,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+1V2,1V2,R417,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+1V2,1V2,Q401,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,14.5,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+1V2,1V2,Q401,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+1V2,1V2,Q401,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,11.061067,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+1V2,1V2,Q401,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.8545586,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+1V2,1V2,Q402,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,12.0,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+1V2,1V2,Q402,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+1V2,1V2,Q402,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,11.061067,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+1V2,1V2,Q402,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,81.0840505,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+1V2,1V2,L401,1,Phase inductor,1uH,AE526PGA102MSH,M1,Hot spot proxy C,104.0907998,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+1V2,1V2,L401,1,Phase inductor,1uH,AE526PGA102MSH,AE,Peak A,11.061067,17.2,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+1V2,1V2,L401,1,Phase inductor,1uH,AE526PGA102MSH,M1,Minimum DWV V,21.6,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+1V2,1V2,R418,1,Shunt,4m,SMT-R004-1.0-PW,R2,Dissipation W,0.3137246,1.5,CONDITIONAL,"80 C at part, check pulse energy."
+1V2,1V2,R418,1,Shunt,4m,SMT-R004-1.0-PW,R2,Peak mV,45.350376,78.421936,CONDITIONAL,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+1V2,1V2,R419,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+1V2,1V2,C421,1,ISEN C,7.5n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C422,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C423,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C424,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C425,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C426,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C427,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C428,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C429,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,R420,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R421,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,C430,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,R422,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R423,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,C431,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,U412,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+1V2,1V2,U412,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.4358288,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+1V2,1V2,U412,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+1V2,1V2,R424,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+1V2,1V2,R425,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+1V2,1V2,R426,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+1V2,1V2,R427,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+1V2,1V2,Q403,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,14.5,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+1V2,1V2,Q403,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+1V2,1V2,Q403,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,11.061067,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+1V2,1V2,Q403,1,High side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,80.8545586,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+1V2,1V2,Q404,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VDS V,12.0,18.75,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+1V2,1V2,Q404,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+1V2,1V2,Q404,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Peak A,11.061067,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+1V2,1V2,Q404,1,Low side,EPC7066PCSH,EPC7066PCSH,S1 analogous,Tj proxy C,81.0840505,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+1V2,1V2,L402,1,Phase inductor,1uH,AE526PGA102MSH,M1,Hot spot proxy C,104.0907998,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+1V2,1V2,L402,1,Phase inductor,1uH,AE526PGA102MSH,AE,Peak A,11.061067,17.2,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+1V2,1V2,L402,1,Phase inductor,1uH,AE526PGA102MSH,M1,Minimum DWV V,21.6,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+1V2,1V2,R428,1,Shunt,4m,SMT-R004-1.0-PW,R2,Dissipation W,0.3137246,1.5,CONDITIONAL,"80 C at part, check pulse energy."
+1V2,1V2,R428,1,Shunt,4m,SMT-R004-1.0-PW,R2,Peak mV,45.350376,78.421936,CONDITIONAL,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+1V2,1V2,R429,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+1V2,1V2,C432,1,ISEN C,7.5n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C433,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C434,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C435,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C436,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,12.0,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C437,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C438,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C439,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,C440,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,R430,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R431,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,C441,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+1V2,1V2,R432,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,R433,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+1V2,1V2,C442,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,U501,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Bias V,6.3,16.0,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+0V8,0V8,U501,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Tj C,82.4899616,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+0V8,0V8,U501,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,SYNC MHz,1.074,2.4,CONDITIONAL,Check actual trim and clock extremes.
+0V8,0V8,C501,1,Controller bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C502,1,Controller bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C503,1,VCC bypass,1u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R501,1,FS,137k,Select to specification,R2,W proxy,0.0002092,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R502,1,SLOPE,54.9k,Select to specification,R2,W proxy,0.0005221,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C504,1,SLOPE filter,100p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R503,1,SYNC output,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C505,1,Soft start,83.3n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C506,1,Reference,100n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R504,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R505,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R506,1,PG pullup,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R507,1,FLT pullup,4.99k,Select to specification,R2,W proxy,0.0057441,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R508,1,EN default,100k,Select to specification,R2,W proxy,0.0002551,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R509,1,IMON,10k,Select to specification,R2,W proxy,0.0006378,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C507,1,IMON filter,10n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,U502,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Bias V,6.3,16.0,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+0V8,0V8,U502,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,Tj C,82.4899616,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+0V8,0V8,U502,1,Controller,ISL73847SEHMF,ISL73847SEHMF,M3,SYNC MHz,1.074,2.4,CONDITIONAL,Check actual trim and clock extremes.
+0V8,0V8,C508,1,Controller bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C509,1,Controller bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C510,1,VCC bypass,1u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R510,1,FS,137k,Select to specification,R2,W proxy,0.0002092,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R511,1,SLOPE,54.9k,Select to specification,R2,W proxy,0.0005221,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C511,1,SLOPE filter,100p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R512,1,SYNC output,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C512,1,Soft start,83.3n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C513,1,Reference,100n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R513,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R514,1,PWM default,100k,Select to specification,R2,W proxy,0.0002866,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R515,1,PG pullup,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R516,0,FLT pullup,4.99k,Select to specification,,,,,DNI,Leave unpopulated
+0V8,0V8,R517,1,EN default,100k,Select to specification,R2,W proxy,0.0002551,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R518,1,IMON,10k,Select to specification,R2,W proxy,0.0006378,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C514,1,IMON filter,10n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R519,1,Feedback top,2k,Select to specification,R2,W proxy,2.71e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R520,1,Feedback bottom,6k,Select to specification,R2,W proxy,6.54e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R521,1,Kelvin return,0R,Select to specification,R2 link,,,,OPEN,"Verify current, contact loss and fault transients."
+0V8,0V8,R522,1,COMP R,4.42k,Select to specification,R2,W proxy,0.0064849,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C515,1,COMP C,10n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C516,1,COMP pole,510p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R523,1,FLT option,0R,Select to specification,R2 link,,,,OPEN,"Verify current, contact loss and fault transients."
+0V8,0V8,R565,1,Reference link,0R,Select to specification,R2 link,,,,OPEN,"Verify current, contact loss and fault transients."
+0V8,0V8,C517,1,Input bulk,100u,T541X107K025AH6720,C1 analogous,Input V,6.3,7.5,CONDITIONAL,"Allow ringing, polymer applicability open."
+0V8,0V8,C517,1,Input bulk,100u,T541X107K025AH6720,Input,Input Arms,2.2047561,1.9439,EXCEEDS,No interleave credit. Common node 0.162 A. 12 V target 4.5 A at temperature is a procurement allocation.
+0V8,0V8,C518,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C518,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C519,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C519,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C520,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C520,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C521,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C521,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C522,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C522,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C523,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C523,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C524,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C524,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C525,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C525,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C526,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C526,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C527,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C527,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C528,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C528,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,C529,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.830674,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+0V8,0V8,C529,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.1714103,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+0V8,0V8,U511,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+0V8,0V8,U511,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.3927703,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+0V8,0V8,U511,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+0V8,0V8,R524,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R525,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R526,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R527,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,Q501,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VDS V,8.8,11.25,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+0V8,0V8,Q501,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+0V8,0V8,Q501,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Peak A,26.818455,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+0V8,0V8,Q501,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Tj proxy C,80.6904181,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+0V8,0V8,Q502,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VDS V,6.3,11.25,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+0V8,0V8,Q502,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+0V8,0V8,Q502,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Peak A,26.818455,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+0V8,0V8,Q502,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Tj proxy C,82.2883297,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+0V8,0V8,L501,1,Phase inductor,0.16uH,AE541PYA161MSH,M1,Hot spot proxy C,109.8197154,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+0V8,0V8,L501,1,Phase inductor,0.16uH,AE541PYA161MSH,AE,Peak A,26.818455,78.0,CONDITIONAL,"30% typical L drop, 25 C. Check differential L and fault peak."
+0V8,0V8,L501,1,Phase inductor,0.16uH,AE541PYA161MSH,M1,Minimum DWV V,11.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+0V8,0V8,R528,1,Shunt,2m,303416-0R002-DBW,R2,Dissipation W,0.7610574,1.2,CONDITIONAL,"80 C at part, check pulse energy."
+0V8,0V8,R528,1,Shunt,2m,303416-0R002-DBW,R2,Peak mV,54.709649,49.477268,EXCEEDS,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+0V8,0V8,R529,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+0V8,0V8,C570,1,ISEN C,15n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C571,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C572,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C573,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C574,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C575,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C576,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C577,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C578,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R530,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R531,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C579,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R532,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R533,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C580,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,U512,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+0V8,0V8,U512,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.3927703,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+0V8,0V8,U512,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+0V8,0V8,R534,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R535,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R536,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R537,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,Q503,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VDS V,8.8,11.25,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+0V8,0V8,Q503,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+0V8,0V8,Q503,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Peak A,26.818455,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+0V8,0V8,Q503,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Tj proxy C,80.6904181,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+0V8,0V8,Q504,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VDS V,6.3,11.25,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+0V8,0V8,Q504,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+0V8,0V8,Q504,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Peak A,26.818455,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+0V8,0V8,Q504,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Tj proxy C,82.2883297,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+0V8,0V8,L502,1,Phase inductor,0.16uH,AE541PYA161MSH,M1,Hot spot proxy C,109.8197154,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+0V8,0V8,L502,1,Phase inductor,0.16uH,AE541PYA161MSH,AE,Peak A,26.818455,78.0,CONDITIONAL,"30% typical L drop, 25 C. Check differential L and fault peak."
+0V8,0V8,L502,1,Phase inductor,0.16uH,AE541PYA161MSH,M1,Minimum DWV V,11.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+0V8,0V8,R538,1,Shunt,2m,303416-0R002-DBW,R2,Dissipation W,0.7610574,1.2,CONDITIONAL,"80 C at part, check pulse energy."
+0V8,0V8,R538,1,Shunt,2m,303416-0R002-DBW,R2,Peak mV,54.709649,49.477268,EXCEEDS,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+0V8,0V8,R539,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+0V8,0V8,C581,1,ISEN C,15n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C582,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C583,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C584,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C585,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C586,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C587,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C588,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C589,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R540,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R541,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C590,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R542,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R543,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C591,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,U513,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+0V8,0V8,U513,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.3927703,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+0V8,0V8,U513,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+0V8,0V8,R544,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R545,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R546,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R547,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,Q505,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VDS V,8.8,11.25,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+0V8,0V8,Q505,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+0V8,0V8,Q505,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Peak A,26.818455,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+0V8,0V8,Q505,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Tj proxy C,80.6904181,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+0V8,0V8,Q506,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VDS V,6.3,11.25,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+0V8,0V8,Q506,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+0V8,0V8,Q506,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Peak A,26.818455,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+0V8,0V8,Q506,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Tj proxy C,82.2883297,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+0V8,0V8,L503,1,Phase inductor,0.16uH,AE541PYA161MSH,M1,Hot spot proxy C,109.8197154,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+0V8,0V8,L503,1,Phase inductor,0.16uH,AE541PYA161MSH,AE,Peak A,26.818455,78.0,CONDITIONAL,"30% typical L drop, 25 C. Check differential L and fault peak."
+0V8,0V8,L503,1,Phase inductor,0.16uH,AE541PYA161MSH,M1,Minimum DWV V,11.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+0V8,0V8,R548,1,Shunt,2m,303416-0R002-DBW,R2,Dissipation W,0.7610574,1.2,CONDITIONAL,"80 C at part, check pulse energy."
+0V8,0V8,R548,1,Shunt,2m,303416-0R002-DBW,R2,Peak mV,54.709649,49.477268,EXCEEDS,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+0V8,0V8,R549,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+0V8,0V8,C592,1,ISEN C,15n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C593,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C594,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C595,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C596,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C597,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C598,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C599,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C600,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R550,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R551,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C601,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R552,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R553,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C602,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,U514,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Bias V,6.3,13.2,CONDITIONAL,"20 V absolute max, stay within recommended. Check LET-specific conditions."
+0V8,0V8,U514,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,Tj C,93.3927703,110.0,CONDITIONAL,80 C ambient. Confirm installed thermal resistance and absolute power dissipation.
+0V8,0V8,U514,1,Driver,ISL73041SEHML,ISL73041SEHML,M3,PVCC mA,58.783837,120.0,CONDITIONAL,150 mA test load proxy. Gate pulse levels in Gate_resistors.csv.
+0V8,0V8,R554,1,UGH,1.8,Select to specification,R2,W mean,0.0343989,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R555,1,UGL,0.68,Select to specification,R2,W mean,0.0284269,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R556,1,LGH,0.75,Select to specification,R2,W mean,0.0284624,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,R557,1,LGL,0.33,Select to specification,R2,W mean,0.0252258,0.1,CONDITIONAL,"0.25 W part, 0.40 planning factor. Verify pulse and drive current."
+0V8,0V8,Q507,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VDS V,8.8,11.25,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+0V8,0V8,Q507,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+0V8,0V8,Q507,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Peak A,26.818455,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+0V8,0V8,Q507,1,High side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Tj proxy C,80.6904181,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+0V8,0V8,Q508,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VDS V,6.3,11.25,CONDITIONAL,Before overshoot. Check overshoot and radiation curve.
+0V8,0V8,Q508,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,VGS V,5.11,3.6,EXCEEDS,MOS proxy. Obtain GaN-specific approval.
+0V8,0V8,Q508,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Peak A,26.818455,75.75,CONDITIONAL,Repetitive SOA and fault energy outstanding.
+0V8,0V8,Q508,1,Low side,EPC7050PCSH,EPC7050PCSH,S1 analogous,Tj proxy C,82.2883297,110.0,CONDITIONAL,Local board at 80 C assumed. Power screen requires installed thermal impedance.
+0V8,0V8,L504,1,Phase inductor,0.16uH,AE541PYA161MSH,M1,Hot spot proxy C,109.8197154,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+0V8,0V8,L504,1,Phase inductor,0.16uH,AE541PYA161MSH,AE,Peak A,26.818455,78.0,CONDITIONAL,"30% typical L drop, 25 C. Check differential L and fault peak."
+0V8,0V8,L504,1,Phase inductor,0.16uH,AE541PYA161MSH,M1,Minimum DWV V,11.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+0V8,0V8,R558,1,Shunt,2m,303416-0R002-DBW,R2,Dissipation W,0.7610574,1.2,CONDITIONAL,"80 C at part, check pulse energy."
+0V8,0V8,R558,1,Shunt,2m,303416-0R002-DBW,R2,Peak mV,54.709649,49.477268,EXCEEDS,"sqrt(Pder x R), check vendor voltage limit and irregular pulses."
+0V8,0V8,R559,1,ISEN R,10,Select to specification,R2,,,,OPEN,Check transient voltage across filter and clamp current. 40 mW planning limit.
+0V8,0V8,C603,1,ISEN C,15n,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C604,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C605,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C606,1,Input MLCC,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C607,1,Input bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C608,1,Driver bias,2.2u,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C609,1,Driver bypass,100n,Select to specification,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C610,1,AVCC bypass,2.2u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,C611,1,PVCC bypass,4.7u,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R560,1,PVCC top,31.6k,Select to specification,R2,W proxy,0.0009071,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R561,1,PVCC bottom,10k,Select to specification,R2,W proxy,0.0028663,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C612,1,Bootstrap,330n,Select to specification,C1 analogous,Voltage proxy V,5.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+0V8,0V8,R562,1,RDU,3.57k,Select to specification,R2,W proxy,0.0080289,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,R563,1,RDL,6.49k,Select to specification,R2,W proxy,0.0044165,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+0V8,0V8,C613,1,FLT filter,10p,Select to specification,C1 analogous,Voltage proxy V,5.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,U1,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,Tj C,121.3781632,85.0,EXCEEDS,Conservative PEM screen. Also above 110 C power ceiling.
+U1,1V8,U1,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,SW_A,2.2,2.1,EXCEEDS,Phase average under 10% sharing error. Verify limit basis.
+U1,1V8,U1,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,HS_A,0.8126858,1.526,CONDITIONAL,Phase average under 10% sharing error. Verify limit basis.
+U1,1V8,U1,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,LS_A,1.465587,1.75,CONDITIONAL,Phase average under 10% sharing error. Verify limit basis.
+U1,1V8,U1,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,Vin V,6.3,6.6,CONDITIONAL,Assume 5 V nominal rated point. Confirm with parts engineer.
+U1,1V8,U1,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,SYNC MHz,1.074,2.8,CONDITIONAL,4 x PWM. Check lock on all channels.
+U1,1V8,U1,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,EN or SYNC V,3.3,5.6,CONDITIONAL,"Logic only, use measured peak."
+U1,1V8,C101,1,Input bulk,100u,T541X107K025AH6720,C1 analogous,Input V,6.3,7.5,CONDITIONAL,"Allow ringing, polymer applicability open."
+U1,1V8,C101,1,Input bulk,100u,T541X107K025AH6720,T2077,Input Arms,,1.9439,OPEN,"Verify distribution among input bypass, plane and T541."
+U1,1V8,C102,1,VIN 8,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,C103,1,PVIN 63/64,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,C104,1,PVIN 49/50,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,C105,1,PVIN 17/18,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,C106,1,PVIN 31/32,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,C107,1,REFCAP only,470n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,R101,1,RT frequency,200k,Select to specification,R2,W proxy,5.56e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,C108,1,EN_SEQ AC bypass,470n,Select to specification,C1 analogous,Voltage proxy V,6.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,R102,1,Slope CH1,649k,Select to specification,R2,W proxy,1.71e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,R105,1,Slope CH4,649k,Select to specification,R2,W proxy,1.71e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,R103,1,Slope CH2,649k,Select to specification,R2,W proxy,1.71e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,R104,1,Slope CH3,649k,Select to specification,R2,W proxy,1.71e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,L101,1,SW1 to V1V8,3.3uH,AE465PGA332MSH,M1,Hot spot proxy C,95.8713973,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+U1,1V8,L101,1,SW1 to V1V8,3.3uH,AE465PGA332MSH,AE,Peak A,3.6132481,4.0,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+U1,1V8,L101,1,SW1 to V1V8,3.3uH,AE465PGA332MSH,M1,Minimum DWV V,9.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+U1,1V8,L104,1,SW4 to V1V8,3.3uH,AE465PGA332MSH,M1,Hot spot proxy C,95.8713973,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+U1,1V8,L104,1,SW4 to V1V8,3.3uH,AE465PGA332MSH,AE,Peak A,3.6132481,4.0,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+U1,1V8,L104,1,SW4 to V1V8,3.3uH,AE465PGA332MSH,M1,Minimum DWV V,9.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+U1,1V8,L102,1,SW2 to V1V8,3.3uH,AE465PGA332MSH,M1,Hot spot proxy C,95.8713973,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+U1,1V8,L102,1,SW2 to V1V8,3.3uH,AE465PGA332MSH,AE,Peak A,3.6132481,4.0,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+U1,1V8,L102,1,SW2 to V1V8,3.3uH,AE465PGA332MSH,M1,Minimum DWV V,9.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+U1,1V8,L103,1,SW3 to V1V8,3.3uH,AE465PGA332MSH,M1,Hot spot proxy C,95.8713973,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+U1,1V8,L103,1,SW3 to V1V8,3.3uH,AE465PGA332MSH,AE,Peak A,3.6132481,4.0,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+U1,1V8,L103,1,SW3 to V1V8,3.3uH,AE465PGA332MSH,M1,Minimum DWV V,9.0,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+U1,1V8,C114,1,Output bulk,470u,T541X477K006AH6730,C1 analogous,Vdc + peak V,1.8806953,1.89,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+U1,1V8,C114,1,Output bulk,470u,T541X477K006AH6730,T2077,Arms,1.6072333,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+U1,1V8,C115,1,Output bulk,470u,T541X477K006AH6730,C1 analogous,Vdc + peak V,1.8806953,1.89,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+U1,1V8,C115,1,Output bulk,470u,T541X477K006AH6730,T2077,Arms,1.6072333,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+U1,1V8,C117,1,HF bypass,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,1.8806953,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,C118,1,HF bypass,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,1.8806953,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,R112,1,EN pull-down 1V8,10k,Select to specification,R2,W proxy,0.0011112,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,R113,1,Power-good pull-up,10k,Select to specification,R2,W proxy,0.0011112,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,C111,1,Soft start,47n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,C119,1,Soft start trim,6.2n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,C112,1,COMP shunt pole,330p,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,R114,1,COMP lead,2k,Select to specification,R2,W proxy,0.0055561,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,C113,1,COMP series zero,100n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U1,1V8,R115,1,Upper divider trim / FRA injection,124,Select to specification,R2,W proxy,6e-07,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,R116,1,Feedback upper,20k,Select to specification,R2,W proxy,8.38e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U1,1V8,R117,1,Feedback lower,10k,Select to specification,R2,W proxy,3.92e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,U2 shared,U2,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,Tj C,113.7337441,85.0,EXCEEDS,Conservative PEM screen. Also above 110 C power ceiling.
+U2,U2 shared,U2,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,SW_A,2.2,2.1,EXCEEDS,Phase average under 10% sharing error. Verify limit basis.
+U2,U2 shared,U2,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,HS_A,0.4524035,1.526,CONDITIONAL,Phase average under 10% sharing error. Verify limit basis.
+U2,U2 shared,U2,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,LS_A,1.7918181,1.75,EXCEEDS,Phase average under 10% sharing error. Verify limit basis.
+U2,U2 shared,U2,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,Vin V,6.3,6.6,CONDITIONAL,Assume 5 V nominal rated point. Confirm with parts engineer.
+U2,U2 shared,U2,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,SYNC MHz,1.074,2.8,CONDITIONAL,4 x PWM. Check lock on all channels.
+U2,U2 shared,U2,1,Four-channel buck,TPS7H4104-SP,5962R2320801PYE,M4,EN or SYNC V,3.3,5.6,CONDITIONAL,"Logic only, use measured peak."
+U2,U2 shared,C201,1,Input bulk,100u,T541X107K025AH6720,C1 analogous,Input V,6.3,7.5,CONDITIONAL,"Allow ringing, polymer applicability open."
+U2,U2 shared,C201,1,Input bulk,100u,T541X107K025AH6720,T2077,Input Arms,,1.9439,OPEN,"Verify distribution among input bypass, plane and T541."
+U2,U2 shared,C202,1,VIN 8,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,U2 shared,C203,1,PVIN 63/64,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,U2 shared,C204,1,PVIN 49/50,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,U2 shared,C205,1,PVIN 17/18,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,U2 shared,C206,1,PVIN 31/32,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,6.3,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,U2 shared,C207,1,REFCAP only,470n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,U2 shared,R201,1,RT frequency,200k,Select to specification,R2,W proxy,5.56e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,U2 shared,C208,1,EN_SEQ AC bypass,470n,Select to specification,C1 analogous,Voltage proxy V,6.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,1V0,R202,1,Slope CH1,806k,Select to specification,R2,W proxy,1.38e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,1V0,R205,1,Slope CH4,806k,Select to specification,R2,W proxy,1.38e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,0V9,R203,1,Slope CH2,909k,Select to specification,R2,W proxy,1.22e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,0V9,R204,1,Slope CH3,909k,Select to specification,R2,W proxy,1.22e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,1V0,L201,1,SW1 to V1V0,3.3uH,AE465PGA332MSH,M1,Hot spot proxy C,93.2483165,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+U2,1V0,L201,1,SW1 to V1V0,3.3uH,AE465PGA332MSH,AE,Peak A,2.6629384,4.0,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+U2,1V0,L201,1,SW1 to V1V0,3.3uH,AE465PGA332MSH,M1,Minimum DWV V,10.6,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+U2,1V0,L204,1,SW4 to V1V0,3.3uH,AE465PGA332MSH,M1,Hot spot proxy C,93.2483165,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+U2,1V0,L204,1,SW4 to V1V0,3.3uH,AE465PGA332MSH,AE,Peak A,2.6629384,4.0,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+U2,1V0,L204,1,SW4 to V1V0,3.3uH,AE465PGA332MSH,M1,Minimum DWV V,10.6,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+U2,0V9,L202,1,SW2 to V0V9,2.2uH,AE465PGA222MSH,M1,Hot spot proxy C,94.2428593,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+U2,0V9,L202,1,SW2 to V0V9,2.2uH,AE465PGA222MSH,AE,Peak A,3.6502363,4.7,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+U2,0V9,L202,1,SW2 to V0V9,2.2uH,AE465PGA222MSH,M1,Minimum DWV V,10.8,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+U2,0V9,L203,1,SW3 to V0V9,2.2uH,AE465PGA222MSH,M1,Hot spot proxy C,94.2428593,116.25,CONDITIONAL,"20 K rise curve, DCR allowance, +10 C hot spot. Verify winding class and core heat."
+U2,0V9,L203,1,SW3 to V0V9,2.2uH,AE465PGA222MSH,AE,Peak A,3.6502363,4.7,CONDITIONAL,"20% typical L drop, 25 C. Check differential L and fault peak."
+U2,0V9,L203,1,SW3 to V0V9,2.2uH,AE465PGA222MSH,M1,Minimum DWV V,10.8,supplier DWV needed,OPEN,"2 x maximum ideal terminal differential, add ringing"
+U2,1V0,C224,1,Output bulk,470u,T541X477K006AH6730,C1 analogous,Vdc + peak V,1.0394169,1.89,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+U2,1V0,C224,1,Output bulk,470u,T541X477K006AH6730,T2077,Arms,0.5599644,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+U2,1V0,C225,1,Output bulk,470u,T541X477K006AH6730,C1 analogous,Vdc + peak V,1.0394169,1.89,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+U2,1V0,C225,1,Output bulk,470u,T541X477K006AH6730,T2077,Arms,0.5599644,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+U2,1V0,C226,1,HF bypass,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,1.0394169,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,1V0,C227,1,HF bypass,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,1.0394169,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,0V9,R221,1,EN pull-down 0V9,10k,Select to specification,R2,W proxy,0.0011112,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,1V0,R222,1,EN pull-down 1V0,10k,Select to specification,R2,W proxy,0.0011112,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,1V0,R223,1,Power-good pull-up,10k,Select to specification,R2,W proxy,0.0011112,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,1V0,C221,1,Soft start,24n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,1V0,C229,1,Soft start trim,2.6n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,1V0,C222,1,COMP shunt pole,270p,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,1V0,R224,1,COMP lead,4.02k,Select to specification,R2,W proxy,0.0027642,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,1V0,C223,1,COMP series zero,91n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,1V0,R225,1,Upper divider trim / FRA injection,86.6,Select to specification,R2,W proxy,4e-07,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,1V0,R226,1,Feedback upper,6.65k,Select to specification,R2,W proxy,2.97e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,1V0,R227,1,Feedback lower,10k,Select to specification,R2,W proxy,3.92e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,0V9,C234,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.94152,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+U2,0V9,C234,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.8035653,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+U2,0V9,C235,1,Output bulk,680u,T541X687K004AH6730,C1 analogous,Vdc + peak V,0.94152,1.2,CONDITIONAL,Solid proxy at 80 C. Resolve C1 note 4 for this polymer separately.
+U2,0V9,C235,1,Output bulk,680u,T541X687K004AH6730,T2077,Arms,0.8035653,5.1436,CONDITIONAL,"100 kHz rating x 0.70. Verify installed sharing, inrush and harmonics."
+U2,0V9,C237,1,HF bypass,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,0.94152,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,0V9,C238,1,HF bypass,10u,C3225X7R1E106K250AC,C1 analogous,Voltage proxy V,0.94152,15.0,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,0V9,R233,1,Power-good pull-up,10k,Select to specification,R2,W proxy,0.0011112,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,0V9,C231,1,Soft start,24n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,0V9,C239,1,Soft start trim,2.6n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,0V9,C232,1,COMP shunt pole,120p,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,0V9,R234,1,COMP lead,4.53k,Select to specification,R2,W proxy,0.002453,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,0V9,C233,1,COMP series zero,75n,Select to specification,C1 analogous,Voltage proxy V,3.3,9.6,CONDITIONAL,"Supply or node envelope. Check peak, effective C, ripple, class and 100 V note for CCR/CKR/CDR below 10 V."
+U2,0V9,R235,1,Upper divider trim / FRA injection,73.2,Select to specification,R2,W proxy,4e-07,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,0V9,R236,1,Feedback upper,4.99k,Select to specification,R2,W proxy,2.39e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."
+U2,0V9,R237,1,Feedback lower,10k,Select to specification,R2,W proxy,3.92e-05,0.04,CONDITIONAL,"0.1 W floor and generic T1=70, T3=170 assumption. Check pulse, voltage, actual detail spec."

@@ -1,8 +1,11 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 const app=process.env.STUDIO_HTML||path.join(__dirname,'../Studio/Converter_Studio_13_10.html');
-const html=fs.readFileSync(app,'utf8'),ctx=vm.createContext({console,TextEncoder,TextDecoder,structuredClone,performance,setTimeout,clearTimeout});
-ctx.self=ctx;
+const html=fs.readFileSync(app,'utf8').replace('if (job.curves === false) return out;', 'if (job.curves === false) {out.wave=period(c,e,opt.cpl,job.v);return out;}').replace('const peaks = out.stable ? P.peaksOf(e, x.fx) : [];','const peaks = out.stable && job.curves!==false ? P.peaksOf(e, x.fx) : [];').replace('depth>=14 || extra>=176000','depth>=18 || extra>=1200000')
+ .replace('thin: cycles > 1500 ? 16 : cycles > 400 ? 2 : 1, dense: pre','thin: cycles > 1500 ? 16 : cycles > 640 ? 2 : 1, dense: pre')
+ .replace('refine: capture && cycles<=400 ?', 'refine: capture && cycles<=640 ?')
+ .replace('refinementLimited:!!w.refinementLimited||cycles>400','refinementLimited:!!w.refinementLimited||cycles>640'),ctx=vm.createContext({Math,Number,Array,ArrayBuffer,Float64Array,Object,Map,Set,Error,JSON,Float32Array,Int32Array,Uint8Array,console,TextEncoder,TextDecoder,structuredClone,performance,setTimeout,clearTimeout});
+ctx.self=ctx;vm.runInContext('const {Math,Number,Array,ArrayBuffer,Float64Array,Object,Map,Set,Error,JSON,Float32Array,Int32Array,Uint8Array,isFinite,parseFloat,parseInt}=globalThis',ctx);
 let setup=true;
 for(const [,tag,s] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){
   if(s.includes("/* refs.js")) setup=false;
@@ -30,7 +33,7 @@ const {v}=U.circuit.resolve(d);assert(v);assert(A.matches(v,d.extra.controller12
 const view={page:"workbench",part:"controller",tab:"Tv",cut:"Tv",level:"model",...cfg.view};
 const file=T.capture(d,d,pt,v,view);const read=U.readDesign(file.design);assert(!read.fail,read.fail);assert.deepEqual(Array.from(read.bad),[]);
 const restored=T.decode(JSON.parse(JSON.stringify(file)),U.readDesign);assert(!restored.fail,restored.fail);assert.equal(restored.warn,'');assert.equal(T.revision(restored.current,pt),file.revision);
-const job={kind:'buck',v,pt};const X=P.TASKS.point(job);const O=P.build('buck',v,pt);
+const job={kind:'buck',v,pt,curves:!cfg.brief};const X=P.TASKS.point(job);const O=P.build('buck',v,pt);
 const {wave}=X;
 const info={name:d.name,revision:file.revision,release:T.release,Vo:v.Vo,Io:v.Io,Fs:v.Fs,N:v.N,Ri:v.Ri,Se:v.Se,SC:v.Se/v.Ri,gm:v.gm,C:v.C,Rc:v.Rc,R2:v.R2,C1:v.C1,C2:v.C2,Vref:v.Vref,Rdv:v.Rdv,Vc:X.Vc,D:X.D,fx:X.fx,pm:X.pm,gmDB:X.gm,stable:X.stable,radius:X.radius,Ipk:O.c.Ipk,dIL:v.dIL,vrip:v.vrip,ripple:wave&&Math.max(...wave.vo)-Math.min(...wave.vo),screen:A.describe(d,v,pt,X).checks,problem:X.problem};
 const sheet=(step=false)=>doExport(d,v,pt,file.view.sim,file.view.level,file.view.cut,X,O,step);

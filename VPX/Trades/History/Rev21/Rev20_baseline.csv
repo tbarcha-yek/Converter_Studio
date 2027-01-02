@@ -1,0 +1,2 @@
+Rail,V,I,step_A,edge_us,slew_A_us,loops,pulses,ripple,ripple_studio,ripple_hot_fourier,ripple_max,step,step_max,up,down,independent_span,fc,fc_lo,fc_hi,PM_min,GM_min_dB,NC_cases,radius,skip,result
+0V8,0.8,60,30,0.4,75.0,736,173,2.77976855,2.77976855,,16.0,46.49183159,48.0,23.36146286,23.15144422,46.51290708,44.94056139,24.39970907,87.32845973,48.79342748,6.41964706,0,0.98060907,0,Within sampled limits
